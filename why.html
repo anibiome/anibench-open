@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AniBench in two minutes</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="mark" href="./" aria-label="AniBench home"><svg viewBox="0 -12 4648 703" aria-hidden="true"><path d="M464 517H195L140 679H-5L252 0H412L662 679H517ZM428 407 331 112 232 407ZM1343 0V679H1212L867 202V679H736V0H867L1212 476V0ZM1622 679H1485V0H1622ZM2328 483Q2328 571 2267 625Q2206 679 2087 679H1765V0H2068Q2183 0 2240.5 48Q2298 96 2298 180Q2298 231 2270.5 268.5Q2243 306 2189 322Q2262 339 2295 379Q2328 419 2328 483ZM1902 106V280H2056Q2106 280 2133.5 256Q2161 232 2161 192Q2161 150 2132 128Q2103 106 2050 106ZM2190 477Q2190 385 2070 385H1902V573H2069Q2190 573 2190 477ZM2901 420 2900 458H2526Q2533 526 2566.5 558.5Q2600 591 2655 591Q2734 591 2759 528H2890Q2872 600 2810.5 645.5Q2749 691 2654 691Q2573 691 2514.5 657.5Q2456 624 2425 563.5Q2394 503 2394 424Q2394 343 2426.5 281Q2459 219 2517 184.5Q2575 150 2650 150Q2728 150 2784.5 183.5Q2841 217 2871 278Q2901 339 2901 420ZM2767 372Q2762 314 2731.5 282Q2701 250 2651 250Q2602 250 2570 281Q2538 312 2528 372ZM3460 353V679H3328V383Q3328 321 3301 290.5Q3274 260 3227 260Q3179 260 3149.5 292Q3120 324 3120 383V679H2988V162H3107V235Q3158 150 3270 150Q3355 150 3407.5 201.5Q3460 253 3460 353ZM3541 420Q3541 338 3574 276.5Q3607 215 3665.5 182.5Q3724 150 3799 150Q3905 150 3966.5 202.5Q4028 255 4041 344H3907Q3889 257 3798 257Q3741 257 3708 300Q3675 343 3675 419Q3675 496 3708 540Q3741 584 3799 584Q3845 584 3871 562.5Q3897 541 3907 497H4040Q4027 586 3964.5 638.5Q3902 691 3799 691Q3724 691 3665.5 658Q3607 625 3574 564Q3541 503 3541 420ZM4602 354V679H4470V380Q4470 322 4441.5 291.5Q4413 261 4368 261Q4321 261 4291.5 293Q4262 325 4262 382V679H4130V-41H4262V231Q4285 192 4322 171Q4359 150 4409 150Q4495 150 4548.5 203.5Q4602 257 4602 354Z"/></svg></a><nav aria-label="Pages"><a href="why.html">Overview</a><a href="method.html">Method</a><a href="explore.html">Examples</a><a href="explore.html#plan">Your trial</a><a href="paper.html">Paper</a><a href="https://github.com/anibiome/anibench-open">GitHub</a></nav></header>
+<main class="article">
+<h1 id="anibench-in-two-minutes">AniBench in two minutes</h1>
+<p class="get"><a href="anibench-explainer.pdf">Download as PDF</a></p>
+<h2 id="why">Why</h2>
+<p>Clinical trials were built for people to read. One question, a few measurements, one answer. That served medicine well.</p>
+<p>A future superintelligence could read a whole body at once. It can only learn from what was measured, in the same person, over time. So human trials need a second standard: how much of human biology does this trial make learnable?</p>
+<p>We believe the answer needs a million times more data per person, and then more again. The middle study among our examples reads about 27,000 values from one person. A million times that is 27 billion.</p>
+<p><img src="figures/readings.svg" alt="Values read from one person in every example study." /></p>
+<h2 id="how-it-works">How it works</h2>
+<p>The body works as one system, so we ask about it as one. AniBench lists the questions about 16 body systems: each one alone, every pair, at rest, over time and after a treatment. For every question it works out how much of our uncertainty a trial could remove:</p>
+<p><strong>credit = m τ² / (1 + m τ²)</strong></p>
+<p>Here τ is how large the true answer usually is, measured in two public human datasets. The information <em>m</em> grows with more people, more visits, steadier measurements, tighter co-timing, longer follow-up and a fair comparison. Each body system carries its Shannon bit-depth weight <code>log₂(reference features)</code> (zero tuned parameters), so a 20-item mood survey never outweighs the human proteome or epigenome. Every question counts the same, and most of them ask how two systems work together.</p>
+<p>In held-out split-half checks on real human data, the score tracks empirical recovery across 30 iPOP designs (ρ = 0.96, and ρ = 1.00 with a 5.2× gain on matched linkage and repeat-visit designs where trivial formulas are blind) and 19 plasma-exchange trials (ρ = 0.77 overall, 0.96 across randomised trials).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Score</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Observe</strong></td>
+<td>How well could we see how the systems are organised, fit together and change?</td>
+</tr>
+<tr>
+<td><strong>Intervene</strong></td>
+<td>How well could we see what a treatment changes, which systems respond together, and who responds?</td>
+</tr>
+<tr>
+<td><strong>Whole Human</strong></td>
+<td>The average of both</td>
+</tr>
+<tr>
+<td><strong>Depth per person</strong></td>
+<td>How much of one participant's body is read, once and again, whatever the size of the study</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-the-examples-show">What the examples show</h2>
+<p>We scored 73 published studies as examples, and we show <a href="search.html">how we looked for them</a>. There are hundreds of thousands of others. Name one that is missing, and you can score it on the website in a few minutes.</p>
+<ul>
+<li>The highest score on Observe is 8.3% (UK Biobank (8.3%)) and on Intervene 1.2% (DIRECT-PLUS (1.2%))—leaving almost 99% of causal whole-body biology still unmapped.</li>
+<li>No ranked study here reads even half of one person's body.</li>
+<li>For 34 of 47 past trials, the highest-leverage single upgrade is adding one missing molecular layer (most often whole-genome sequencing, methylation or whole-blood RNA), and for 13 it is denser longitudinal sampling or a stronger factorial/personalised design.</li>
+</ul>
+<p><img src="figures/gap.svg" alt="Depth per person against number of people." /></p>
+<h2 id="design-the-next-one">Design the next one</h2>
+<p>Take a made-up trial of 100 people for one year, measured as the public rules of the XPRIZE Healthspan finals ask. It is not the plan of any team. What would functional MRI add? And everything else in our tool?</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">By the rules</th>
+<th style="text-align: right;">A quarter scanned</th>
+<th style="text-align: right;">Everyone scanned</th>
+<th style="text-align: right;">All additions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whole Human</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;"><strong>0.36</strong></td>
+<td style="text-align: right;">1.6</td>
+</tr>
+<tr>
+<td>Observe</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;"><strong>0.52</strong></td>
+<td style="text-align: right;">2.2</td>
+</tr>
+<tr>
+<td>Intervene</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;"><strong>0.20</strong></td>
+<td style="text-align: right;">0.98</td>
+</tr>
+<tr>
+<td>Depth per person</td>
+<td style="text-align: right;">7.3</td>
+<td style="text-align: right;">8.7</td>
+<td style="text-align: right;"><strong>13.0</strong></td>
+<td style="text-align: right;">39.9</td>
+</tr>
+<tr>
+<td>Pairs of systems read together</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;"><strong>15</strong></td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td>Groups of three</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;"><strong>20</strong></td>
+<td style="text-align: right;">165</td>
+</tr>
+</tbody>
+</table></div>
+<p>The same people would score 8.2 times as high. You can ask the same about your trial, before it starts, while the design can still change.</p>
+<h2 id="use-it">Use it</h2>
+<ol type="1">
+<li><strong>Describe your trial.</strong> One line per assay: what you measure, in how many people, on which days. Or search for any trial on ClinicalTrials.gov and complete the draft.</li>
+<li><strong>Score it.</strong> Your design stays in your browser.</li>
+<li><strong>Share it.</strong> Send the card to the public list, so that others can learn from it.</li>
+</ol>
+<p>The filters choose which examples you see: number of people, type of paper and ethics approval. One switch adds biohacking, meaning self-experiments, pilots and very small studies. No filter changes a score.</p>
+<h2 id="one-biohacker-or-a-thousand">One biohacker, or a thousand</h2>
+<p>One person who measures more than almost any trial does scores 0.01 on Whole Human. A thousand people doing the same, half of them as controls, would score 1.7. One person can learn a lot about themselves. To learn about others, more people need to do it, with a comparison.</p>
+<h2 id="what-it-does-not-say">What it does not say</h2>
+<p>It scores what a trial could teach, never whether the treatment worked. The 16 systems and their <code>log₂(F)</code> resolution weights sit in open files so anyone can inspect or change them. Held-out split-half checks verify construct validity on real iPOP and plasma-exchange data; testing prospectively whether independent studies with higher scores yielded more replicated discoveries is the decisive next step.</p>
+<h2 id="who-we-are">Who we are</h2>
+<p>ANI is a public benefit corporation building a model of human biology. We run our own trials and are a finalist in XPRIZE Healthspan. Our trials follow the same rules as all others. hPOP (41.4%) reads the widest share of the body once among ranked examples, ELITE reads 39% (widest among interventional trials here, number 36 on Observe and 19 on Intervene), and S3WP (24.3%) and iPOP (12.6%) lead repeated dynamic reading. <a href="about.html">Our interests</a> are listed in full. We want to start this conversation, and we want your trial to beat ours.</p>
+<p>We are inviting scientists who run human studies to shape the next version and publish it with us.</p>
+<p><a href="paper.html">The paper and the maths</a> · <a href="method.html">Every rule</a> · <a href="contribute.html">How to add a study</a></p>
+</main>
+<footer><nav aria-label="About this website"><a href="about.html">About</a><a href="method.html">Method</a><a href="search.html">Missing a study?</a><a href="contribute.html">Contribute</a><a href="about.html#how-to-cite">Cite</a><a href="about.html#licences">Licences</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:info@ani.ai">Contact</a></nav><p>AniBench 3.4, © 2026 ANI BIOME PBC and contributors. Code Apache-2.0, data CC BY 4.0. The studies are examples and our reading of public sources. For research, not medical advice.</p></footer>
+</body>
+</html>

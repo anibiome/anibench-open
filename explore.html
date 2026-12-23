@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AniBench: examples and tools</title>
+<meta name="description" content="An open benchmark for human studies. Separate scores for what a study can observe and what it can prove by intervening.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://clinicaltrials.gov; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="./" aria-label="AniBench home"><svg viewBox="0 -12 4648 703" aria-hidden="true"><path d="M464 517H195L140 679H-5L252 0H412L662 679H517ZM428 407 331 112 232 407ZM1343 0V679H1212L867 202V679H736V0H867L1212 476V0ZM1622 679H1485V0H1622ZM2328 483Q2328 571 2267 625Q2206 679 2087 679H1765V0H2068Q2183 0 2240.5 48Q2298 96 2298 180Q2298 231 2270.5 268.5Q2243 306 2189 322Q2262 339 2295 379Q2328 419 2328 483ZM1902 106V280H2056Q2106 280 2133.5 256Q2161 232 2161 192Q2161 150 2132 128Q2103 106 2050 106ZM2190 477Q2190 385 2070 385H1902V573H2069Q2190 573 2190 477ZM2901 420 2900 458H2526Q2533 526 2566.5 558.5Q2600 591 2655 591Q2734 591 2759 528H2890Q2872 600 2810.5 645.5Q2749 691 2654 691Q2573 691 2514.5 657.5Q2456 624 2425 563.5Q2394 503 2394 424Q2394 343 2426.5 281Q2459 219 2517 184.5Q2575 150 2650 150Q2728 150 2784.5 183.5Q2841 217 2871 278Q2901 339 2901 420ZM2767 372Q2762 314 2731.5 282Q2701 250 2651 250Q2602 250 2570 281Q2538 312 2528 372ZM3460 353V679H3328V383Q3328 321 3301 290.5Q3274 260 3227 260Q3179 260 3149.5 292Q3120 324 3120 383V679H2988V162H3107V235Q3158 150 3270 150Q3355 150 3407.5 201.5Q3460 253 3460 353ZM3541 420Q3541 338 3574 276.5Q3607 215 3665.5 182.5Q3724 150 3799 150Q3905 150 3966.5 202.5Q4028 255 4041 344H3907Q3889 257 3798 257Q3741 257 3708 300Q3675 343 3675 419Q3675 496 3708 540Q3741 584 3799 584Q3845 584 3871 562.5Q3897 541 3907 497H4040Q4027 586 3964.5 638.5Q3902 691 3799 691Q3724 691 3665.5 658Q3607 625 3574 564Q3541 503 3541 420ZM4602 354V679H4470V380Q4470 322 4441.5 291.5Q4413 261 4368 261Q4321 261 4291.5 293Q4262 325 4262 382V679H4130V-41H4262V231Q4285 192 4322 171Q4359 150 4409 150Q4495 150 4548.5 203.5Q4602 257 4602 354Z"/></svg></a>
+  <nav aria-label="Pages"><a href="why.html">Overview</a><a href="method.html">Method</a><a href="explore.html">Examples</a><a href="explore.html#plan">Your trial</a><a href="paper.html">Paper</a><a href="https://github.com/anibiome/anibench-open">GitHub</a></nav>
+</header>
+<main id="main">
+  <section class="hero" id="top">
+    <h1>Explore the examples</h1>
+    <p class="lead">Compare any two studies, filter the rankings, score your own trial and see what one change would add.</p>
+    <nav class="tabs" aria-label="On this page"><a href="#board">Rankings</a><a href="#compare">Compare two</a><a href="#plan">Your trial</a><a href="#whatif">More people</a><a href="#models">Model challenge</a><a href="#stress">Try to break it</a><a href="#method">The formula</a></nav>
+  </section>
+
+  <section id="board">
+    <div class="head"><h2>Rankings</h2><p>These are examples, not a list of every trial. If a study reports an assay, it counts. Open a study to see everything it measured, in how many people, and where we read it.</p></div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Bench" id="bench"></div>
+      <button type="button" id="open" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 3.5h9M13 3.5h3M0 8h3M7 8h9M0 12.5h7M11 12.5h5"/><circle cx="11" cy="3.5" r="2"/><circle cx="5" cy="8" r="2"/><circle cx="9" cy="12.5" r="2"/></svg>Filters<b id="count" hidden></b></button>
+    </div>
+    <form class="panel" id="panel" hidden>
+      <div class="top"><div class="seg" role="group" aria-label="Which studies" id="preset"><button type="button" data-p="standard">Standard</button><button type="button" data-p="biohacking">Include biohacking</button></div><p class="note" id="shown" aria-live="polite"></p></div>
+      <div><label for="min"><span>People</span><output id="minout" for="min"></output></label><input type="range" id="min" min="0" step="1"></div>
+      <fieldset><legend>Paper</legend><label><input type="checkbox" name="pub" value="peer-reviewed"> Peer reviewed</label><label><input type="checkbox" name="pub" value="preprint"> Preprint</label><label><input type="checkbox" name="pub" value="none"> No paper</label></fieldset>
+      <fieldset><legend>Ethics approval</legend><label><input type="checkbox" name="eth" value="approved"> Approved</label><label><input type="checkbox" name="eth" value="self-run"> None confirmed</label></fieldset>
+      <div><label for="level"><span>Effect size</span></label><select id="level"></select></div>
+    </form>
+    <div class="seg" role="group" aria-label="How often the body was read" id="often" hidden></div>
+    <p class="cap" id="benchnote"></p>
+    <ol class="rows" id="rows"></ol>
+    <button type="button" id="all"></button>
+    <p class="cap">Is a study missing? <a href="#plan">Find it and score it now</a>, or <a href="search.html">tell us about it</a>.</p>
+    <h3 id="planhead">Planned and hypothetical</h3>
+    <p class="cap">Scored on paper. Nothing here has been measured yet, so these are never ranked with finished work.</p>
+    <ol class="rows" id="planned"></ol>
+  </section>
+
+  <section id="compare">
+    <div class="head"><h2>Compare two studies</h2><p id="mapnote"></p></div>
+    <div class="duel" id="duel"></div>
+  </section>
+
+  <section id="plan">
+    <div class="head"><h2>Score a trial</h2><p>Find any registered trial, open your own design, or start from a blank page. Your files stay in your browser.</p></div>
+    <div class="ways">
+      <form id="find" role="search">
+        <label for="q"><b>Find a trial</b><span>Our examples, and every trial on ClinicalTrials.gov</span></label>
+        <span class="field"><input id="q" type="search" placeholder="rapamycin, sleep, NCT01745263" autocomplete="off" maxlength="120"><button class="main">Search</button></span>
+      </form>
+      <div><p><b>Upload your design</b><span>A study card, or a <a href="template.csv" download>table with one assay per line</a></span></p><label class="pick">Choose a file<input type="file" id="file" accept=".json,.csv,application/json,text/csv"></label></div>
+      <div><p><b>Only have a paper?</b><span>Copy our instructions, give them to an AI assistant with the paper, then upload the card it writes</span></p><button type="button" id="ask">Copy instructions</button></div>
+      <div><p><b>Start fresh</b><span>Fill in the form yourself</span></p><button type="button" id="blank">Blank study</button></div>
+    </div>
+    <div id="found" aria-live="polite"></div>
+    <div class="lab">
+      <form id="form"></form>
+      <div id="result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="whatif">
+    <div class="head"><h2>What if more people did it?</h2><p>Take any study, or your own, and change how many people take part. Everyone is measured the same way.</p></div>
+    <div class="lab">
+      <div>
+        <div class="pair"><label>Study<select id="wstudy"></select></label></div>
+        <label class="people" for="wn"><span>People</span><output id="wout" class="big" for="wn"></output></label>
+        <input type="range" id="wn" min="0" step="1">
+        <div class="jump" id="wjump"></div>
+        <div class="seg wrap" role="group" aria-label="Comparison" id="wcomp"></div>
+        <p class="note" id="wnote"></p>
+        <div id="wnums"></div>
+        <p id="wsay" aria-live="polite"></p>
+        <div class="links"><button type="button" id="wplan">Change this design</button><button type="button" id="wlink">Copy link</button></div>
+      </div>
+      <div><div class="curves" id="wcurves"></div><div id="wmap"></div></div>
+    </div>
+  </section>
+
+  <section id="models">
+    <div class="head"><h2>Model challenge</h2><p>Two tasks on public data from about 100 people in the iPOP cohort. Every tested person is one the model has never seen.</p></div>
+    <div class="tasks" id="tasks"></div>
+  </section>
+
+  <section id="stress">
+    <div class="head"><h2>Try to break it</h2><p>These made-up studies are built to cheat. They run on every change to the code. One result shows why we score large and small effects together: on large effects alone, five people with everything measured score as much as iPOP’s 112. Averaged over all sizes, they fall behind.</p></div>
+    <div class="scroll"><table id="cheats"></table></div>
+    <h3>Held-out construct validation on real people</h3>
+    <div id="validation"></div>
+  </section>
+
+  <section id="method">
+    <div class="head"><h2>How the score works</h2><p>One formula, no bonus points and no penalties.</p></div>
+    <div class="how">
+      <div>
+        <p class="formula" aria-label="credit equals m tau squared over one plus m tau squared">credit = <span class="frac"><span>m τ²</span><span>1 + m τ²</span></span></p>
+        <p>Take one question, such as “does this treatment move blood proteins?”. Before the study, the true answer has a typical size <b>τ</b>. The study brings information <b>m</b>: more people, steadier measurements, tighter co-timing, longer follow-up and a fair comparison all raise it. The credit is the share of our uncertainty that the study removes.</p>
+        <p>We measured τ on real people instead of choosing it. Each system carries its Shannon bit-depth weight <b>log₂(reference features)</b> (zero tuned parameters), and each pair receives the product of the two weights. Each family contributes in proportion to its number of questions. Questions a study cannot ask count as zero.</p>
+        <p><a href="paper.html">Read the paper</a>, or the <a href="method.html">full method</a>.</p>
+      </div>
+      <div class="scroll"><table id="taus"></table></div>
+    </div>
+    <h3>What it does not tell you</h3>
+    <ul class="limits">
+      <li>Whether the treatment worked. A clean trial with no effect keeps its full score.</li>
+      <li>How well the study was run, or whether you can get the data. Self-run studies lose no points for being self-run. They are listed apart, and score low because of who was measured and what they were compared with.</li>
+      <li>The list of 16 systems, their reference sizes and <code>log₂(F)</code> resolution weights are open conventions. They sit in one file, so you can change them and rerun.</li>
+      <li>Brain, cognition, mood, movement, appearance and daily signals borrow the median stability of the six layers we could measure, until someone measures theirs.</li>
+    </ul>
+  </section>
+</main>
+<footer><nav aria-label="About this website"><a href="about.html">About</a><a href="method.html">Method</a><a href="search.html">Missing a study?</a><a href="contribute.html">Contribute</a><a href="about.html#how-to-cite">Cite</a><a href="about.html#licences">Licences</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:info@ani.ai">Contact</a></nav><p>AniBench 3.4, © 2026 ANI BIOME PBC and contributors. Code Apache-2.0, data CC BY 4.0. ANI runs some of the studies on this page. They follow the same rules. For research, not medical advice.</p></footer>
+<div id="tip" role="tooltip" hidden></div>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

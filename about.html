@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AniBench: about</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="mark" href="./" aria-label="AniBench home"><svg viewBox="0 -12 4648 703" aria-hidden="true"><path d="M464 517H195L140 679H-5L252 0H412L662 679H517ZM428 407 331 112 232 407ZM1343 0V679H1212L867 202V679H736V0H867L1212 476V0ZM1622 679H1485V0H1622ZM2328 483Q2328 571 2267 625Q2206 679 2087 679H1765V0H2068Q2183 0 2240.5 48Q2298 96 2298 180Q2298 231 2270.5 268.5Q2243 306 2189 322Q2262 339 2295 379Q2328 419 2328 483ZM1902 106V280H2056Q2106 280 2133.5 256Q2161 232 2161 192Q2161 150 2132 128Q2103 106 2050 106ZM2190 477Q2190 385 2070 385H1902V573H2069Q2190 573 2190 477ZM2901 420 2900 458H2526Q2533 526 2566.5 558.5Q2600 591 2655 591Q2734 591 2759 528H2890Q2872 600 2810.5 645.5Q2749 691 2654 691Q2573 691 2514.5 657.5Q2456 624 2425 563.5Q2394 503 2394 424Q2394 343 2426.5 281Q2459 219 2517 184.5Q2575 150 2650 150Q2728 150 2784.5 183.5Q2841 217 2871 278Q2901 339 2901 420ZM2767 372Q2762 314 2731.5 282Q2701 250 2651 250Q2602 250 2570 281Q2538 312 2528 372ZM3460 353V679H3328V383Q3328 321 3301 290.5Q3274 260 3227 260Q3179 260 3149.5 292Q3120 324 3120 383V679H2988V162H3107V235Q3158 150 3270 150Q3355 150 3407.5 201.5Q3460 253 3460 353ZM3541 420Q3541 338 3574 276.5Q3607 215 3665.5 182.5Q3724 150 3799 150Q3905 150 3966.5 202.5Q4028 255 4041 344H3907Q3889 257 3798 257Q3741 257 3708 300Q3675 343 3675 419Q3675 496 3708 540Q3741 584 3799 584Q3845 584 3871 562.5Q3897 541 3907 497H4040Q4027 586 3964.5 638.5Q3902 691 3799 691Q3724 691 3665.5 658Q3607 625 3574 564Q3541 503 3541 420ZM4602 354V679H4470V380Q4470 322 4441.5 291.5Q4413 261 4368 261Q4321 261 4291.5 293Q4262 325 4262 382V679H4130V-41H4262V231Q4285 192 4322 171Q4359 150 4409 150Q4495 150 4548.5 203.5Q4602 257 4602 354Z"/></svg></a><nav aria-label="Pages"><a href="why.html">Overview</a><a href="method.html">Method</a><a href="explore.html">Examples</a><a href="explore.html#plan">Your trial</a><a href="paper.html">Paper</a><a href="https://github.com/anibiome/anibench-open">GitHub</a></nav></header>
+<main class="article">
+<h1 id="about-anibench">About AniBench</h1>
+<p>AniBench is an open benchmark for human trials. It asks how much of human biology a study can teach us, so that teams can learn from past trials and design better ones.</p>
+<h2 id="who-is-behind-it">Who is behind it</h2>
+<p>Bruno Balen started and maintains AniBench at ANI BIOME PBC, a public benefit corporation that builds a model of human biology. We want it to belong to the field, so we are inviting scientists who run human studies to shape the next version and publish it with us.</p>
+<h2 id="conflicts-of-interest">Conflicts of interest</h2>
+<p>A high score would be useful to us. What a reader should know:</p>
+<ul>
+<li>ANI pays for this work, runs some of the studies in the ranking, including ELITE and GEEF, and is a finalist in XPRIZE Healthspan.</li>
+<li>ANI makes AgeBiotics, which were given in both of those trials.</li>
+<li>ANI makes a phone scan of face, eye, tongue and voice. "Face and voice" is one of the 16 body systems. Under v3.4's <code>log₂(reference features)</code> biological-resolution weights, zero of the 47 ranked trials receive the phone scan as their top planner recommendation.</li>
+<li>Bruno Balen and Nika Pintar are named inventors on patents and applications for multispectral measurement, the trial platform and AgeBiotics.</li>
+<li>Michael Snyder, who leads iPOP and hPOP, and Evelyne Bischof are co-authors of ELITE and scientific advisers to ANI. iPOP supplies some of our constants. Neither of them has approved this draft.</li>
+</ul>
+<p>What we do about it:</p>
+<ul>
+<li>ANI studies pass through the same code and the same rules as all others.</li>
+<li>No code may name a study or a sponsor. A test checks this.</li>
+<li>The method was first fixed on 21 December 2026, before any study was scored, and has changed many times since. Every change is listed with its effect, also when it moved an ANI study.</li>
+<li>We show ELITE without our phone scan, and with the stricter count of its participants, in the paper.</li>
+<li>Contributors say which studies they work on, and do not decide alone on changes that affect them.</li>
+</ul>
+<h2 id="who-decides">Who decides</h2>
+<p>Today the maintainer decides, in public and with reasons. A change to the method needs a written problem, a test that fails before the change, and its effect on every ranked study. When co-authors join, we will agree with them on a small steering group and list its members here.</p>
+<h2 id="corrections">Corrections</h2>
+<p>Is a number wrong, or is an assay missing? Send the study, what the card should say, and the page or table that shows it to <a href="mailto:info@ani.ai"><span>info@ani.ai</span></a>. Teams can correct cards of their own studies in the same way. We publish the correction and the reason.</p>
+<h2 id="how-to-cite">How to cite</h2>
+<blockquote>
+<p>Balen B. AniBench: human trials for the age of superintelligence. Draft, version 3.4, December 2026.</p>
+</blockquote>
+<p>Please cite the original study too when you quote its score, and give the version, because scores change when the method does.</p>
+<h2 id="licences">Licences</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code</td>
+<td>Apache License 2.0</td>
+</tr>
+<tr>
+<td>Study cards, scores, text and figures</td>
+<td>Creative Commons Attribution 4.0 (CC BY 4.0)</td>
+</tr>
+<tr>
+<td>Papers and datasets we cite</td>
+<td>Their own terms. Citing them here does not change those</td>
+</tr>
+</tbody>
+</table></div>
+<p>You may use, change and share both, also in commercial work, if you follow the licence and say what you changed.</p>
+<h2 id="use-of-ai">Use of AI</h2>
+<p>The code and texts were written with AI coding agents under the author's direction, and a second AI system reviewed them. People are responsible for all of it.</p>
+<h2 id="contact">Contact</h2>
+<p><a href="mailto:info@ani.ai"><span>info@ani.ai</span></a> · <a href="terms.html">Terms of use</a> · <a href="privacy.html">Privacy</a> · <a href="contribute.html">How to contribute</a> · <a href="method.html">Method</a></p>
+</main>
+<footer><nav aria-label="About this website"><a href="about.html">About</a><a href="method.html">Method</a><a href="search.html">Missing a study?</a><a href="contribute.html">Contribute</a><a href="about.html#how-to-cite">Cite</a><a href="about.html#licences">Licences</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:info@ani.ai">Contact</a></nav><p>AniBench 3.4, © 2026 ANI BIOME PBC and contributors. Code Apache-2.0, data CC BY 4.0. The studies are examples and our reading of public sources. For research, not medical advice.</p></footer>
+</body>
+</html>

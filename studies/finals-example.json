@@ -1,0 +1,111 @@
+{
+ "id": "finals-example",
+ "name": "XPRIZE-finals-style trial (hypothetical)",
+ "short": "Finals example",
+ "status": "hypothetical",
+ "group": "example",
+ "organism": "human",
+ "n": 100,
+ "url": "https://www.xprize.org/prizes/healthspan",
+ "summary": "A made-up one-year trial in 100 people aged 50 to 90 that measures what the public XPRIZE Healthspan finals rules ask for.",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 50,
+    "gives": [
+     "treatment"
+    ]
+   },
+   {
+    "n": 50,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "immune",
+   "assay": "Immune-cell composition and inflammatory markers",
+   "features": 70,
+   "n": 100,
+   "days": [
+    -30,
+    0,
+    180,
+    330,
+    365
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood count, metabolic panel and HbA1c",
+   "features": 36,
+   "n": 100,
+   "days": [
+    0,
+    180,
+    365
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Vital signs",
+   "features": 4,
+   "n": 100,
+   "days": [
+    -30,
+    0,
+    180,
+    270,
+    330,
+    365
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Six-minute walk, sit-to-stand, leg power, peak oxygen uptake",
+   "features": 4,
+   "n": 100,
+   "days": [
+    -30,
+    0,
+    330,
+    365
+   ],
+   "evidence": "web"
+  },
+  {
+   "system": "cognition",
+   "assay": "Eight computerised tests",
+   "features": 8,
+   "n": 100,
+   "days": [
+    -30,
+    0,
+    330,
+    365
+   ],
+   "evidence": "web"
+  },
+  {
+   "system": "exposure",
+   "assay": "Medicines and adherence",
+   "features": 2,
+   "n": 100,
+   "days": [
+    -30,
+    0,
+    180,
+    270,
+    330,
+    365
+   ],
+   "evidence": "estimate"
+  }
+ ],
+ "notes": "This trial does not exist. It is not the plan of ANI or of any other team. The groups, visits and tests follow the public Finals Rules and Regulations, version 2.0 of 1 December 2026: about 100 people, 50 treated and 50 controls, two visits before, two at the middle and two at the end. Peak oxygen uptake is recommended there, not required. Panel sizes are our assumptions. Teams may measure more, and most probably will."
+}

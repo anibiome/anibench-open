@@ -1,0 +1,381 @@
+{
+ "id": "dpp",
+ "name": "Diabetes Prevention Program and its Outcomes Study",
+ "short": "DPP / DPPOS",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 3234,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4623946/",
+ "summary": "3,234 adults at high risk of diabetes were given an intensive lifestyle programme, metformin or placebo for about three years, and most were then followed for some twenty years.",
+ "oversight": "approved",
+ "approval": "\"The institutional review board at each center approved the protocol\"; no number printed",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 1082,
+    "gives": []
+   },
+   {
+    "n": 1073,
+    "gives": [
+     "metformin"
+    ]
+   },
+   {
+    "n": 1079,
+    "gives": [
+     "intensive lifestyle programme"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "metabolome",
+   "assay": "Plasma metabolites, mass spectrometry (baseline)",
+   "features": 331,
+   "n": 2015,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "PMC6868469"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma polar metabolites, targeted mass spectrometry",
+   "features": 79,
+   "n": 757,
+   "days": [
+    0,
+    730
+   ],
+   "evidence": "paper",
+   "source": "PMC4839205"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Lipoprotein sizes and concentrations, NMR",
+   "features": 6,
+   "n": 2067,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "estimate",
+   "source": "PMC8016090"
+  },
+  {
+   "system": "genome",
+   "assay": "Genome-wide genotyping with imputation (metformin and placebo arms)",
+   "features": 500000,
+   "n": 1763,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "PMC10382652",
+   "arms": [
+    1,
+    2
+   ]
+  },
+  {
+   "system": "genome",
+   "assay": "Cardiometabochip genotyping",
+   "features": 200000,
+   "n": 3180,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "PMC5285480"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Circulating microRNAs in plasma",
+   "features": 58,
+   "n": 1000,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC10188307"
+  },
+  {
+   "system": "immune",
+   "assay": "Inflammation and vessel-wall proteins in blood",
+   "features": 9,
+   "n": 3009,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC6456055"
+  },
+  {
+   "system": "clinical",
+   "assay": "Glucose, glucose tolerance test, HbA1c, lipids and blood pressure, yearly during the trial",
+   "features": 7,
+   "n": 3234,
+   "days": {
+    "every": 365,
+    "for": 1095,
+    "from": 0
+   },
+   "evidence": "paper",
+   "source": "PMC6456055"
+  },
+  {
+   "system": "clinical",
+   "assay": "Fasting glucose and blood pressure, twice a year during the trial",
+   "features": 3,
+   "n": 3234,
+   "days": {
+    "every": 183,
+    "for": 1098,
+    "from": 0
+   },
+   "evidence": "paper",
+   "source": "PMC6456055"
+  },
+  {
+   "system": "clinical",
+   "assay": "Glucose tolerance test, fasting glucose, HbA1c and blood pressure, yearly to 15 years",
+   "features": 5,
+   "n": 2776,
+   "days": {
+    "every": 365,
+    "for": 5475,
+    "from": 0
+   },
+   "evidence": "paper",
+   "source": "PMC4623946"
+  },
+  {
+   "system": "clinical",
+   "assay": "Sex hormones and their binding protein",
+   "features": 5,
+   "n": 2898,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "PMC4596040"
+  },
+  {
+   "system": "clinical",
+   "assay": "Heart-rate variability, ECG",
+   "features": 3,
+   "n": 2132,
+   "days": [
+    5110
+   ],
+   "evidence": "paper",
+   "source": "PMC13646355"
+  },
+  {
+   "system": "clinical",
+   "assay": "Coronary artery calcium, CT",
+   "features": 1,
+   "n": 2029,
+   "days": [
+    5110
+   ],
+   "evidence": "paper",
+   "source": "PMC10727391"
+  },
+  {
+   "system": "clinical",
+   "assay": "Eye photographs for retinopathy",
+   "features": 1,
+   "n": 2776,
+   "days": [
+    5475
+   ],
+   "evidence": "estimate",
+   "source": "PMC4623946"
+  },
+  {
+   "system": "body",
+   "assay": "Weight, twice a year during the trial",
+   "features": 1,
+   "n": 3234,
+   "days": {
+    "every": 183,
+    "for": 1098,
+    "from": 0
+   },
+   "evidence": "paper",
+   "source": "PMC6456055"
+  },
+  {
+   "system": "body",
+   "assay": "Weight, yearly to 15 years",
+   "features": 1,
+   "n": 2776,
+   "days": {
+    "every": 365,
+    "for": 5475,
+    "from": 0
+   },
+   "evidence": "paper",
+   "source": "PMC4623946",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Visceral and under-skin belly fat, CT",
+   "features": 2,
+   "n": 555,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "abstract",
+   "source": "PMC5587076"
+  },
+  {
+   "system": "body",
+   "assay": "Belly fat, CT (baseline)",
+   "features": 2,
+   "n": 994,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC12527463"
+  },
+  {
+   "system": "body",
+   "assay": "Liver fat, CT",
+   "features": 1,
+   "n": 1876,
+   "days": [
+    5110
+   ],
+   "evidence": "paper",
+   "source": "PMC8530730"
+  },
+  {
+   "system": "body",
+   "assay": "Frailty tests: grip, walking speed, weight loss, exhaustion, activity",
+   "features": 5,
+   "n": 2289,
+   "days": [
+    4380,
+    5110
+   ],
+   "evidence": "abstract",
+   "source": "PMC8087265"
+  },
+  {
+   "system": "body",
+   "assay": "Six-minute walk",
+   "features": 1,
+   "n": 1694,
+   "days": [
+    6935
+   ],
+   "evidence": "paper",
+   "source": "PMC11688401"
+  },
+  {
+   "system": "cognition",
+   "assay": "Memory, processing speed and two fluency tests",
+   "features": 4,
+   "n": 2280,
+   "days": [
+    4380,
+    5110
+   ],
+   "evidence": "paper",
+   "source": "PMC5481986"
+  },
+  {
+   "system": "cognition",
+   "assay": "Repeat cognitive tests at about 19 years",
+   "features": 4,
+   "n": 1853,
+   "days": [
+    5110,
+    6935
+   ],
+   "evidence": "paper",
+   "source": "PMC10727391"
+  },
+  {
+   "system": "mood",
+   "assay": "Quality of life, SF-36",
+   "features": 8,
+   "n": 3210,
+   "days": {
+    "every": 365,
+    "for": 1095,
+    "from": 0
+   },
+   "evidence": "abstract",
+   "source": "PMC3890371, PMC3509296"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food frequency questionnaire",
+   "features": 117,
+   "n": 2914,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC7737274"
+  },
+  {
+   "system": "exposure",
+   "assay": "PFAS chemicals in plasma (lifestyle and placebo arms)",
+   "features": 13,
+   "n": 957,
+   "days": [
+    0,
+    730,
+    5110
+   ],
+   "evidence": "paper",
+   "source": "PMC8630734, PMC8490287",
+   "arms": [
+    1,
+    3
+   ]
+  },
+  {
+   "system": "exposure",
+   "assay": "Leisure activity questionnaire, yearly",
+   "features": 1,
+   "n": 1574,
+   "days": {
+    "every": 365,
+    "for": 4380,
+    "from": 0
+   },
+   "evidence": "paper",
+   "source": "PMC5318249"
+  },
+  {
+   "system": "daily",
+   "assay": "Waist accelerometer, 7 days",
+   "features": 1,
+   "n": 1574,
+   "days": {
+    "every": 1,
+    "for": 7,
+    "from": 4745
+   },
+   "evidence": "paper",
+   "source": "PMC5318249"
+  }
+ ],
+ "notes": "We found no published proteomics or DNA methylation in DPP or DPPOS participants, so none is credited. No cognitive test was found at the start: cognition begins about 12 years after randomisation. After the trial ended all groups were offered lifestyle training and the metformin group kept metformin, so later years compare the original assignment rather than a clean contrast. A fourth arm (troglitazone) was stopped early and is not counted. Our assumptions: 500,000 markers for the imputed genome scan and 200,000 for the Cardiometabochip (the DPP papers do not print the panel; another paper prints 'over 200,000'); 6 lipoprotein measures for NMR (a size and a concentration for three classes; the real panel is larger); yearly quality-of-life visits during the trial; all DPPOS joiners for eye photographs. Day numbers for calendar dates are ours: 1996-98, 1999-2001 and 2011-12 for PFAS are placed at days 0, 730 and 5110, and the accelerometer week (2010 to 2012) at about 13 years. The cognitive repeat at year 19 lists the people seen then and assumes they also had the year 14 tests. An Alzheimer extension (blood markers, brain MRI and PET, 1,654 people currently in the cohort) is under way and not credited because no result count was found. Several layers were read from abstracts only."
+}

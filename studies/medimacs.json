@@ -1,0 +1,209 @@
+{
+ "id": "medimacs",
+ "name": "MEDIMACS, Mediterranean diet after a heart attack",
+ "short": "MEDIMACS",
+ "status": "planned",
+ "group": "landmark",
+ "organism": "human",
+ "n": 100,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8588729/",
+ "summary": "A year of intensive Mediterranean diet coaching against standard diet advice in 100 people after an acute coronary event.",
+ "oversight": "approved",
+ "approval": "Ethics Committee of the Hospital General Universitario Gregorio Marañón, CEIC 209/18",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 50,
+    "gives": [
+     "mediterranean diet"
+    ]
+   },
+   {
+    "n": 50,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "epigenome",
+   "assay": "Methylation and microRNA of immune genes",
+   "features": 10,
+   "n": 100,
+   "days": [
+    0,
+    91,
+    183,
+    274,
+    365
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Cytokine gene expression",
+   "features": 10,
+   "n": 100,
+   "days": [
+    0,
+    91,
+    183,
+    274,
+    365
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate"
+  },
+  {
+   "system": "proteome",
+   "assay": "Blood and stool proteins, mass spectrometry",
+   "features": 300,
+   "n": 100,
+   "days": [
+    0,
+    91,
+    183,
+    274,
+    365
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Blood, urine and stool metabolites, NMR and mass spectrometry",
+   "features": 250,
+   "n": 100,
+   "days": [
+    0,
+    91,
+    183,
+    274,
+    365
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool: 16S and whole metagenomes",
+   "features": 1000,
+   "n": 100,
+   "days": [
+    0,
+    91,
+    183,
+    274,
+    365
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Mouth: 16S from saliva and tongue",
+   "features": 300,
+   "n": 100,
+   "days": [
+    0,
+    91,
+    183,
+    274,
+    365
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "immune",
+   "assay": "T, B, NK and other immune cells",
+   "features": 10,
+   "n": 100,
+   "days": [
+    0,
+    91,
+    183,
+    274,
+    365
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate"
+  },
+  {
+   "system": "immune",
+   "assay": "T cell receptor diversity, by sequencing",
+   "features": 1,
+   "n": 100,
+   "days": [
+    0,
+    91,
+    183,
+    274,
+    365
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure, lipids and blood sugar",
+   "features": 5,
+   "n": 100,
+   "days": [
+    0,
+    91,
+    183,
+    274,
+    365
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Coronary artery imaging (OCT) and flow",
+   "features": 10,
+   "n": 55,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food frequency questionnaire, 137 items",
+   "features": 137,
+   "n": 100,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Diet questionnaires, intervention arm only",
+   "features": 137,
+   "n": 50,
+   "days": [
+    0,
+    91,
+    183,
+    274,
+    365
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "arms": [
+    1
+   ]
+  }
+ ],
+ "notes": "The assays and visits come from the published protocol. The registry (NCT03842319) lists 100 people and completion in August 2022. The results paper (Rev Esp Cardiol 2025, 10.1016/j.rec.2025.01.008) is not open to us, not even as an abstract, and we found no published results for the molecular layers. So people per assay are the target and this card is an upper bound. Equal arms of 50 follow from the 1:1 allocation. Blood, urine, saliva, tongue and stool samples are taken at 0, 3, 6, 9 and 12 months, but the outcomes compare only 0 and 12 months; whether the middle samples were read is not known. Panel sizes are not printed for genes, proteins, metabolites and immune cells: our numbers are cautious readings, the least certain part of this card (300 proteins is what mass spectrometry found in Project Baseline plasma, rounded). The protocol expected 45% of people to refuse the second coronary procedure, so we use 55 there."
+}

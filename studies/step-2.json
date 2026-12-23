@@ -1,0 +1,102 @@
+{
+ "id": "step-2",
+ "name": "STEP 2: semaglutide for weight in type 2 diabetes",
+ "short": "STEP 2",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 1210,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11750704/",
+ "summary": "Adults with overweight or obesity and type 2 diabetes took weekly semaglutide 2.4 mg, 1.0 mg or placebo for 68 weeks, all with lifestyle support.",
+ "oversight": "approved",
+ "approval": "Ethics committee for the Region of Southern Denmark, H-21046833 (proteomic analyses)",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 404,
+    "gives": [
+     "semaglutide 2.4 mg",
+     "lifestyle programme"
+    ]
+   },
+   {
+    "n": 403,
+    "gives": [
+     "semaglutide 1.0 mg",
+     "lifestyle programme"
+    ]
+   },
+   {
+    "n": 403,
+    "gives": [
+     "lifestyle programme"
+    ]
+   }
+  ]
+ },
+ "notes": "The whole trial of 1,210 people, with group sizes and people per test from the posted results on ClinicalTrials.gov. The two doses are separate treatments. Proteins are a subset: 645 gave samples and 595 were left after quality control. 7,289 is a count of aptamers, about 6,400 different proteins. Where tests in one line have different counts, the smallest is used; the 11 blood tests take the 1,063 of insulin. PAI-1 (1,023 people) and four tests posted for two groups only are not counted. SF-36 counts its eight scales. Only the first and last visit are credited. The approval listed is for the protein work.",
+ "layers": [
+  {
+   "system": "proteome",
+   "assay": "SomaScan v4.1",
+   "features": 7289,
+   "n": 595,
+   "days": [
+    0,
+    476
+   ],
+   "evidence": "paper",
+   "source": "PMC11750704"
+  },
+  {
+   "system": "body",
+   "assay": "Weight, BMI and waist",
+   "features": 3,
+   "n": 1142,
+   "days": [
+    0,
+    476
+   ],
+   "evidence": "paper",
+   "source": "NCT03552757"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure, HbA1c, glucose, insulin and lipids",
+   "features": 11,
+   "n": 1063,
+   "days": [
+    0,
+    476
+   ],
+   "evidence": "paper",
+   "source": "NCT03552757"
+  },
+  {
+   "system": "immune",
+   "assay": "High-sensitivity CRP",
+   "features": 1,
+   "n": 1125,
+   "days": [
+    0,
+    476
+   ],
+   "evidence": "paper",
+   "source": "NCT03552757"
+  },
+  {
+   "system": "mood",
+   "assay": "SF-36 quality of life",
+   "features": 8,
+   "n": 1111,
+   "days": [
+    0,
+    476
+   ],
+   "evidence": "paper",
+   "source": "NCT03552757"
+  }
+ ]
+}

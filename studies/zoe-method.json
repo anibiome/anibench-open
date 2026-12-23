@@ -1,0 +1,93 @@
+{
+ "id": "zoe-method",
+ "name": "ZOE METHOD: personalised diet",
+ "short": "ZOE METHOD",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 347,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11271409/",
+ "summary": "A personalised diet programme against standard advice for 18 weeks.",
+ "oversight": "approved",
+ "approval": "Advarra IRB 00044316",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 177,
+    "gives": [
+     "personalised diet"
+    ],
+    "adaptive": true
+   },
+   {
+    "n": 170,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "microbiome",
+   "assay": "Stool metagenomes",
+   "features": 1000,
+   "n": 347,
+   "days": [
+    0,
+    133
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Lipids, glucose, insulin, blood pressure",
+   "features": 20,
+   "n": 347,
+   "days": [
+    0,
+    91,
+    133
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Weight and waist",
+   "features": 3,
+   "n": 347,
+   "days": [
+    0,
+    49,
+    91,
+    133
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "mood",
+   "assay": "Energy, sleep, mood, hunger",
+   "features": 4,
+   "n": 347,
+   "days": [
+    0,
+    49,
+    91,
+    133
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "exposure",
+   "assay": "Diet quality and intake",
+   "features": 30,
+   "n": 347,
+   "days": [
+    0,
+    91,
+    133
+   ],
+   "evidence": "paper"
+  }
+ ]
+}

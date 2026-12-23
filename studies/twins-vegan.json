@@ -1,0 +1,137 @@
+{
+ "id": "twins-vegan",
+ "name": "TwiNS: vegan versus omnivore identical twins",
+ "short": "TwiNS vegan twins",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 44,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690456/",
+ "summary": "22 pairs of identical twins, one twin on a healthy vegan diet and the other on a healthy omnivorous diet, for 8 weeks.",
+ "oversight": "approved",
+ "approval": "Stanford University Human Subjects Committee, IRB protocol 63955, approved 9 March 2022",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 22,
+    "gives": [
+     "vegan diet"
+    ]
+   },
+   {
+    "n": 22,
+    "gives": [
+     "healthy omnivorous diet"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "epigenome",
+   "assay": "Blood methylation array (EPIC)",
+   "features": 866836,
+   "n": 42,
+   "days": [
+    0,
+    56
+   ],
+   "evidence": "paper",
+   "source": "PMC11285457"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Serum untargeted metabolomics",
+   "features": 1367,
+   "n": 42,
+   "days": [
+    0,
+    28,
+    56
+   ],
+   "evidence": "paper",
+   "source": "PMC11741504"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Stool untargeted metabolomics",
+   "features": 1531,
+   "n": 42,
+   "days": [
+    0,
+    28,
+    56
+   ],
+   "evidence": "paper",
+   "source": "PMC11741504"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun metagenomes",
+   "features": 1000,
+   "n": 42,
+   "days": [
+    0,
+    28,
+    56
+   ],
+   "evidence": "paper",
+   "source": "PMC11741504"
+  },
+  {
+   "system": "immune",
+   "assay": "Serum inflammation proteins, Olink",
+   "features": 70,
+   "n": 42,
+   "days": [
+    0,
+    28,
+    56
+   ],
+   "evidence": "paper",
+   "source": "PMC11741504"
+  },
+  {
+   "system": "clinical",
+   "assay": "Fasting blood tests",
+   "features": 7,
+   "n": 42,
+   "days": [
+    0,
+    28,
+    56
+   ],
+   "evidence": "paper",
+   "source": "PMC10690456"
+  },
+  {
+   "system": "body",
+   "assay": "Weight",
+   "features": 1,
+   "n": 42,
+   "days": [
+    0,
+    28,
+    56
+   ],
+   "evidence": "paper",
+   "source": "PMC10690456"
+  },
+  {
+   "system": "exposure",
+   "assay": "Diet recalls, nutrient database",
+   "features": 165,
+   "n": 42,
+   "days": [
+    0,
+    28,
+    56
+   ],
+   "evidence": "paper",
+   "source": "PMC11741504"
+  }
+ ],
+ "notes": "22 pairs were randomised and 21 pairs (42 people) were analysed. The papers give one total of 42 for all assays and do not list missing samples per assay. The metabolome, microbiome and immune results come from a preprint; the clinical and methylation papers are peer-reviewed. The twin pairing removes genetic differences, which this card cannot show. There is no usual-diet group: both twins changed to a healthy diet, so change over time in both arms cannot be separated from taking part. Metagenome species counts are not printed. Glucose, LDL and the other blood tests are printed for baseline and week 8; the week 4 blood draw is described in Methods. Methylation-derived protein, metabolite and ageing scores are not counted as separate assays."
+}

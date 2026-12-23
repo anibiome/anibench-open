@@ -1,0 +1,60 @@
+{
+ "id": "blueprint-group",
+ "name": "Blueprint 90-day group study",
+ "short": "Blueprint group",
+ "status": "completed",
+ "group": "biohack",
+ "organism": "human",
+ "n": 1700,
+ "url": "https://gizmodo.com/test-subjects-for-bryan-johnsons-anti-aging-program-said-it-made-them-feel-sick-report-2000579299",
+ "summary": "About 1,700 customers took the products for 90 days. There was no comparison group.",
+ "oversight": "self-run",
+ "publication": "none",
+ "design": {
+  "randomised": false,
+  "arms": [
+   {
+    "n": 1700,
+    "gives": [
+     "Blueprint products"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "clinical",
+   "assay": "Testosterone, glucose, cholesterol and CRP",
+   "features": 4,
+   "n": 300,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "web"
+  },
+  {
+   "system": "body",
+   "assay": "Blood pressure",
+   "features": 1,
+   "n": 300,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "web"
+  },
+  {
+   "system": "mood",
+   "assay": "Depression symptoms",
+   "features": 1,
+   "n": 300,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "web"
+  }
+ ],
+ "notes": "Results were released for about 300 people, and only those count. The panel lists the markers named in his post and in press reports. The full panel was not published, and we found no ethics approval."
+}

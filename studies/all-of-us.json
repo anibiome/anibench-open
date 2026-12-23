@@ -1,0 +1,90 @@
+{
+ "id": "all-of-us",
+ "name": "All of Us, version 9",
+ "short": "All of Us",
+ "status": "ongoing",
+ "group": "landmark",
+ "organism": "human",
+ "n": 747000,
+ "url": "https://support.researchallofus.org/hc/en-us/articles/50653909888788",
+ "summary": "More than 747,000 people with surveys; genomes, health records and Fitbit data in subsets.",
+ "oversight": "approved",
+ "approval": "All of Us institutional review board",
+ "publication": "peer-reviewed",
+ "notes": "People per survey come from the public data browser. It does not say how long people wore a Fitbit, so only one day is credited for all 68,840. A 2026 paper prints that 13,593 of the 29,303 people with both Fitbit and health records had at least one year of data; that group is a second line with its four activity measures. The number of laboratory tests a typical person has is not printed; 50 is our reading. Fitbit data can start before enrolment and surveys were answered at different times; no typical gap is printed, so all lines stay on day 0 and links between them are not confirmed.",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Whole genome",
+   "features": 5000000,
+   "n": 535000,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Health-record laboratory data",
+   "features": 50,
+   "n": 439060,
+   "days": [
+    0
+   ],
+   "evidence": "web"
+  },
+  {
+   "system": "body",
+   "assay": "Physical measurements",
+   "features": 8,
+   "n": 600000,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "mood",
+   "assay": "Emotional health and wellbeing survey",
+   "features": 92,
+   "n": 137960,
+   "days": [
+    0
+   ],
+   "evidence": "web"
+  },
+  {
+   "system": "exposure",
+   "assay": "Lifestyle survey",
+   "features": 26,
+   "n": 674100,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "daily",
+   "assay": "Fitbit",
+   "features": 10,
+   "n": 68840,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "daily",
+   "assay": "Fitbit, people with a year or more",
+   "features": 4,
+   "n": 13593,
+   "days": {
+    "every": 1,
+    "for": 365,
+    "from": 0
+   },
+   "evidence": "paper",
+   "source": "PMC13743742"
+  }
+ ]
+}

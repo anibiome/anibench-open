@@ -1,0 +1,23 @@
+{
+ "id": "ch-cells",
+ "name": "Cell atlas",
+ "short": "Cells",
+ "status": "hypothetical",
+ "group": "challenge",
+ "organism": "cells",
+ "n": 10000,
+ "url": "",
+ "summary": "A large cell screen. AniBench scores living people only.",
+ "layers": [
+  {
+   "system": "transcriptome",
+   "assay": "Single-cell RNA",
+   "features": 600000,
+   "n": 10000,
+   "days": [
+    0
+   ],
+   "evidence": "estimate"
+  }
+ ]
+}

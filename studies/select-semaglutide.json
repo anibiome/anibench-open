@@ -1,0 +1,155 @@
+{
+ "id": "select-semaglutide",
+ "name": "SELECT, Semaglutide Effects on Heart Disease and Stroke in Patients With Overweight or Obesity",
+ "short": "SELECT",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 17604,
+ "url": "https://pubmed.ncbi.nlm.nih.gov/37952131/",
+ "summary": "17,604 adults with heart disease and overweight but no diabetes were given weekly semaglutide or placebo and followed for about three years.",
+ "oversight": "approved",
+ "approval": "Institutional review board and ethics committee at each site; no number printed",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 8803,
+    "gives": [
+     "semaglutide 2.4 mg"
+    ]
+   },
+   {
+    "n": 8801,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "proteome",
+   "assay": "Serum proteins, SomaScan (age 65 or older)",
+   "features": 7000,
+   "n": 2970,
+   "days": [
+    0,
+    728
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452022/"
+  },
+  {
+   "system": "immune",
+   "assay": "High-sensitivity CRP",
+   "features": 1,
+   "n": 14872,
+   "days": [
+    0,
+    728
+   ],
+   "evidence": "web",
+   "source": "https://clinicaltrials.gov/study/NCT03574597"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure, pulse, cholesterol, triglycerides and HbA1c",
+   "features": 8,
+   "n": 14226,
+   "days": [
+    0,
+    728
+   ],
+   "evidence": "web",
+   "source": "https://clinicaltrials.gov/study/NCT03574597"
+  },
+  {
+   "system": "clinical",
+   "assay": "HbA1c, baseline, week 20 and yearly",
+   "features": 1,
+   "n": 14790,
+   "days": [
+    0,
+    140,
+    364,
+    728
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11282385/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Kidney markers in blood and urine",
+   "features": 2,
+   "n": 14226,
+   "days": [
+    0,
+    728
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13789446/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure, repeated",
+   "features": 2,
+   "n": 14859,
+   "days": [
+    0,
+    84,
+    140,
+    273,
+    364,
+    546,
+    728
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13789446/"
+  },
+  {
+   "system": "body",
+   "assay": "Weight and waist",
+   "features": 2,
+   "n": 14646,
+   "days": [
+    0,
+    728
+   ],
+   "evidence": "web",
+   "source": "https://clinicaltrials.gov/study/NCT03574597"
+  },
+  {
+   "system": "body",
+   "assay": "Weight, repeated",
+   "features": 1,
+   "n": 14852,
+   "days": [
+    0,
+    84,
+    140,
+    273,
+    364,
+    546,
+    728
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13789446/"
+  },
+  {
+   "system": "mood",
+   "assay": "Quality of life, EQ-5D index and scale",
+   "features": 2,
+   "n": 13426,
+   "days": [
+    0,
+    728
+   ],
+   "evidence": "web",
+   "source": "https://clinicaltrials.gov/study/NCT03574597"
+  }
+ ],
+ "notes": "Randomised one to one, double blind. People in repeated layers are those with a value at week 104 on ClinicalTrials.gov, added over both arms (the smallest marker in a panel is used), not the 17,604 enrolled. Mean follow-up for events was 39.8 months. Weight was reported up to week 208, but we did not find how many people were weighed then, so layers stop at week 104. Estimates: the week-104 people are used for the visits before it, and kidney markers (eGFR and urine albumin) are given the same people and days as the other blood tests. Serum was also collected at week 20; no proteins from it were found for a stated number of people. A 2026 preprint pools SomaScan-type data from 10,052 people over five semaglutide trials, but does not say in its abstract how many are from SELECT, so it is not credited. The SomaScan paper prints 'about 7,000 proteins'. We found no published genome data by participant count."
+}

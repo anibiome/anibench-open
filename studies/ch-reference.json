@@ -1,0 +1,356 @@
+{
+ "id": "ch-reference",
+ "name": "Reference study",
+ "short": "Reference",
+ "status": "hypothetical",
+ "group": "challenge",
+ "organism": "human",
+ "n": 2500,
+ "url": "",
+ "summary": "2,500 people, all 16 systems fully read, monthly deep visits, a factorial of two treatments, and an adaptive arm.",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 500,
+    "gives": []
+   },
+   {
+    "n": 500,
+    "gives": [
+     "A"
+    ]
+   },
+   {
+    "n": 500,
+    "gives": [
+     "B"
+    ]
+   },
+   {
+    "n": 500,
+    "gives": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "n": 500,
+    "gives": [
+     "A",
+     "B"
+    ],
+    "adaptive": true
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Full panel",
+   "features": 5000000,
+   "n": 2500,
+   "days": [
+    0
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Full panel",
+   "features": 28000000,
+   "n": 2500,
+   "days": [
+    -30,
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330,
+    360
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Full panel",
+   "features": 600000,
+   "n": 2500,
+   "days": [
+    -30,
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330,
+    360
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "proteome",
+   "assay": "Full panel",
+   "features": 11000,
+   "n": 2500,
+   "days": [
+    -30,
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330,
+    360
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Full panel",
+   "features": 5000,
+   "n": 2500,
+   "days": [
+    -30,
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330,
+    360
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "glycome",
+   "assay": "Full panel",
+   "features": 200,
+   "n": 2500,
+   "days": [
+    -30,
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330,
+    360
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Full panel",
+   "features": 5000,
+   "n": 2500,
+   "days": [
+    -30,
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330,
+    360
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "immune",
+   "assay": "Full panel",
+   "features": 500,
+   "n": 2500,
+   "days": [
+    -30,
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330,
+    360
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Full panel",
+   "features": 100,
+   "n": 2500,
+   "days": [
+    -30,
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330,
+    360
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Full panel",
+   "features": 50,
+   "n": 2500,
+   "days": [
+    -30,
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330,
+    360
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "brain",
+   "assay": "Full panel",
+   "features": 1000,
+   "n": 2500,
+   "days": [
+    -30,
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330,
+    360
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "cognition",
+   "assay": "Full panel",
+   "features": 20,
+   "n": 2500,
+   "days": [
+    -30,
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330,
+    360
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "mood",
+   "assay": "Full panel",
+   "features": 20,
+   "n": 2500,
+   "days": {
+    "every": 1,
+    "for": 365
+   },
+   "evidence": "estimate"
+  },
+  {
+   "system": "appearance",
+   "assay": "Full panel",
+   "features": 500,
+   "n": 2500,
+   "days": {
+    "every": 1,
+    "for": 365
+   },
+   "evidence": "estimate"
+  },
+  {
+   "system": "daily",
+   "assay": "Full panel",
+   "features": 100,
+   "n": 2500,
+   "days": {
+    "every": 1,
+    "for": 365
+   },
+   "evidence": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Full panel",
+   "features": 100,
+   "n": 2500,
+   "days": {
+    "every": 1,
+    "for": 365
+   },
+   "evidence": "estimate"
+  }
+ ]
+}

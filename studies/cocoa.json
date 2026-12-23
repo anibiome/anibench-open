@@ -1,0 +1,215 @@
+{
+ "id": "cocoa",
+ "name": "Coaching for Cognition in Alzheimer's (COCOA)",
+ "short": "COCOA",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 55,
+ "url": "https://doi.org/10.3233/JAD-230403",
+ "summary": "Two years of personal lifestyle coaching by phone against usual care in 55 people with early Alzheimer's disease.",
+ "oversight": "approved",
+ "approval": "Western Institutional Review Board, protocol 20172152",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 24,
+    "gives": []
+   },
+   {
+    "n": 31,
+    "gives": [
+     "lifestyle coaching"
+    ],
+    "adaptive": true
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "DNA for genomic analysis",
+   "features": 500000,
+   "n": 55,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9322829/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Olink plasma proteins",
+   "features": 443,
+   "n": 42,
+   "days": [
+    0,
+    122,
+    243,
+    365,
+    548,
+    730
+   ],
+   "evidence": "paper",
+   "source": "https://www.medrxiv.org/content/10.1101/2022.09.27.22280385"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Metabolon plasma metabolites",
+   "features": 952,
+   "n": 42,
+   "days": [
+    0,
+    122,
+    243,
+    365,
+    548,
+    730
+   ],
+   "evidence": "paper",
+   "source": "https://www.medrxiv.org/content/10.1101/2022.09.27.22280385"
+  },
+  {
+   "system": "clinical",
+   "assay": "Clinical laboratory tests",
+   "features": 53,
+   "n": 43,
+   "days": [
+    0,
+    122,
+    243,
+    365,
+    548,
+    730
+   ],
+   "evidence": "paper",
+   "source": "https://www.medrxiv.org/content/10.1101/2022.09.27.22280385"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool microbiome",
+   "features": 300,
+   "n": 42,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9322829/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Cortisol in saliva, four samples in a day",
+   "features": 4,
+   "n": 42,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9322829/"
+  },
+  {
+   "system": "body",
+   "assay": "Body weight and waist",
+   "features": 2,
+   "n": 48,
+   "days": [
+    0,
+    122,
+    243,
+    365,
+    548,
+    730
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9322829/"
+  },
+  {
+   "system": "cognition",
+   "assay": "Memory Performance Index and MCI Screen",
+   "features": 1,
+   "n": 48,
+   "days": [
+    0,
+    122,
+    243,
+    365,
+    548,
+    730
+   ],
+   "evidence": "paper",
+   "source": "https://www.medrxiv.org/content/10.1101/2022.09.27.22280385"
+  },
+  {
+   "system": "cognition",
+   "assay": "Executive function battery (D-KEFS), MoCA and daily function (FAST)",
+   "features": 3,
+   "n": 42,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9322829/"
+  },
+  {
+   "system": "mood",
+   "assay": "Stress, happiness and depression questionnaires",
+   "features": 3,
+   "n": 48,
+   "days": [
+    0,
+    122,
+    243,
+    365,
+    548,
+    730
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9322829/"
+  },
+  {
+   "system": "daily",
+   "assay": "Fitbit: activity, heart rate and sleep",
+   "features": 3,
+   "n": 48,
+   "days": {
+    "every": 1,
+    "for": 730
+   },
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9322829/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Digestion, diet, exercise, sleep, alcohol and environment questionnaire",
+   "features": 7,
+   "n": 48,
+   "days": [
+    0,
+    122,
+    243,
+    365,
+    548,
+    730
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9322829/"
+  }
+ ],
+ "notes": "The results paper is open only as an abstract, so numbers of people come from its preprint. 42 people had at least two blood draws with proteins and metabolites, 43 had two with clinical tests, 48 had two memory tests. The protocol sets blood draws at 0, 4, 8, 12, 18 and 24 months; most people did not attend all of them, so this card is an upper bound. People with genome, stool, saliva, questionnaire and Fitbit data are not printed: we use the number with repeated visits. How stool and DNA were read is not printed: we use 16S (300) and genotyping (500,000), the cautious conventions. No microbiome or cortisol results are published. The control group received written guidelines, counted as usual care."
+}

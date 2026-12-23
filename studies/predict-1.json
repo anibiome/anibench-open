@@ -1,0 +1,158 @@
+{
+ "id": "predict-1",
+ "name": "PREDICT 1: response to meals",
+ "short": "PREDICT 1",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 1002,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8265154/",
+ "summary": "1,002 adults ate standard meals for two weeks while wearing a glucose sensor.",
+ "oversight": "approved",
+ "approval": "UK Research Ethics Committee and a US IRB",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": false,
+  "arms": [
+   {
+    "n": 1002,
+    "gives": [
+     "standard meals"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Genotyping subset",
+   "features": 500000,
+   "n": 241,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "NMR, fasting and after meals",
+   "features": 250,
+   "n": 1002,
+   "days": [
+    0,
+    0.17,
+    0.25
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "PMC8353542"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool metagenomes",
+   "features": 1000,
+   "n": 1001,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC8353542"
+  },
+  {
+   "system": "clinical",
+   "assay": "Glucose, insulin, C-peptide and fat after meals",
+   "features": 4,
+   "n": 1002,
+   "days": [
+    0,
+    0.01,
+    0.02,
+    0.04,
+    0.08,
+    0.13,
+    0.17,
+    0.21,
+    0.23,
+    0.25
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Body composition",
+   "features": 5,
+   "n": 1002,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "mood",
+   "assay": "Hunger and alertness",
+   "features": 2,
+   "n": 1002,
+   "days": {
+    "every": 1,
+    "for": 13,
+    "from": 0
+   },
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "daily",
+   "assay": "Glucose sensor, activity and sleep",
+   "features": 40,
+   "n": 958,
+   "days": {
+    "every": 1,
+    "for": 13,
+    "from": 0
+   },
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Weighed and logged meals",
+   "features": 100,
+   "n": 1002,
+   "days": {
+    "every": 1,
+    "for": 13,
+    "from": 0
+   },
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool metagenomes, repeated",
+   "features": 1000,
+   "n": 105,
+   "days": [
+    0,
+    14
+   ],
+   "evidence": "paper",
+   "source": "PMC8353542"
+  },
+  {
+   "system": "clinical",
+   "assay": "Home blood spots after meals",
+   "features": 2,
+   "n": 920,
+   "days": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  }
+ ],
+ "notes": "The registry lists one group without a comparison arm. Ten blood draws were taken over six hours; the exact minutes between them are our reading."
+}

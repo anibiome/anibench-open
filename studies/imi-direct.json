@@ -1,0 +1,195 @@
+{
+ "id": "imi-direct",
+ "name": "IMI DIRECT, Diabetes Research on Patient Stratification cohorts",
+ "short": "IMI DIRECT cohorts",
+ "status": "completed",
+ "group": "cohort",
+ "organism": "human",
+ "n": 3029,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6677872/",
+ "summary": "About 3,000 European adults, most at risk of type 2 diabetes and 795 newly diagnosed, were followed for 3 to 4 years, with nobody assigned a treatment.",
+ "oversight": "approved",
+ "approval": "Regional research ethics review boards of each centre, including Lund 20130312105459927 and Copenhagen H-1-2012-166",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Genotyping array",
+   "features": 517958,
+   "n": 3029,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood RNA-seq",
+   "features": 16209,
+   "n": 3029,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7304567/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma proteins, targeted panels",
+   "features": 483,
+   "n": 3029,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7304567/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma proteins, antibody arrays",
+   "features": 377,
+   "n": 3029,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7304567/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma metabolites, targeted and untargeted",
+   "features": 911,
+   "n": 3000,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11604760/"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun metagenomics, repeated",
+   "features": 754,
+   "n": 486,
+   "days": [
+    0,
+    1460
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12261804/"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun metagenomics, diabetes cohort",
+   "features": 1000,
+   "n": 257,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10017515/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Glucose, insulin and other blood tests, both cohorts",
+   "features": 20,
+   "n": 2916,
+   "days": [
+    0
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Glucose, insulin and blood pressure, people at risk",
+   "features": 10,
+   "n": 1729,
+   "days": [
+    0,
+    548,
+    1460
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Glucose, insulin and blood pressure, diabetes cohort",
+   "features": 10,
+   "n": 552,
+   "days": [
+    0,
+    548,
+    1096
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Weight, height, BMI and waist, people at risk",
+   "features": 4,
+   "n": 1729,
+   "days": [
+    0,
+    548,
+    1460
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Weight, height, BMI and waist, diabetes cohort",
+   "features": 4,
+   "n": 552,
+   "days": [
+    0,
+    548,
+    1096
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Abdominal, liver and pancreas fat, MRI",
+   "features": 7,
+   "n": 1514,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7304567/"
+  },
+  {
+   "system": "mood",
+   "assay": "Quality-of-life form (SF-12)",
+   "features": 2,
+   "n": 2916,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4018481/"
+  },
+  {
+   "system": "daily",
+   "assay": "Activity sensor, ten days",
+   "features": 5,
+   "n": 2436,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food record and habit questionnaire",
+   "features": 9,
+   "n": 2771,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  }
+ ],
+ "notes": "Two observational cohorts studied with matched protocols: people at risk (visits at 0, 18 and 48 months) and people newly diagnosed with type 2 diabetes (0, 18 and 36 months). This is not the DiRECT weight-loss trial. The 3,029 people are those with omics data, including people who had developed diabetes by the first visit; 2,916 met every entry rule. Almost all omics were run once, at the first visit. Stool sequencing was repeated after 4 years in 486 people at risk. For the diabetes cohort the 257 people are 789 minus the 532 printed as having no stool data, and the 1,000 species convention is used. Genotyping is 517,958 markers before imputation, for 3,032 samples, capped here at 3,029. The two protein layers are 483 targeted proteins and 377 antibody measurements. People with sensor and food records are the sums of the two columns of the baseline table (1,714 and 722; 2,064 and 707). The number who filled in the quality-of-life form is not printed. Physical activity, diet and MRI were part of the follow-up protocol, but the follow-up table prints no numbers for them, so only the first visit is credited. The diabetes cohort count at 18 and 36 months uses the 552 people seen at the last visit. No methylation, glycan, brain, cognition or appearance data were found."
+}

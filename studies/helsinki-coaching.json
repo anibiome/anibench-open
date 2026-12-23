@@ -1,0 +1,201 @@
+{
+ "id": "helsinki-coaching",
+ "name": "Data-driven health coaching in Helsinki (Marabita 2022)",
+ "short": "Helsinki coaching",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 96,
+ "url": "https://doi.org/10.1016/j.cels.2021.11.001",
+ "summary": "96 adults were shown their own health data and coached on lifestyle, with five visits over 14 months.",
+ "oversight": "approved",
+ "approval": "Coordinating Ethics Committee of the Helsinki University Hospital; no number printed",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": false,
+  "arms": [
+   {
+    "n": 96,
+    "gives": [
+     "lifestyle coaching with data feedback"
+    ],
+    "adaptive": true
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Genotyping array with imputation",
+   "features": 547000,
+   "n": 96,
+   "days": [
+    -107
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "proteome",
+   "assay": "Olink, six panels",
+   "features": 501,
+   "n": 96,
+   "days": [
+    -107,
+    0,
+    107,
+    228,
+    320
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma metabolites, GC-MS and LC-MS",
+   "features": 356,
+   "n": 96,
+   "days": [
+    -107,
+    0,
+    107,
+    228,
+    320
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "immune",
+   "assay": "Autoantibodies",
+   "features": 174,
+   "n": 96,
+   "days": [
+    -107,
+    0,
+    107,
+    228,
+    320
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool 16S",
+   "features": 328,
+   "n": 96,
+   "days": [
+    -107,
+    0,
+    107,
+    228,
+    320
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Clinical blood tests",
+   "features": 22,
+   "n": 96,
+   "days": [
+    -107,
+    0,
+    107,
+    228,
+    320
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Saliva cortisol",
+   "features": 6,
+   "n": 96,
+   "days": [
+    -107,
+    0,
+    107,
+    228,
+    320
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Body size, blood pressure and pulse",
+   "features": 7,
+   "n": 96,
+   "days": [
+    -107,
+    0,
+    107,
+    228,
+    320
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Fitness tests at home",
+   "features": 6,
+   "n": 96,
+   "days": [
+    -107,
+    0,
+    107,
+    228,
+    320
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Diet, smoking, alcohol and activity questionnaire",
+   "features": 4,
+   "n": 96,
+   "days": [
+    -107,
+    0,
+    107,
+    228,
+    320
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "mood",
+   "assay": "Mental wellbeing questionnaire",
+   "features": 1,
+   "n": 96,
+   "days": [
+    -107,
+    0,
+    107,
+    228,
+    320
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "daily",
+   "assay": "Smartwatch: activity, energy use and sleep",
+   "features": 3,
+   "n": 96,
+   "days": {
+    "every": 1,
+    "for": 320,
+    "from": 0
+   },
+   "evidence": "paper",
+   "n_source": "estimate"
+  }
+ ],
+ "notes": "Everyone was coached; there was no control group. Day 0 is visit 2, when people first saw their data and which the paper uses as its baseline; the personal trainers joined at visit 3. Visits were at months 0, 3.5, 7, 11 and 14. The journal version is closed, so numbers were read in the public preprint. Proteins (501 of 552) and autoantibodies (174 of 339) are counted after quality control. Stool features are genera; there were 8,741 sequence variants. The inflammation panel is inside the 501 proteins. The paper prints 96 people for the whole set and 359 samples with every omics layer out of a possible 480, but not people per assay, so every n is an upper estimate. Questionnaires had 150 to 190 questions; only 4 topics and one wellbeing score are counted because the scores used are not itemised. A urine dipstick test at each visit is not credited."
+}

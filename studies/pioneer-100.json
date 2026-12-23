@@ -1,0 +1,99 @@
+{
+ "id": "pioneer-100",
+ "name": "Pioneer 100 wellness study",
+ "short": "Pioneer 100",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 108,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5568837/",
+ "summary": "108 people, three deep rounds in nine months, and daily activity tracking.",
+ "oversight": "approved",
+ "approval": "Western IRB 20121979",
+ "publication": "peer-reviewed",
+ "notes": "Coaching was part of the study but was not compared with anything, so it is scored as an observational cohort. Fitbit: 64% of the 108 wore it for at least 40 days, so the card credits 69 people for 40 days; sleep tracking gave no usable data. People were asked to record weight, blood pressure and heart rate every week, but the paper says compliance was low, so only one reading is credited. Four saliva samples in a day for cortisol were also taken and may already be among the 218 tests.",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Whole genome",
+   "features": 5000000,
+   "n": 108,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma proteins",
+   "features": 262,
+   "n": 108,
+   "days": [
+    0,
+    90,
+    180
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Metabolites",
+   "features": 643,
+   "n": 108,
+   "days": [
+    0,
+    90,
+    180
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool 16S",
+   "features": 300,
+   "n": 108,
+   "days": [
+    0,
+    90,
+    180
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Clinical laboratory tests",
+   "features": 218,
+   "n": 108,
+   "days": [
+    0,
+    90,
+    180
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "daily",
+   "assay": "Fitbit activity",
+   "features": 1,
+   "n": 69,
+   "days": {
+    "every": 1,
+    "for": 40,
+    "from": 0
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Weight, blood pressure and resting heart rate, self-measured",
+   "features": 4,
+   "n": 108,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC5568837",
+   "n_source": "estimate"
+  }
+ ]
+}

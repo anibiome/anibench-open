@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+.DS_Store
+# participant-level inputs for calibration never enter the repository
+/private/
+*.RData
+*.rds
+*.csv.gz

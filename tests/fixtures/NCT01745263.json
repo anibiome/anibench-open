@@ -1,0 +1,383 @@
+{
+ "protocolSection": {
+  "identificationModule": {
+   "nctId": "NCT01745263",
+   "orgStudyIdInfo": {
+    "id": "KEK-ZH-2012-0249"
+   },
+   "secondaryIdInfos": [
+    {
+     "id": "DO-HEALTH",
+     "type": "OTHER_GRANT",
+     "domain": "European Commission (project number 278588)"
+    }
+   ],
+   "organization": {
+    "fullName": "University of Zurich",
+    "class": "OTHER"
+   },
+   "briefTitle": "DO-HEALTH / Vitamin D3 - Omega3 - Home Exercise - Healthy Ageing and Longevity Trial",
+   "officialTitle": "Vitamin D3 - Omega3 - Home Exercise - Healthy Ageing and Longevity Trial (Acronym: DO-HEALTH)",
+   "acronym": "DO-HEALTH"
+  },
+  "designModule": {
+   "studyType": "INTERVENTIONAL",
+   "phases": [
+    "PHASE3"
+   ],
+   "designInfo": {
+    "allocation": "RANDOMIZED",
+    "interventionModel": "FACTORIAL",
+    "primaryPurpose": "PREVENTION",
+    "maskingInfo": {
+     "masking": "QUADRUPLE",
+     "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+     ]
+    }
+   },
+   "enrollmentInfo": {
+    "count": 2157,
+    "type": "ACTUAL"
+   }
+  },
+  "outcomesModule": {
+   "primaryOutcomes": [
+    {
+     "measure": "Bone: Incident non-vertebral fractures over 36 months",
+     "description": "Confirmed by medical and/or x-ray reports",
+     "timeFrame": "over 36 months"
+    },
+    {
+     "measure": "Muscle: Functional decline (lower extremity function)",
+     "description": "Measured with the SPPB (short physical performance test battery)",
+     "timeFrame": "Baseline, 12, 24 and 36 months"
+    },
+    {
+     "measure": "Cardio-vascular: Systolic and diastolic blood pressure change",
+     "description": "Standardized blood pressure assessment in sitting position",
+     "timeFrame": "Baseline, 12, 24 and 36 months"
+    },
+    {
+     "measure": "Brain: Cognitive decline",
+     "description": "Montreal Cognitive Assessment (MoCA)",
+     "timeFrame": "Baseline, 12, 24 and 36 months"
+    },
+    {
+     "measure": "Immunity: Rate of any infections",
+     "description": "3-monthly incident infection protocol",
+     "timeFrame": "Baseline, and every 3 months up to 36 months"
+    }
+   ],
+   "secondaryOutcomes": [
+    {
+     "measure": "Bone: Incident hip fractures",
+     "description": "Based on medical records and/or x-ray reports",
+     "timeFrame": "36 months"
+    },
+    {
+     "measure": "Bone: Incident total fractures",
+     "description": "Combined non-vertebral and vertebral fractures among subgroup of 1502 participants with DXA vertebral morphometry assessment",
+     "timeFrame": "36 months"
+    },
+    {
+     "measure": "Bone: Incident vertebral fractures",
+     "description": "Based on DXA vertebral morphometry among subset of 1502 participants",
+     "timeFrame": "36 months"
+    },
+    {
+     "measure": "Bone: Bone mineral density decrease at the lumbar spine and hip",
+     "description": "Assessed in a subset of 1502 participants with DXA measurements",
+     "timeFrame": "Baseline, 12, 24, and 36 months"
+    },
+    {
+     "measure": "Muscle: Rate of falls",
+     "description": "Any low trauma fall, injurious fall",
+     "timeFrame": "Assessed every 3 months over 36 months"
+    },
+    {
+     "measure": "Muscle: reaction time and grip strength",
+     "description": "Reaction time will be assessed with the repeated sit-to-stand test; grip strength will be assessed with the Martin Vigorimeter",
+     "timeFrame": "Baseline, 12,24,36 months"
+    },
+    {
+     "measure": "Muscle: Muscle mass decrease at upper and lower extremities",
+     "description": "Subset of 1502 participants with DXA measurements",
+     "timeFrame": "Baseline, 12,24,36 months"
+    },
+    {
+     "measure": "Muscle: Dual tasking 10-meter gait speed",
+     "timeFrame": "Baseline, 12,24 and 36 months"
+    },
+    {
+     "measure": "Muscle/Bone: musculoskeletal pain",
+     "description": "Assessed with the McGill questionnaire",
+     "timeFrame": "Baseline, 12,24, and 36 months"
+    },
+    {
+     "measure": "Cardio-vascular: Incident Hypertension",
+     "timeFrame": "36 months"
+    },
+    {
+     "measure": "Brain: mental health decline",
+     "description": "Assessed with Geriatric Depression Scale",
+     "timeFrame": "Baseline, 12,24, and 36 months"
+    },
+    {
+     "measure": "Brain: Incident Depression",
+     "timeFrame": "36 months"
+    },
+    {
+     "measure": "Brain/Muscle: Dual tasking gait variability",
+     "description": "Subset of 250 participants",
+     "timeFrame": "Baseline, 12, 24 and 36 months"
+    },
+    {
+     "measure": "Immunity: Rate of upper respiratory infections / rate of flu-like illness",
+     "description": "Assessed with infection protocol every 3 months",
+     "timeFrame": "36 months"
+    },
+    {
+     "measure": "Immunity: Incident severe infections that lead to hospital admission",
+     "timeFrame": "36 months"
+    },
+    {
+     "measure": "Cartilage/Bone: Severity of knee pain in participants with symptomatic knee osteoarthritis",
+     "description": "Assessed with the KOOS questionnaire. Knee OA assessment with modified ACR criteria.",
+     "timeFrame": "Baseline, 12, 24 and 36 months"
+    },
+    {
+     "measure": "Cartilage/Bone: Rate of knee buckling",
+     "description": "Questionnaire-based.",
+     "timeFrame": "Baseline, 12,24,36 months"
+    },
+    {
+     "measure": "Cartilage/Bone: NSAID use / number of joints with pain",
+     "description": "Assessed by questionnaire and homunculus figure",
+     "timeFrame": "Baseline, 12, 24, 36 months"
+    },
+    {
+     "measure": "Dental: Decline in oral health",
+     "description": "Assessed with questionnaire.",
+     "timeFrame": "Baseline, 12,24 and 36 months"
+    },
+    {
+     "measure": "Dental: Tooth loss",
+     "description": "Assessed by tooth count at every clinical visit",
+     "timeFrame": "36 months"
+    },
+    {
+     "measure": "Gastro-Intestinal: rate of GI symptoms",
+     "description": "Assessed with ROME III questionnaire.",
+     "timeFrame": "Baseline, 12, 24 and 36 months"
+    },
+    {
+     "measure": "Glucose-Metabolic: Change in fasting glucose, insulin levels (QUICKI, HOMA index)",
+     "description": "Laboratory measures at the Central DO-HEALTH Laboratory (Institute of Clinical Chemistry at the University Hospital Zurich)",
+     "timeFrame": "Baseline, 12,24,36 months"
+    },
+    {
+     "measure": "Glucose-Metabolic: Body composition",
+     "description": "Subset of 1502 participants with DXA measurements",
+     "timeFrame": "Baseline, 12, 24, 36 months"
+    },
+    {
+     "measure": "Kidney: Decline in kidney function",
+     "description": "Blood creatinine levels and estimated glomerular filtration rate",
+     "timeFrame": "Baseline, 12, 24, and 36 months"
+    },
+    {
+     "measure": "Global Health: Quality of life",
+     "description": "Assessed with questionnaire (EuroQuol).",
+     "timeFrame": "Every 6 months"
+    },
+    {
+     "measure": "Global Health: Incident disability regarding activities of daily living",
+     "description": "Assessed with HAQ-PROMIS questionnaire",
+     "timeFrame": "Baseline, 12, 24 and 36 months"
+    },
+    {
+     "measure": "Global Health: Incident nursing home admission",
+     "timeFrame": "36 months"
+    },
+    {
+     "measure": "Global Health: Mortality",
+     "timeFrame": "36 months"
+    }
+   ],
+   "otherOutcomes": [
+    {
+     "measure": "Biomarker endpoints",
+     "timeFrame": "Baseline, 12, 24, and 36 months"
+    },
+    {
+     "measure": "Bone: Incident repeat fractures",
+     "description": "Any repeat non-vertebral fractures in all participants, vertebral fractures and total fractures among subset of 1502 seniors with yearly DXA measurements",
+     "timeFrame": "36 months"
+    },
+    {
+     "measure": "BONE: Functional recovery after long bone fracture",
+     "timeFrame": "36 months"
+    },
+    {
+     "measure": "Muscle: Incident sarcopenia / incident frailty / decline in physical function",
+     "description": "Incident sarcopenia (among subset of 1502 seniors with yearly DXA measurements), incident frailty (questionnaire), decline in physical activity (questionnaire)",
+     "timeFrame": "36 months"
+    },
+    {
+     "measure": "Cardio-vascular: Major cardio-vascular events",
+     "description": "Major cardiovascular events as a composite endpoint (any event: myocardial infarction, stroke, revascularization procedures of CABG and PCI, incident congestive heart disease, cardiovascular mortality); individual endpoints: myocardial infarction, stroke, incident congestive heart disease, and cardiovascular mortality (assessed every 3 months over 36 months)",
+     "timeFrame": "36 months"
+    },
+    {
+     "measure": "Brain: incident dementia",
+     "timeFrame": "36 months"
+    },
+    {
+     "measure": "Immunity: Incident cancer / rate of implant infections / rate of gastro-intestinal infections",
+     "description": "Incident cancer (any cancer, gastro-intestinal, breast cancer in women, prostate cancer in men); rate of implant infections after total hip or knee replacement (due to fracture or osteoarthritis); rate of gastro-intestinal infections",
+     "timeFrame": "36 months"
+    },
+    {
+     "measure": "Cartilage/bone: Incident osteoarthritis",
+     "description": "Incident symptomatic knee osteoarthritis; incident symptomatic hip osteoarthritis, incident symptomatic hand osteoarthritis; composite endpoint: incident symptomatic knee, hip or hand osteoarthritis; severity of hip pain in those with prevalent symptomatic hip osteoarthritis, severity of hand pain in those with prevalent symptomatic hand osteoarthritis",
+     "timeFrame": "Baseline, 12, 24, and 36 months"
+    },
+    {
+     "measure": "Adherence laboratory",
+     "description": "Serum 25(OH)D concentrations (measured both by an automated assay and HPLCMS/MS) and plasma PUFA concentrations (EPA, AA, DPA, DHA; measured by a sensitive and selective assay based on gas chromatography coupled to mass spectrometry detection (GC-MS)) in all participants",
+     "timeFrame": "Baseline, 12, 24, and 36 months"
+    }
+   ]
+  },
+  "armsInterventionsModule": {
+   "armGroups": [
+    {
+     "label": "VitD-Omega3-StrengthExercise",
+     "type": "ACTIVE_COMPARATOR",
+     "description": "Vitamin D3 (2000 IU/d); Omega-3 fatty acids (1 g/d); Strength Home Exercise (3\\*30 minutes/week)",
+     "interventionNames": [
+      "Drug: Vitamin D3",
+      "Drug: Omega 3 fatty acids",
+      "Procedure: Strength Home Exercise"
+     ]
+    },
+    {
+     "label": "VitD-Omega3-FlexibilityExercise",
+     "type": "ACTIVE_COMPARATOR",
+     "description": "Vitamin D3 (2000 IU/d); Omega-3 fatty acids (1 g/d); Flexibility Home Exercise (3\\*30 minutes/week)",
+     "interventionNames": [
+      "Drug: Vitamin D3",
+      "Drug: Omega 3 fatty acids",
+      "Procedure: Flexibility Home Exercise"
+     ]
+    },
+    {
+     "label": "Placebo-Omega3-StrengthExercise",
+     "type": "ACTIVE_COMPARATOR",
+     "description": "Placebo Vitamin D3; Omega-3 fatty acids (1 g/d); Strength Home Exercise (3\\*30 minutes/week)",
+     "interventionNames": [
+      "Drug: Omega 3 fatty acids",
+      "Procedure: Strength Home Exercise"
+     ]
+    },
+    {
+     "label": "Placebo-Omega3-FlexibilityExercise",
+     "type": "ACTIVE_COMPARATOR",
+     "description": "Placebo Vitamin D3; Omega-3 fatty acids (1 g/d); Flexibility Home Exercise (3\\*30 minutes/week)",
+     "interventionNames": [
+      "Drug: Omega 3 fatty acids",
+      "Procedure: Flexibility Home Exercise"
+     ]
+    },
+    {
+     "label": "VitD-Placebo-StrengthExercise",
+     "type": "ACTIVE_COMPARATOR",
+     "description": "Vitamin D3 (2000 IU/d); Placebo Omega-3 fatty acids; Strength Home Exercise (3\\*30 minutes/week)",
+     "interventionNames": [
+      "Drug: Vitamin D3",
+      "Procedure: Strength Home Exercise"
+     ]
+    },
+    {
+     "label": "VitD-Placebo-FlexiblityExercise",
+     "type": "ACTIVE_COMPARATOR",
+     "description": "Vitamin D3 (2000 IU/d); Placebo Omega-3 fatty acids; Flexibility Home Exercise (3\\*30 minutes/week)",
+     "interventionNames": [
+      "Drug: Vitamin D3",
+      "Procedure: Flexibility Home Exercise"
+     ]
+    },
+    {
+     "label": "Placebo-Placebo-StrengthExercise",
+     "type": "ACTIVE_COMPARATOR",
+     "description": "Placebo Vitamin D3; Placebo Omega-3 fatty acids; Strength Home Exercise (3\\*30 minutes/week)",
+     "interventionNames": [
+      "Procedure: Strength Home Exercise"
+     ]
+    },
+    {
+     "label": "Placebo-Placebo-FlexibilityExercise",
+     "type": "SHAM_COMPARATOR",
+     "description": "Placebo Vitamin D3; Placebo Omega-3 fatty acids; Flexibility Home Exercise (3\\*30 minutes/week)",
+     "interventionNames": [
+      "Procedure: Flexibility Home Exercise"
+     ]
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "Vitamin D3",
+     "description": "2000 IU/d",
+     "armGroupLabels": [
+      "VitD-Omega3-FlexibilityExercise",
+      "VitD-Omega3-StrengthExercise",
+      "VitD-Placebo-FlexiblityExercise",
+      "VitD-Placebo-StrengthExercise"
+     ],
+     "otherNames": [
+      "Cholecalciferol"
+     ]
+    },
+    {
+     "type": "DRUG",
+     "name": "Omega 3 fatty acids",
+     "description": "Ratio EPA:DHA = 1:2\n\n1 g/d",
+     "armGroupLabels": [
+      "Placebo-Omega3-FlexibilityExercise",
+      "Placebo-Omega3-StrengthExercise",
+      "VitD-Omega3-FlexibilityExercise",
+      "VitD-Omega3-StrengthExercise"
+     ],
+     "otherNames": [
+      "Eicosapentaenoic acid AND Docosahexaenoic acid"
+     ]
+    },
+    {
+     "type": "PROCEDURE",
+     "name": "Strength Home Exercise",
+     "armGroupLabels": [
+      "Placebo-Omega3-StrengthExercise",
+      "Placebo-Placebo-StrengthExercise",
+      "VitD-Omega3-StrengthExercise",
+      "VitD-Placebo-StrengthExercise"
+     ]
+    },
+    {
+     "type": "PROCEDURE",
+     "name": "Flexibility Home Exercise",
+     "armGroupLabels": [
+      "Placebo-Omega3-FlexibilityExercise",
+      "Placebo-Placebo-FlexibilityExercise",
+      "VitD-Omega3-FlexibilityExercise",
+      "VitD-Placebo-FlexiblityExercise"
+     ]
+    }
+   ]
+  }
+ }
+}

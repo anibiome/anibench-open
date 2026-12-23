@@ -1,0 +1,95 @@
+{
+ "id": "trial-i",
+ "name": "TRIAL I",
+ "short": "TRIAL I",
+ "status": "completed",
+ "group": "ani",
+ "organism": "human",
+ "n": 12,
+ "url": "https://github.com/anibiome/anibench-open",
+ "summary": "Twelve people followed closely with repeated blood, stool, mouth and daily app measurements, without a comparison group.",
+ "oversight": "self-run",
+ "publication": "none",
+ "design": {
+  "randomised": false,
+  "arms": [
+   {
+    "n": 12,
+    "gives": [
+     "AgeBiotics"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "metabolome",
+   "assay": "NMR metabolites",
+   "features": 105,
+   "n": 12,
+   "days": [
+    0,
+    46
+   ],
+   "evidence": "team"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool and tongue metagenomes",
+   "features": 1000,
+   "n": 12,
+   "days": [
+    0,
+    46
+   ],
+   "evidence": "team"
+  },
+  {
+   "system": "cognition",
+   "assay": "Reaction time",
+   "features": 1,
+   "n": 10,
+   "days": [
+    0,
+    46
+   ],
+   "evidence": "team"
+  },
+  {
+   "system": "appearance",
+   "assay": "Spectral phone scan",
+   "features": 44,
+   "n": 9,
+   "days": {
+    "every": 1,
+    "for": 117,
+    "from": 0
+   },
+   "evidence": "team"
+  },
+  {
+   "system": "daily",
+   "assay": "Daily questions in the app",
+   "features": 6,
+   "n": 12,
+   "days": {
+    "every": 1,
+    "for": 219,
+    "from": 0
+   },
+   "evidence": "team"
+  },
+  {
+   "system": "mood",
+   "assay": "Questionnaires in the app",
+   "features": 2,
+   "n": 10,
+   "days": [
+    0,
+    46
+   ],
+   "evidence": "estimate"
+  }
+ ],
+ "notes": "An internal pilot, run without ethics committee approval, so it is listed with self-run studies. Counts come from the team. Everyone had at least two dated blood and stool samples; only two are credited because exact spacing differs by person. Scan and question days are averages per person."
+}

@@ -1,0 +1,332 @@
+{
+ "id": "whi-ep",
+ "name": "WHI oestrogen plus progestin trial",
+ "short": "WHI E+P",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 16608,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3963523/",
+ "summary": "16,608 postmenopausal women with an intact uterus were randomised to oestrogen plus progestin or placebo for a median of 5.6 years with long follow-up.",
+ "oversight": "approved",
+ "approval": "\"Institutional review board approval was obtained at each clinical center\"; no number printed",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 8506,
+    "gives": [
+     "oestrogen and progestin pill"
+    ]
+   },
+   {
+    "n": 8102,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Genome-wide genotyping with imputation, Memory Study women",
+   "features": 9000000,
+   "n": 4532,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "PMC10320552"
+  },
+  {
+   "system": "genome",
+   "assay": "Fracture and bone-density variants",
+   "features": 66,
+   "n": 6023,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "PMC5470770",
+   "n_source": "estimate"
+  },
+  {
+   "system": "epigenome",
+   "assay": "DNA methylation in blood, Memory Study women",
+   "features": 850000,
+   "n": 3678,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate",
+   "source": "PMC12928021"
+  },
+  {
+   "system": "proteome",
+   "assay": "Alzheimer and nerve-damage proteins in plasma",
+   "features": 4,
+   "n": 1495,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "n_source": "estimate",
+   "source": "PMC13408014"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma p-tau217",
+   "features": 1,
+   "n": 1676,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC12976794",
+   "n_source": "estimate"
+  },
+  {
+   "system": "proteome",
+   "assay": "Five proteins by ELISA, heart disease case-control",
+   "features": 5,
+   "n": 431,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC3971342",
+   "n_source": "estimate"
+  },
+  {
+   "system": "proteome",
+   "assay": "Five proteins by ELISA, stroke case-control",
+   "features": 5,
+   "n": 430,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC3971342",
+   "n_source": "estimate"
+  },
+  {
+   "system": "proteome",
+   "assay": "Serum proteins, mass spectrometry, five pools of ten women",
+   "features": 378,
+   "n": 5,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC2808737",
+   "n_source": "estimate",
+   "arms": [
+    1
+   ]
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma metabolites, mass spectrometry",
+   "features": 481,
+   "n": 567,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "PMC8824616"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Red-blood-cell fatty acids",
+   "features": 28,
+   "n": 4532,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "PMC10320552"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Serum metabolites, mass spectrometry (baseline)",
+   "features": 495,
+   "n": 786,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "PMC7398790",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure, yearly",
+   "features": 2,
+   "n": 16608,
+   "days": {
+    "every": 365,
+    "for": 1825,
+    "from": 0
+   },
+   "evidence": "paper",
+   "source": "PMC4180281"
+  },
+  {
+   "system": "clinical",
+   "assay": "Inflammation, clotting and blood-fat markers, repeated",
+   "features": 23,
+   "n": 483,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "PMC2726792"
+  },
+  {
+   "system": "clinical",
+   "assay": "Inflammation, clotting and blood-fat markers (baseline)",
+   "features": 23,
+   "n": 716,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC2726792",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Clotting markers, thrombosis case-control",
+   "features": 8,
+   "n": 657,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC5974918",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Bone density, DXA",
+   "features": 2,
+   "n": 1024,
+   "days": [
+    0,
+    365,
+    1095
+   ],
+   "evidence": "estimate",
+   "source": "14519707"
+  },
+  {
+   "system": "brain",
+   "assay": "MRI brain and lesion volumes",
+   "features": 4,
+   "n": 883,
+   "days": [
+    2555
+   ],
+   "evidence": "abstract",
+   "source": "PMC2677498"
+  },
+  {
+   "system": "brain",
+   "assay": "MRI brain and lesion volumes, repeated",
+   "features": 4,
+   "n": 459,
+   "days": [
+    2555,
+    4271
+   ],
+   "evidence": "abstract",
+   "n_source": "estimate",
+   "source": "PMC3917682"
+  },
+  {
+   "system": "cognition",
+   "assay": "Global cognition test (3MS), yearly",
+   "features": 1,
+   "n": 4532,
+   "days": {
+    "every": 365,
+    "for": 3285,
+    "from": 0
+   },
+   "evidence": "paper",
+   "source": "PMC12928021"
+  },
+  {
+   "system": "cognition",
+   "assay": "Cognitive battery, yearly (WHISCA)",
+   "features": 9,
+   "n": 1416,
+   "days": {
+    "every": 365,
+    "for": 2190,
+    "from": 1095
+   },
+   "evidence": "paper",
+   "source": "PMC2917208"
+  },
+  {
+   "system": "mood",
+   "assay": "Quality of life, sleep and depressive symptoms",
+   "features": 10,
+   "n": 16608,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "abstract",
+   "source": "12642637"
+  },
+  {
+   "system": "mood",
+   "assay": "Quality of life, sleep and depressive symptoms to 3 years",
+   "features": 10,
+   "n": 1512,
+   "days": [
+    0,
+    365,
+    1095
+   ],
+   "evidence": "abstract",
+   "source": "12642637"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food frequency questionnaire, Memory Study women",
+   "features": 100,
+   "n": 3922,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate",
+   "source": "PMC6858129"
+  },
+  {
+   "system": "exposure",
+   "assay": "Physical activity questionnaire, Memory Study women",
+   "features": 1,
+   "n": 3678,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC12928021",
+   "n_source": "estimate"
+  }
+ ],
+ "notes": "One of the two Women's Health Initiative hormone trials. Women with a uterus were randomised here, and women without one in the oestrogen-alone trial, so each trial has its own card. The numbers for global cognition (4,532), the cognitive battery (1,416), brain MRI (883) and bone density (1,024) are printed for this trial. The brain scans and the cognitive battery began years after randomisation, so they have no baseline. Assays that papers report for both trials together are split by the size of the trials (60.7% and 39.3%) and marked as estimates. The metabolite, clotting and ELISA layers are case-control sets chosen by later disease, not random samples. The broad protein study pooled women who took hormones, ten at a time: we count pools, not women, and assume half of the ten pools belong to each trial. Our assumptions: 850,000 methylation sites (the array is not named in the text we read); 100 food items; five yearly blood-pressure visits; yearly global cognition for nine years; one-year numbers for the ELISA and thrombosis sets equal to the baseline numbers, an upper reading. Yearly telephone cognitive tests ran from 2008 to 2021, but we did not find the number of women, so they are not credited."
+}

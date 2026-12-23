@@ -1,0 +1,395 @@
+{
+ "id": "teddy",
+ "name": "The Environmental Determinants of Diabetes in the Young (TEDDY)",
+ "short": "TEDDY",
+ "status": "completed",
+ "group": "cohort",
+ "organism": "human",
+ "n": 8676,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6415775/",
+ "summary": "8,676 children with genes that raise the risk of type 1 diabetes were followed from 3 months to 15 years of age, with nobody assigned a treatment.",
+ "oversight": "approved",
+ "approval": "Colorado Multiple Institutional Review Board and the ethics boards of each US and European site",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Whole-genome sequencing",
+   "features": 5000000,
+   "n": 1119,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8927592/"
+  },
+  {
+   "system": "genome",
+   "assay": "ImmunoChip genotyping",
+   "features": 176586,
+   "n": 7023,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4407865/"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Blood DNA methylation array",
+   "features": 850000,
+   "n": 166,
+   "days": [
+    0,
+    113
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13202068/"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood gene expression array",
+   "features": 20000,
+   "n": 400,
+   "days": [
+    0,
+    91,
+    182,
+    273,
+    364
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8447843/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma proteome, discovery mass spectrometry",
+   "features": 1720,
+   "n": 184,
+   "days": [
+    0,
+    91,
+    182,
+    273,
+    364,
+    455,
+    546,
+    637,
+    728,
+    819,
+    910,
+    1001
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10394168/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma proteins, targeted mass spectrometry",
+   "features": 167,
+   "n": 990,
+   "days": [
+    0,
+    91,
+    182,
+    273,
+    364,
+    455
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10394168/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma metabolites and lipids",
+   "features": 2513,
+   "n": 1648,
+   "days": [
+    0,
+    91,
+    182,
+    273,
+    364,
+    455
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7034190/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Red-cell fatty acids",
+   "features": 25,
+   "n": 1576,
+   "days": [
+    0,
+    91,
+    274
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7878879/"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool 16S",
+   "features": 300,
+   "n": 903,
+   "days": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330,
+    360
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun metagenomics",
+   "features": 1000,
+   "n": 783,
+   "days": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330,
+    360
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool fungi, ITS2",
+   "features": 300,
+   "n": 825,
+   "days": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9174155/"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool virome",
+   "features": 621,
+   "n": 766,
+   "days": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6898786/"
+  },
+  {
+   "system": "immune",
+   "assay": "Islet autoantibodies",
+   "features": 3,
+   "n": 8495,
+   "days": [
+    0,
+    91,
+    182,
+    273,
+    364,
+    455,
+    546,
+    637,
+    728,
+    819,
+    910,
+    1001,
+    1092,
+    1183,
+    1274,
+    1365,
+    1456,
+    1825,
+    2190,
+    2555,
+    2920,
+    3285,
+    3650,
+    4015,
+    4380,
+    4745,
+    5110
+   ],
+   "evidence": "abstract",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5716863/"
+  },
+  {
+   "system": "clinical",
+   "assay": "HbA1c",
+   "features": 1,
+   "n": 707,
+   "days": [
+    0,
+    91,
+    182,
+    273,
+    365
+   ],
+   "evidence": "abstract",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9587339/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Complete blood count",
+   "features": 8,
+   "n": 448,
+   "days": [
+    1370,
+    1735
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6198343/"
+  },
+  {
+   "system": "body",
+   "assay": "Height and weight",
+   "features": 2,
+   "n": 7522,
+   "days": [
+    0,
+    91,
+    182,
+    273,
+    364,
+    455,
+    546,
+    637,
+    728,
+    819,
+    910,
+    1001,
+    1092,
+    1183,
+    1274,
+    1365,
+    1456,
+    1825,
+    2190,
+    2555,
+    2920,
+    3285
+   ],
+   "evidence": "abstract",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7035588/"
+  },
+  {
+   "system": "daily",
+   "assay": "Activity sensor, worn yearly from age 5",
+   "features": 1,
+   "n": 3869,
+   "days": [
+    1735,
+    2100
+   ],
+   "evidence": "abstract",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10300517/"
+  },
+  {
+   "system": "mood",
+   "assay": "State anxiety, short scale",
+   "features": 1,
+   "n": 3809,
+   "days": [
+    3560
+   ],
+   "evidence": "abstract",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10588971/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Three-day food records",
+   "features": 27,
+   "n": 8478,
+   "days": [
+    0,
+    91,
+    182,
+    273,
+    455,
+    637,
+    819,
+    1001,
+    1183,
+    1365,
+    1547,
+    1729,
+    1911,
+    2093,
+    2275,
+    2457,
+    2639,
+    2821,
+    3003,
+    3185
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13612646/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Parent reports of infections",
+   "features": 1,
+   "n": 7869,
+   "days": [
+    0,
+    91,
+    182,
+    273,
+    364,
+    455,
+    546,
+    637,
+    728,
+    819,
+    910,
+    1001,
+    1092,
+    1183,
+    1274,
+    1365,
+    1456
+   ],
+   "evidence": "abstract",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5697762/"
+  }
+ ],
+ "notes": "An observational birth cohort. Day 0 is the first visit, at about 3 months of age. Visits were every three months to age 4, then every six months to age 15. Blood and stool omics were run only in nested case-control subsets, so each layer carries its own number of people, and each omics schedule is the average number of samples per person (samples divided by people): 5 visits for gene expression, 12 for the discovery proteome, 6 for targeted proteins, 6 for plasma metabolites, 12 for 16S, 13 for shotgun, 11 for fungi and viruses. Samples stopped at the onset of autoimmunity, so a real child can have more or fewer. How many children fall in every subset at once is not printed. The gene array is counted as 20,000 genes (47,167 printed), and whole genomes as 5,000,000 variants. Methylation is at the visit before autoantibodies and the visit when they appeared; the 113 days between them is the printed median, and the site count is that of the EPIC array. Plasma metabolites are the 514 and 443 lipid features plus the 1,556 GC features of a second TEDDY paper. Autoantibody, growth, blood-count, HbA1c, infection, activity-sensor and anxiety layers were read in abstracts; growth and autoantibody visits after age 4 are credited once a year. The number of yearly activity recordings, blood counts and HbA1c tests per child is not printed, so those days are estimates, as is the size of a blood count (8). No glycan, brain imaging, cognition or appearance data were found."
+}

@@ -1,0 +1,24 @@
+{
+ "id": "ch-mouse",
+ "name": "Mouse study",
+ "short": "Mice",
+ "status": "hypothetical",
+ "group": "challenge",
+ "organism": "mouse",
+ "n": 500,
+ "url": "",
+ "summary": "A deep mouse study. AniBench scores living people only.",
+ "layers": [
+  {
+   "system": "transcriptome",
+   "assay": "RNA-seq",
+   "features": 20000,
+   "n": 500,
+   "days": [
+    0,
+    30
+   ],
+   "evidence": "estimate"
+  }
+ ]
+}

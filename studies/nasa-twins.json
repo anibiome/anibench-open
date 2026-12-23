@@ -1,0 +1,435 @@
+{
+ "id": "nasa-twins",
+ "name": "NASA Twins Study",
+ "short": "NASA Twins",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 2,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7580864/",
+ "summary": "One astronaut spent 340 days on the space station while his identical twin stayed on Earth, and both were measured for 25 months.",
+ "oversight": "approved",
+ "approval": "Weill Cornell Medicine and NASA IRB, 1309014347",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Telomere length, telomerase and chromosome damage in blood cells",
+   "features": 3,
+   "n": 2,
+   "days": [
+    -162,
+    14,
+    259,
+    334,
+    340,
+    530
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "genome",
+   "assay": "Whole genome, short and long reads",
+   "features": 5000000,
+   "n": 2,
+   "days": [
+    -162
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9444344/"
+  },
+  {
+   "system": "genome",
+   "assay": "Blood-clone gene panel",
+   "features": 93,
+   "n": 2,
+   "days": [
+    -162,
+    76,
+    259,
+    530,
+    1618
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9398182/"
+  },
+  {
+   "system": "genome",
+   "assay": "Cell-free DNA in plasma",
+   "features": 1,
+   "n": 2,
+   "days": [
+    -162,
+    -148,
+    -71,
+    76,
+    259,
+    340,
+    376,
+    444,
+    530,
+    541
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7756145/"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Whole-genome DNA methylation in CD4 and CD8 cells",
+   "features": 28000000,
+   "n": 2,
+   "days": [
+    -162,
+    76,
+    259,
+    444
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Single-cell open chromatin (scATAC-seq)",
+   "features": 600000,
+   "n": 2,
+   "days": [
+    -162,
+    340,
+    376
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441986/"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "RNA-seq and small RNA-seq of sorted blood cells",
+   "features": 20000,
+   "n": 2,
+   "days": [
+    -162,
+    -148,
+    -71,
+    14,
+    76,
+    259,
+    334,
+    340,
+    344,
+    376,
+    444,
+    530
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Targeted single-cell RNA and surface markers",
+   "features": 20,
+   "n": 2,
+   "days": [
+    -162,
+    340,
+    376,
+    531
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9444344/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma and urine proteins, mass spectrometry",
+   "features": 191,
+   "n": 2,
+   "days": [
+    -162,
+    -148,
+    -71,
+    14,
+    76,
+    259,
+    334,
+    340,
+    344,
+    376,
+    444,
+    530
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "proteome",
+   "assay": "Proteins in plasma exosomes",
+   "features": 191,
+   "n": 2,
+   "days": [
+    1435
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7756145/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Untargeted plasma metabolites",
+   "features": 719,
+   "n": 2,
+   "days": [
+    -162,
+    -148,
+    -71,
+    14,
+    76,
+    259,
+    334,
+    340,
+    344,
+    376,
+    444,
+    530
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Targeted plasma and urine metabolites",
+   "features": 81,
+   "n": 2,
+   "days": [
+    -162,
+    -148,
+    -71,
+    14,
+    76,
+    259,
+    334,
+    340,
+    344,
+    376,
+    444,
+    530
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun metagenome",
+   "features": 1364,
+   "n": 2,
+   "days": [
+    -162,
+    -56,
+    76,
+    125,
+    259,
+    334,
+    376,
+    444,
+    530
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "microbiome",
+   "assay": "16S sequencing",
+   "features": 300,
+   "n": 2,
+   "days": [
+    -162,
+    76,
+    259,
+    444
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9444344/"
+  },
+  {
+   "system": "immune",
+   "assay": "Plasma cytokines",
+   "features": 62,
+   "n": 2,
+   "days": [
+    -162,
+    -148,
+    -71,
+    14,
+    76,
+    259,
+    334,
+    340,
+    344,
+    376,
+    444,
+    530
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "immune",
+   "assay": "T-cell and B-cell receptors around three flu shots",
+   "features": 10,
+   "n": 2,
+   "days": [
+    -130,
+    -120,
+    230,
+    240,
+    600,
+    610
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood and urine chemistry, vitamins, hormones, bone markers",
+   "features": 79,
+   "n": 2,
+   "days": [
+    -162,
+    -148,
+    -71,
+    14,
+    76,
+    259,
+    334,
+    340,
+    344,
+    376,
+    444,
+    530
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Heart and artery ultrasound, blood pressure",
+   "features": 10,
+   "n": 2,
+   "days": [
+    -162,
+    14,
+    76,
+    259,
+    334,
+    344
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Mitochondrial respiration and oxidative state",
+   "features": 6,
+   "n": 2,
+   "days": [
+    -162,
+    76,
+    259,
+    444
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Body mass and height",
+   "features": 2,
+   "n": 2,
+   "days": [
+    -162,
+    -148,
+    -71,
+    14,
+    76,
+    259,
+    334,
+    340,
+    344,
+    376,
+    444,
+    530
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "cognition",
+   "assay": "Ten cognitive tests, speed and accuracy",
+   "features": 20,
+   "n": 2,
+   "days": [
+    -162,
+    -148,
+    -71,
+    15,
+    45,
+    75,
+    105,
+    135,
+    165,
+    195,
+    230,
+    265,
+    300,
+    330,
+    344,
+    376,
+    444
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "appearance",
+   "assay": "Eye scan: choroid, retina and choroidal folds",
+   "features": 3,
+   "n": 2,
+   "days": [
+    -162,
+    14,
+    76,
+    259,
+    334,
+    344
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Energy intake",
+   "features": 1,
+   "n": 2,
+   "days": [
+    -162,
+    14,
+    76,
+    259,
+    334,
+    344
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Radiation dose, flight twin only",
+   "features": 2,
+   "n": 1,
+   "days": [
+    340
+   ],
+   "evidence": "paper",
+   "arms": [
+    1
+   ]
+  }
+ ],
+ "design": {
+  "randomised": false,
+  "arms": [
+   {
+    "n": 1,
+    "gives": [
+     "spaceflight"
+    ]
+   },
+   {
+    "n": 1,
+    "gives": []
+   }
+  ]
+ },
+ "notes": "Only one person was in each group and nobody was randomised, so a difference between the twins cannot be put down to spaceflight with any confidence. Day 0 is launch and day 340 is landing. The paper reports every assay on this card, but its table of samples is in a supplement we could not open. Most layers are therefore marked as estimates: their days are put together from the sample dates printed in the main paper and its sister papers, and not every assay was run on every day listed. Printed exactly: four visits for methylation, nine for the stool microbiome, 17 for the cognitive tests, 12 (ground) and 11 (flight) for cell-free DNA. Feature counts not printed: methylation uses the roughly 28 million sites of the whole genome, RNA uses the usual 20,000 genes although cell types were sorted, open chromatin is the genome cut into the 5,000-letter bins the paper used, and plasma and urine proteins use 191, the only protein count printed in a sister paper. Single-cell markers, receptor measures and cell-free DNA are set low. The 79 chemistry tests are our count of the tests named in the methods. The exosome proteins were measured about three years after landing in the flight twin. Telomerase could not be read in the flight samples. The first three cognitive dates and the flu shot dates are approximate."
+}

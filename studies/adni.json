@@ -1,0 +1,290 @@
+{
+ "id": "adni",
+ "name": "Alzheimer's Disease Neuroimaging Initiative (ADNI)",
+ "short": "ADNI",
+ "status": "ongoing",
+ "group": "cohort",
+ "organism": "human",
+ "n": 2583,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13710405/",
+ "summary": "2,583 older adults with normal memory, mild impairment or Alzheimer's disease have been followed since 2004 with brain scans, blood, spinal fluid and memory tests, with nobody assigned a treatment.",
+ "oversight": "approved",
+ "approval": "Institutional Review Boards of all participating institutions",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Whole-genome sequencing",
+   "features": 5000000,
+   "n": 817,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5461522/"
+  },
+  {
+   "system": "genome",
+   "assay": "Genotyping, imputed",
+   "features": 500000,
+   "n": 1550,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10571239/"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Blood DNA methylation, EPIC array",
+   "features": 864640,
+   "n": 649,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9576288/"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Blood DNA methylation, three yearly visits",
+   "features": 864640,
+   "n": 445,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9576288/"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood gene expression array",
+   "features": 20000,
+   "n": 744,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10571239/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Spinal-fluid proteins, SomaScan",
+   "features": 7000,
+   "n": 666,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190297/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Spinal-fluid proteins, Luminex",
+   "features": 83,
+   "n": 237,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5929310/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma proteins, Luminex",
+   "features": 190,
+   "n": 566,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3317783/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma proteins, Luminex, repeated",
+   "features": 190,
+   "n": 239,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3317783/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma lipids",
+   "features": 781,
+   "n": 1517,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12269576/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Serum metabolites, p180 kit",
+   "features": 188,
+   "n": 730,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5644370/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Serum bile acids",
+   "features": 15,
+   "n": 1562,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6797798/"
+  },
+  {
+   "system": "brain",
+   "assay": "Brain MRI",
+   "features": 11,
+   "n": 1402,
+   "days": [
+    0,
+    183,
+    365,
+    730
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12552503/"
+  },
+  {
+   "system": "brain",
+   "assay": "Brain MRI, volumes in people with two or more visits",
+   "features": 11,
+   "n": 1576,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "brain",
+   "assay": "Amyloid PET",
+   "features": 1,
+   "n": 784,
+   "days": [
+    0,
+    730
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12335434/"
+  },
+  {
+   "system": "brain",
+   "assay": "Tau PET",
+   "features": 1,
+   "n": 359,
+   "days": [
+    0,
+    730
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12335434/"
+  },
+  {
+   "system": "cognition",
+   "assay": "Cognitive tests (ADAS-Cog)",
+   "features": 13,
+   "n": 1576,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "mood",
+   "assay": "Depression scale",
+   "features": 1,
+   "n": 811,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12319156/"
+  },
+  {
+   "system": "mood",
+   "assay": "Neuropsychiatric symptoms",
+   "features": 12,
+   "n": 1077,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6937083/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure",
+   "features": 2,
+   "n": 700,
+   "days": [
+    0,
+    183,
+    365,
+    730,
+    1095
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7308793/"
+  },
+  {
+   "system": "immune",
+   "assay": "Neutrophil-to-lymphocyte ratio",
+   "features": 1,
+   "n": 111,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11100119/"
+  },
+  {
+   "system": "body",
+   "assay": "Body mass index",
+   "features": 1,
+   "n": 1517,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12269576/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Medicines in use",
+   "features": 1,
+   "n": 1562,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6797798/"
+  }
+ ],
+ "notes": "An observational cohort. The number of people is those with stored plasma (2,583); no source read here prints one exact enrolment total. Visits were at baseline, 6, 12, 24 and 36 months and then about yearly, with small differences between diagnosis groups. Omics were run in different phases (metabolite kit and plasma proteins in ADNI-1, gene array in ADNI-GO and ADNI-2), so the people with all of them at once are fewer than the smallest layer suggests, and that number is not printed. Methylation with three yearly visits counts the 407, 29 and 9 people with three, four or five samples; the rest had one or two. Genotyping adds the two arrays (757 and 793 people). Lipids were measured 3 times in most people, for up to 10 years. The plasma protein repeat counts 50, 92 and 97 people at 12 months. The brain scan schedule is the 5,058 scans over 1,402 people; the 11 regions are those one paper used, and full regional output is larger. Estimates: metabolite-kit size after quality control (its 188 is the kit's own), 7,000 spinal-fluid proteins (from the platform name, SomaLogic 7K), 12 symptom domains, 13 cognitive items, and the number of visits for PET, mood and cognition. Medicines were recorded but are counted as one item. Routine safety blood tests exist but no paper read here prints them. No stool microbiome, glycan, wearable or appearance data with a readable source were found."
+}

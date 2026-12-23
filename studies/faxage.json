@@ -1,0 +1,244 @@
+{
+ "id": "faxage",
+ "name": "FAXAge, exercise and time-restricted eating",
+ "short": "FAXAge",
+ "status": "planned",
+ "group": "landmark",
+ "organism": "human",
+ "n": 240,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13601491/",
+ "summary": "A year of exercise, time-restricted eating, both or neither in 240 healthy adults aged 65 and over, followed for ten years.",
+ "oversight": "approved",
+ "approval": "Regional ethics committee, Capital Region of Denmark, H-25020642",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 60,
+    "gives": [
+     "exercise"
+    ]
+   },
+   {
+    "n": 60,
+    "gives": [
+     "time-restricted eating"
+    ]
+   },
+   {
+    "n": 60,
+    "gives": [
+     "exercise",
+     "time-restricted eating"
+    ]
+   },
+   {
+    "n": 60,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "epigenome",
+   "assay": "Methylation array on blood cells, 450K",
+   "features": 450000,
+   "n": 240,
+   "days": [
+    0,
+    91,
+    183,
+    365,
+    730,
+    1826,
+    3652
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "RNA-seq of blood cells",
+   "features": 20000,
+   "n": 240,
+   "days": [
+    0,
+    91,
+    183,
+    365,
+    730,
+    1826,
+    3652
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma metabolites",
+   "features": 250,
+   "n": 240,
+   "days": [
+    0,
+    91,
+    183,
+    365,
+    730,
+    1826,
+    3652
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool 16S",
+   "features": 300,
+   "n": 240,
+   "days": [
+    0,
+    91,
+    183,
+    365,
+    730,
+    1826,
+    3652
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "immune",
+   "assay": "CRP, IL-6, IL-8 and TNF-alpha",
+   "features": 4,
+   "n": 240,
+   "days": [
+    0,
+    91,
+    183,
+    365,
+    730,
+    1826,
+    3652
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood count, HbA1c, glucose and biochemistry",
+   "features": 37,
+   "n": 240,
+   "days": [
+    0,
+    91,
+    183,
+    365,
+    730,
+    1826,
+    3652
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Cell ageing in blood smears",
+   "features": 1,
+   "n": 240,
+   "days": [
+    0,
+    91,
+    183,
+    365,
+    730,
+    1826,
+    3652
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Body composition (DXA), grip, gait, sit-to-stand, fitness and blood pressure",
+   "features": 12,
+   "n": 240,
+   "days": [
+    0,
+    91,
+    183,
+    365,
+    730,
+    1826,
+    3652
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "cognition",
+   "assay": "Montreal Cognitive Assessment",
+   "features": 1,
+   "n": 240,
+   "days": [
+    0,
+    91,
+    183,
+    365,
+    730,
+    1826,
+    3652
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "appearance",
+   "assay": "Portrait photo and voice recording, read as age",
+   "features": 2,
+   "n": 240,
+   "days": [
+    0,
+    91,
+    183,
+    365,
+    730,
+    1826,
+    3652
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "daily",
+   "assay": "Huawei band: activity, heart rate and sleep",
+   "features": 3,
+   "n": 240,
+   "days": {
+    "every": 1,
+    "for": 364
+   },
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Health survey and sleep questionnaire (PSQI)",
+   "features": 20,
+   "n": 240,
+   "days": [
+    0,
+    91,
+    183,
+    365,
+    730,
+    1826,
+    3652
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate"
+  }
+ ],
+ "notes": "Everything here is a plan from the published protocol; the registry (NCT07207044) shows recruiting since October 2025 and no results. n is the target; up to a third may drop out. The treatments last 52 weeks; visits at 2, 5 and 10 years are follow-up without treatment. The text of the protocol names the Illumina 450K array. The metabolite panel is not printed (250 is our cautious reading), 16S and RNA use the usual conventions, and the questionnaire count is our reading. The clinical and body counts are the items the protocol lists."
+}

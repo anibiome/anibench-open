@@ -1,0 +1,345 @@
+{
+ "schema": "anibench.reference.v3",
+ "note": "The reference is a finite list of questions. A system's reference_features is the count at which we call the system fully read. These are conventions, chosen from the widest assay in routine human use, and they are the only judgement calls in the score. Change them and rerun.",
+ "systems": [
+  {
+   "id": "genome",
+   "name": "Genome",
+   "group": "molecular",
+   "reference_features": 5000000,
+   "reads": "variants per person from whole-genome sequencing",
+   "changes": false,
+   "standard": {
+    "assay": "whole genome",
+    "features": 5000000
+   },
+   "registry": {
+    "terms": "whole genome|genotyp|exome|gwas",
+    "features": 500000
+   }
+  },
+  {
+   "id": "epigenome",
+   "name": "Epigenome",
+   "group": "molecular",
+   "reference_features": 28000000,
+   "reads": "CpG sites from whole-genome methylation sequencing",
+   "changes": true,
+   "standard": {
+    "assay": "methylation array",
+    "features": 850000
+   },
+   "registry": {
+    "terms": "methylation|epigenetic|biological age",
+    "features": 850000
+   }
+  },
+  {
+   "id": "transcriptome",
+   "name": "Gene expression",
+   "group": "molecular",
+   "reference_features": 600000,
+   "reads": "20,000 genes in 30 cell types; bulk RNA counts as 20,000",
+   "changes": true,
+   "standard": {
+    "assay": "whole-blood RNA",
+    "features": 20000
+   },
+   "registry": {
+    "terms": "rna-seq|transcriptom|gene expression",
+    "features": 20000
+   }
+  },
+  {
+   "id": "proteome",
+   "name": "Proteins",
+   "group": "molecular",
+   "reference_features": 11000,
+   "reads": "blood proteins on the widest affinity panels",
+   "changes": true,
+   "standard": {
+    "assay": "wide protein panel",
+    "features": 5400
+   },
+   "registry": {
+    "terms": "proteom|olink|somascan",
+    "features": 500
+   }
+  },
+  {
+   "id": "metabolome",
+   "name": "Metabolites and lipids",
+   "group": "molecular",
+   "reference_features": 5000,
+   "reads": "annotated small molecules",
+   "changes": true,
+   "standard": {
+    "assay": "NMR metabolites",
+    "features": 250
+   },
+   "registry": {
+    "terms": "metabolom|lipidom",
+    "features": 250
+   }
+  },
+  {
+   "id": "glycome",
+   "name": "Glycans",
+   "group": "molecular",
+   "reference_features": 200,
+   "reads": "glycan structures or traits",
+   "changes": true,
+   "standard": {
+    "assay": "glycan panel",
+    "features": 24
+   },
+   "registry": {
+    "terms": "glycan|glycom",
+    "features": 24
+   }
+  },
+  {
+   "id": "microbiome",
+   "name": "Microbiome",
+   "group": "molecular",
+   "reference_features": 5000,
+   "reads": "species-level taxa across body sites",
+   "changes": true,
+   "standard": {
+    "assay": "stool metagenomes",
+    "features": 1000
+   },
+   "registry": {
+    "terms": "microbiom|microbiota|16s|metagenom",
+    "features": 300
+   }
+  },
+  {
+   "id": "immune",
+   "name": "Immune system",
+   "group": "physiology",
+   "reference_features": 500,
+   "reads": "cell populations, cytokines and functional immune readouts",
+   "changes": true,
+   "standard": {
+    "assay": "immune-cell profiling",
+    "features": 100
+   },
+   "registry": {
+    "terms": "cytokine|interleukin|immune|t cell|flow cytometry|crp|tnf|inflammat",
+    "features": 10
+   }
+  },
+  {
+   "id": "clinical",
+   "name": "Clinical physiology",
+   "group": "physiology",
+   "reference_features": 100,
+   "reads": "blood chemistry, hormones, vital signs",
+   "changes": true,
+   "standard": {
+    "assay": "blood tests",
+    "features": 40
+   },
+   "registry": {
+    "terms": "glucose|insulin|cholesterol|lipid|blood pressure|hba1c|triglycer|creatinine|hormone",
+    "features": 10
+   }
+  },
+  {
+   "id": "body",
+   "name": "Body and movement",
+   "group": "physiology",
+   "reference_features": 50,
+   "reads": "strength, gait, fitness and body-composition measures",
+   "changes": true,
+   "standard": {
+    "assay": "strength, gait and body scan",
+    "features": 10
+   },
+   "registry": {
+    "terms": "grip|gait|walk|strength|vo2|dxa|dexa|body composition|weight|lean mass|fat mass",
+    "features": 3
+   }
+  },
+  {
+   "id": "brain",
+   "name": "Brain",
+   "group": "mind",
+   "reference_features": 1000,
+   "reads": "regional MRI, fMRI or EEG measures",
+   "changes": true,
+   "standard": {
+    "assay": "brain MRI",
+    "features": 300
+   },
+   "registry": {
+    "terms": "mri of the brain|brain mri|fmri|eeg|cortical",
+    "features": 100
+   }
+  },
+  {
+   "id": "cognition",
+   "name": "Cognition",
+   "group": "mind",
+   "reference_features": 20,
+   "reads": "performance-test scores",
+   "changes": true,
+   "standard": {
+    "assay": "computerised cognitive tests",
+    "features": 8
+   },
+   "registry": {
+    "terms": "cognit|memory|reaction time|attention|executive",
+    "features": 3
+   }
+  },
+  {
+   "id": "mood",
+   "name": "Mood and wellbeing",
+   "group": "mind",
+   "reference_features": 20,
+   "reads": "validated scales and subscales",
+   "changes": true,
+   "standard": {
+    "assay": "validated mood scales",
+    "features": 8
+   },
+   "registry": {
+    "terms": "depress|anxiety|mood|quality of life|well-being|wellbeing|stress|sleep quality",
+    "features": 3
+   }
+  },
+  {
+   "id": "appearance",
+   "name": "Face, voice and appearance",
+   "group": "digital",
+   "reference_features": 500,
+   "reads": "active-scan measures: face, eye, tongue, skin, voice",
+   "changes": true,
+   "standard": {
+    "assay": "phone scan of face, eye, tongue and voice",
+    "features": 300
+   },
+   "registry": {
+    "terms": "facial|skin|voice",
+    "features": 10
+   }
+  },
+  {
+   "id": "daily",
+   "name": "Daily signals",
+   "group": "digital",
+   "reference_features": 100,
+   "reads": "wearable, glucose-sensor and sleep summaries",
+   "changes": true,
+   "standard": {
+    "assay": "wearable",
+    "features": 20
+   },
+   "registry": {
+    "terms": "wearable|actigraph|acceleromet|continuous glucose|step count|fitbit",
+    "features": 10
+   }
+  },
+  {
+   "id": "exposure",
+   "name": "Exposures",
+   "group": "digital",
+   "reference_features": 100,
+   "reads": "diet, medicine levels, adherence, environment",
+   "changes": true,
+   "standard": {
+    "assay": "diet and medicine log",
+    "features": 20
+   },
+   "registry": {
+    "terms": "adherence|dietary intake|food diary|drug level|pharmacokinetic",
+    "features": 5
+   },
+   "responds": false
+  }
+ ],
+ "lags": [
+  {
+   "id": "day",
+   "name": "Day",
+   "from": 0.5,
+   "to": 2
+  },
+  {
+   "id": "week",
+   "name": "Week",
+   "from": 2,
+   "to": 14
+  },
+  {
+   "id": "month",
+   "name": "Month",
+   "from": 14,
+   "to": 60
+  },
+  {
+   "id": "season",
+   "name": "Season",
+   "from": 60,
+   "to": 200
+  },
+  {
+   "id": "year",
+   "name": "Year",
+   "from": 200,
+   "to": 730
+  },
+  {
+   "id": "decade",
+   "name": "Multi-year",
+   "from": 730,
+   "to": 100000
+  }
+ ],
+ "contrasts": [
+  {
+   "id": "first",
+   "name": "One intervention"
+  },
+  {
+   "id": "second",
+   "name": "A second intervention"
+  },
+  {
+   "id": "interaction",
+   "name": "What the two do together"
+  },
+  {
+   "id": "policy",
+   "name": "Personalised versus fixed care"
+  }
+ ],
+ "levels": [
+  {
+   "id": 1,
+   "name": "AniBench 1",
+   "effect": 1,
+   "meaning": "effects of the size measured in real people today"
+  },
+  {
+   "id": 2,
+   "name": "AniBench 2",
+   "effect": 0.5,
+   "meaning": "effects half that size; needs 4 times the information"
+  },
+  {
+   "id": 3,
+   "name": "AniBench 3",
+   "effect": 0.25,
+   "meaning": "a quarter of the size; 16 times"
+  },
+  {
+   "id": 4,
+   "name": "AniBench 4",
+   "effect": 0.125,
+   "meaning": "an eighth of the size; 64 times"
+  }
+ ]
+}

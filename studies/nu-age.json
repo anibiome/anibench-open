@@ -1,0 +1,296 @@
+{
+ "id": "nu-age",
+ "name": "NU-AGE: Mediterranean-like diet for one year in older Europeans",
+ "short": "NU-AGE",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 1279,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5893841/",
+ "summary": "1,279 healthy Europeans aged 65 to 79 in five countries followed a tailored Mediterranean-like diet with vitamin D, or kept their usual diet, for one year.",
+ "oversight": "approved",
+ "approval": "Independent Ethics Committee of the S. Orsola-Malpighi Hospital Bologna and the committees of the other four centres; no number printed",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 638,
+    "gives": []
+   },
+   {
+    "n": 641,
+    "gives": [
+     "Mediterranean-like diet",
+     "vitamin D"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Genotyping array, Italy and Poland (diet arm)",
+   "features": 713014,
+   "n": 118,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC7205853",
+   "arms": [
+    2
+   ]
+  },
+  {
+   "system": "epigenome",
+   "assay": "DNA methylation 450 array, Italy and Poland (diet arm)",
+   "features": 450000,
+   "n": 120,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "estimate",
+   "source": "PMC7205853",
+   "arms": [
+    2
+   ]
+  },
+  {
+   "system": "clinical",
+   "assay": "Telomere length",
+   "features": 1,
+   "n": 1221,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "PMC6096049"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Serum metabolites, untargeted mass spectrometry, Italy and Poland",
+   "features": 20,
+   "n": 212,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "estimate",
+   "source": "PMC6353829"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Gut bacteria, 16S sequencing, five countries",
+   "features": 300,
+   "n": 612,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "estimate",
+   "source": "PMC7306987"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Gut bacteria, HITChip array, Netherlands",
+   "features": 1140,
+   "n": 226,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC7697493"
+  },
+  {
+   "system": "immune",
+   "assay": "Inflammation and fat-tissue proteins in blood",
+   "features": 15,
+   "n": 1121,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC6682581"
+  },
+  {
+   "system": "immune",
+   "assay": "C-reactive protein and interleukin-17",
+   "features": 2,
+   "n": 612,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC7306987",
+   "n_source": "estimate"
+  },
+  {
+   "system": "immune",
+   "assay": "Immune-cell types and stimulated cytokines, United Kingdom",
+   "features": 20,
+   "n": 115,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "estimate",
+   "source": "PMC6070774"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure",
+   "features": 2,
+   "n": 1128,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC6380440"
+  },
+  {
+   "system": "clinical",
+   "assay": "Arterial stiffness",
+   "features": 2,
+   "n": 225,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC6380440"
+  },
+  {
+   "system": "clinical",
+   "assay": "Iron and selenium status in blood",
+   "features": 3,
+   "n": 1141,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC6944526",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Vitamin B12, folate, homocysteine and 24-hour urine markers",
+   "features": 7,
+   "n": 1140,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC6174234"
+  },
+  {
+   "system": "clinical",
+   "assay": "Vitamin D in blood",
+   "features": 1,
+   "n": 1110,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC6134287"
+  },
+  {
+   "system": "body",
+   "assay": "Bone density, whole-body DXA",
+   "features": 3,
+   "n": 1117,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "estimate",
+   "source": "PMC6134287"
+  },
+  {
+   "system": "body",
+   "assay": "Fat and lean mass, whole-body DXA",
+   "features": 10,
+   "n": 1121,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC6283977"
+  },
+  {
+   "system": "body",
+   "assay": "Grip strength and short physical performance battery",
+   "features": 4,
+   "n": 1249,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "PMC8024000"
+  },
+  {
+   "system": "cognition",
+   "assay": "CERAD battery and five further tests",
+   "features": 12,
+   "n": 1141,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "estimate",
+   "source": "PMC5893841"
+  },
+  {
+   "system": "cognition",
+   "assay": "CERAD battery and five further tests (baseline)",
+   "features": 12,
+   "n": 1279,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "PMC5893841"
+  },
+  {
+   "system": "mood",
+   "assay": "Geriatric Depression Scale, Italy",
+   "features": 1,
+   "n": 201,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC7889099"
+  },
+  {
+   "system": "mood",
+   "assay": "Quality of life, SF-36 physical functioning",
+   "features": 1,
+   "n": 1221,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "PMC6096049"
+  },
+  {
+   "system": "exposure",
+   "assay": "Seven-day food records",
+   "features": 16,
+   "n": 1141,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC6315357"
+  }
+ ],
+ "notes": "The printed totals disagree: 1,279 people were randomised with a cognitive test, 1,294 or 1,296 in other papers. The card uses 1,279 because its arm sizes are printed; the abstract gives 638 control and 641 diet, the body of the same paper the reverse. Which layers cover which people: food records, blood pressure, bone, body and cognition cover almost everybody; 16S sequencing covers 612 people in five countries; the metabolite study covers 212 people in Italy and Poland, chosen partly because their frailty changed; genotyping and methylation cover 120 people in Italy and Poland, all in the diet arm, so they have no control group; the immune-cell study is British and the HITChip Dutch. No paper prints how many people have all of them. Our assumptions: 300 bacterial groups for 16S; 450,000 methylation sites from the array's name; 20 metabolites, the 'around 20 significant ions' the paper prints, because the size of the full panel is not given, so this layer is under-credited; 20 immune-cell measures; three bone sites; 12 cognitive scores (seven CERAD tests and five further ones); 1,141 people, the number who completed the year, for the repeated cognition and iron layers. Gene expression was planned in the design paper, but no results were found, so it is not credited. A urine metabolite paper used baseline samples without printing how many, and is not credited either."
+}

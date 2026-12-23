@@ -1,0 +1,174 @@
+{
+ "id": "2000hiv",
+ "name": "2000HIV Human Functional Genomics Partnership Program",
+ "short": "2000HIV",
+ "status": "ongoing",
+ "group": "cohort",
+ "organism": "human",
+ "n": 1910,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9809279/",
+ "summary": "1,910 people living with HIV in the Netherlands gave blood for five molecular layers and deep immune tests at one visit, with nobody assigned a treatment.",
+ "oversight": "approved",
+ "approval": "Independent Review Board Nijmegen, NL68056.091.81",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Genotyping array",
+   "features": 582404,
+   "n": 1864,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12532687/"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Blood DNA methylation, EPIC array",
+   "features": 793767,
+   "n": 1910,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12598396/"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "RNA-seq of blood immune cells",
+   "features": 17741,
+   "n": 1496,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13022287/"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Single-cell RNA-seq of blood immune cells, subgroup",
+   "features": 20000,
+   "n": 56,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12973709/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma proteins, Olink Explore 3072",
+   "features": 2367,
+   "n": 1850,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13869152/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Untargeted metabolites",
+   "features": 1720,
+   "n": 1902,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12532687/"
+  },
+  {
+   "system": "immune",
+   "assay": "Immune cell subsets, flow cytometry",
+   "features": 354,
+   "n": 1296,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13869152/"
+  },
+  {
+   "system": "immune",
+   "assay": "Cytokine responses of stimulated blood cells, 24 hours and 7 days",
+   "features": 90,
+   "n": 1682,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13022287/"
+  },
+  {
+   "system": "immune",
+   "assay": "HIV DNA in CD4+ T cells, total and intact",
+   "features": 2,
+   "n": 1850,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13869152/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Carotid artery ultrasound: wall thickness and plaque",
+   "features": 2,
+   "n": 1814,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10757550/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Electrocardiogram",
+   "features": 1,
+   "n": 1649,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9809279/"
+  },
+  {
+   "system": "body",
+   "assay": "Liver fat and stiffness, FibroScan",
+   "features": 2,
+   "n": 1000,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9809279/"
+  },
+  {
+   "system": "mood",
+   "assay": "Anxiety, depression, impulsivity and quality of life scales",
+   "features": 4,
+   "n": 1615,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10661145/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Cannabis and tobacco use questionnaire",
+   "features": 2,
+   "n": 1635,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13234247/"
+  }
+ ],
+ "notes": "An observational cohort. Everything credited was read at the baseline visit (October 2019 to October 2021). A two-year visit was held, but we found no paper reporting assays from it, so follow-up is zero here. 1,910 took part and 1,895 were analysed as treated and suppressed. Planned stool and saliva metagenomics, open chromatin and whole-genome sequencing of 200 people are not credited because we found no results. Methylation was measured in 1,914 samples, more than the people enrolled, so it is capped at 1,910. Olink: 1,850 people come from one paper (1,306 proteins kept across batches) and 2,367 proteins from others that kept more, so people are marked as an estimate. The 1,496 RNA samples are the discovery sites only. The 90 cytokine read-outs are printed in one paper and the 1,682 people in another. Single-cell RNA covers 56 people; 20,000 genes is the convention. ECG is counted as one measure. Routine blood tests were done, but no clear count was found."
+}

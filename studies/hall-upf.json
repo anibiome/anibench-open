@@ -1,0 +1,136 @@
+{
+ "id": "hall-upf",
+ "name": "Ultra-processed versus unprocessed diet (Hall 2019)",
+ "short": "Hall ultra-processed",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 20,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7946062/",
+ "summary": "20 adults lived on a hospital ward and ate as much as they liked of an ultra-processed diet and an unprocessed diet for 2 weeks each, in random order.",
+ "oversight": "approved",
+ "approval": "Institutional Review Board of the National Institute of Diabetes and Digestive and Kidney Diseases; no number printed (NCT03407053)",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "crossover": true,
+  "arms": [
+   {
+    "n": 20,
+    "gives": [
+     "ultra-processed diet"
+    ]
+   },
+   {
+    "n": 20,
+    "gives": [
+     "unprocessed diet"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "clinical",
+   "assay": "Fasting blood tests and hormones",
+   "features": 27,
+   "n": 20,
+   "days": [
+    0,
+    14,
+    28
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Weight and body composition, DXA",
+   "features": 3,
+   "n": 20,
+   "days": [
+    0,
+    7,
+    14,
+    21,
+    28
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Liver fat, MR spectroscopy",
+   "features": 1,
+   "n": 13,
+   "days": [
+    0,
+    14,
+    28
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Energy expenditure, doubly labelled water",
+   "features": 1,
+   "n": 19,
+   "days": [
+    7,
+    14,
+    21,
+    28
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "daily",
+   "assay": "Continuous glucose monitor and accelerometer",
+   "features": 3,
+   "n": 20,
+   "days": {
+    "every": 1,
+    "for": 28,
+    "from": 0
+   },
+   "evidence": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Weighed food intake",
+   "features": 7,
+   "n": 20,
+   "days": {
+    "every": 1,
+    "for": 28,
+    "from": 0
+   },
+   "evidence": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Glucose tolerance test",
+   "features": 2,
+   "n": 20,
+   "days": [
+    14,
+    28
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Respiratory chamber",
+   "features": 3,
+   "n": 20,
+   "days": [
+    7,
+    14,
+    21,
+    28
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  }
+ ],
+ "notes": "No molecular profiling. Each person had both diets with no washout and no run-in, so effects may carry over. The paper prints 20 people overall but not per assay, except liver fat (13) and doubly labelled water (19); those layers are therefore estimates of n. The clinical count leaves out two calculated indices. Weekly days in a respiratory chamber and a glucose tolerance test on each diet were also done and are not separate layers. Weight was measured every day; the weekly body scan days are shown."
+}

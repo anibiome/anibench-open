@@ -1,0 +1,430 @@
+{
+ "id": "framingham",
+ "name": "Framingham Heart Study, Offspring and Third Generation cohorts",
+ "short": "Framingham",
+ "status": "ongoing",
+ "group": "cohort",
+ "organism": "human",
+ "n": 9219,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6938899/",
+ "summary": "9,219 adults in two generations of Framingham families have been examined every few years since 1971 and 2002, with nobody assigned a treatment.",
+ "oversight": "approved",
+ "approval": "Boston University Medical Center Institutional Review Board",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Whole-genome sequencing",
+   "features": 5000000,
+   "n": 6100,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9686236/"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Blood DNA methylation, 450K array",
+   "features": 401189,
+   "n": 4170,
+   "days": [
+    12230
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7986283/"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Blood DNA methylation, exam 9 EPIC array after exam 8",
+   "features": 850000,
+   "n": 907,
+   "days": [
+    12230,
+    14420
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11936765/"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Blood DNA methylation, Third Generation",
+   "features": 443169,
+   "n": 1314,
+   "days": [
+    2190
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13289646/"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood gene expression array",
+   "features": 17873,
+   "n": 4170,
+   "days": [
+    12230
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7986283/"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood RNA-seq, Offspring",
+   "features": 20000,
+   "n": 720,
+   "days": [
+    14420
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9686236/"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood RNA-seq, Third Generation",
+   "features": 20000,
+   "n": 1902,
+   "days": [
+    2190
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9686236/"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood microRNA",
+   "features": 315,
+   "n": 2812,
+   "days": [
+    12230
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5299677/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma proteins, SomaScan",
+   "features": 1305,
+   "n": 1861,
+   "days": [
+    7300
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10741337/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma proteins, Olink Explore",
+   "features": 5212,
+   "n": 2066,
+   "days": [
+    12230
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779996/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma proteins, cardiovascular panel",
+   "features": 71,
+   "n": 6360,
+   "days": [
+    9760
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8649513/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma metabolites",
+   "features": 217,
+   "n": 2383,
+   "days": [
+    7300
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4749349/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma lipids",
+   "features": 154,
+   "n": 658,
+   "days": [
+    12230
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Stool metabolites",
+   "features": 568,
+   "n": 899,
+   "days": [
+    5110
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11071153/"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun metagenomics",
+   "features": 687,
+   "n": 1429,
+   "days": [
+    5110
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11071153/"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool 16S",
+   "features": 848,
+   "n": 1356,
+   "days": [
+    5110
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8680346/"
+  },
+  {
+   "system": "immune",
+   "assay": "Immune cell types, flow cytometry",
+   "features": 77,
+   "n": 996,
+   "days": [
+    9760
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12801172/"
+  },
+  {
+   "system": "immune",
+   "assay": "Inflammation proteins, Olink",
+   "features": 68,
+   "n": 879,
+   "days": [
+    9760
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13049175/"
+  },
+  {
+   "system": "immune",
+   "assay": "Inflammation and oxidative stress markers",
+   "features": 9,
+   "n": 2061,
+   "days": [
+    9760,
+    12230
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483052/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure and blood tests, seven exams",
+   "features": 8,
+   "n": 3890,
+   "days": [
+    0,
+    2920,
+    4380,
+    5840,
+    7300,
+    8580,
+    9760
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3053249/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure and blood tests, first exam",
+   "features": 8,
+   "n": 9219,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Gait speed and grip strength",
+   "features": 2,
+   "n": 1130,
+   "days": [
+    9760,
+    12230
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9741503/"
+  },
+  {
+   "system": "body",
+   "assay": "Exercise test with gas analysis",
+   "features": 2,
+   "n": 3117,
+   "days": [
+    5110
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11216017/"
+  },
+  {
+   "system": "brain",
+   "assay": "Brain MRI, exam 7",
+   "features": 5,
+   "n": 2007,
+   "days": [
+    9760
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8369356/"
+  },
+  {
+   "system": "brain",
+   "assay": "Brain MRI, later",
+   "features": 5,
+   "n": 1656,
+   "days": [
+    14420
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9055470/"
+  },
+  {
+   "system": "cognition",
+   "assay": "Neuropsychological tests, eight domains",
+   "features": 8,
+   "n": 2296,
+   "days": [
+    9760,
+    12230,
+    14420
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11585167/"
+  },
+  {
+   "system": "cognition",
+   "assay": "Digital clock drawing",
+   "features": 105,
+   "n": 1656,
+   "days": [
+    14420
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9055470/"
+  },
+  {
+   "system": "mood",
+   "assay": "Depression scale, Offspring",
+   "features": 1,
+   "n": 937,
+   "days": [
+    9760
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12801172/"
+  },
+  {
+   "system": "mood",
+   "assay": "Depression scale, Third Generation",
+   "features": 1,
+   "n": 1853,
+   "days": [
+    5110
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12010301/"
+  },
+  {
+   "system": "daily",
+   "assay": "Activity sensor, eight days",
+   "features": 5,
+   "n": 4021,
+   "days": [
+    14420
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6481600/"
+  },
+  {
+   "system": "daily",
+   "assay": "Smartwatch heart rate and steps",
+   "features": 2,
+   "n": 662,
+   "days": {
+    "every": 1,
+    "for": 128,
+    "from": 5110
+   },
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11216017/"
+  },
+  {
+   "system": "daily",
+   "assay": "Home sleep study",
+   "features": 10,
+   "n": 640,
+   "days": [
+    8580
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10354680/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food frequency questionnaire",
+   "features": 126,
+   "n": 6360,
+   "days": [
+    9760
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8649513/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food frequency questionnaire, exams 5 to 9",
+   "features": 126,
+   "n": 2801,
+   "days": [
+    7300,
+    8580,
+    9760,
+    12230,
+    14420
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7398772/"
+  },
+  {
+   "system": "appearance",
+   "assay": "Eye scan of retinal vessels",
+   "features": 4,
+   "n": 962,
+   "days": [
+    17300
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11926700/"
+  },
+  {
+   "system": "appearance",
+   "assay": "Voice recordings",
+   "features": 6385,
+   "n": 200,
+   "days": [
+    14420
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11377909/"
+  }
+ ],
+ "notes": "An observational cohort. Days count from the first examination of each generation (Offspring 1971 to 1975, Third Generation 2002 to 2005), rounded to the middle of each examination cycle: Offspring exams 5, 6, 7, 8 and 9 are days 7300, 8580, 9760, 12230 and 14420; Third Generation exams 2 and 3 are days 2190 and 5110. Some assays were run once per person across both generations (450K methylation, gene array, microRNA, 71 proteins, activity sensor); they are placed at the Offspring exam named in the source, because a layer has one clock, so Third Generation links are only partly credited. A few layers also include small Omni or New Offspring Spouse groups (stool, smartwatch, one depression layer). Estimates: number of blood tests and vital signs per exam (8), brain measures (5 named in one paper), sensor, sleep-study and eye measures, and the cognitive visits, which ran from about exam 7 to ten years after exam 9 and are credited three times. People with methylation at both exam 8 and exam 9 are not printed; the 907 with exam 9 samples are read as also having exam 8. Voice counts the 200 people analysed of 605 recorded. No glycan data were found."
+}

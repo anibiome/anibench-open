@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AniBench: human trials for the age of superintelligence</title>
+<meta name="description" content="An open benchmark that shows how much of human biology a trial can teach us. Compare past trials, score your own and design a better one.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="story">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="mark" href="./" aria-label="AniBench home"><svg viewBox="0 -12 4648 703" aria-hidden="true"><path d="M464 517H195L140 679H-5L252 0H412L662 679H517ZM428 407 331 112 232 407ZM1343 0V679H1212L867 202V679H736V0H867L1212 476V0ZM1622 679H1485V0H1622ZM2328 483Q2328 571 2267 625Q2206 679 2087 679H1765V0H2068Q2183 0 2240.5 48Q2298 96 2298 180Q2298 231 2270.5 268.5Q2243 306 2189 322Q2262 339 2295 379Q2328 419 2328 483ZM1902 106V280H2056Q2106 280 2133.5 256Q2161 232 2161 192Q2161 150 2132 128Q2103 106 2050 106ZM2190 477Q2190 385 2070 385H1902V573H2069Q2190 573 2190 477ZM2901 420 2900 458H2526Q2533 526 2566.5 558.5Q2600 591 2655 591Q2734 591 2759 528H2890Q2872 600 2810.5 645.5Q2749 691 2654 691Q2573 691 2514.5 657.5Q2456 624 2425 563.5Q2394 503 2394 424Q2394 343 2426.5 281Q2459 219 2517 184.5Q2575 150 2650 150Q2728 150 2784.5 183.5Q2841 217 2871 278Q2901 339 2901 420ZM2767 372Q2762 314 2731.5 282Q2701 250 2651 250Q2602 250 2570 281Q2538 312 2528 372ZM3460 353V679H3328V383Q3328 321 3301 290.5Q3274 260 3227 260Q3179 260 3149.5 292Q3120 324 3120 383V679H2988V162H3107V235Q3158 150 3270 150Q3355 150 3407.5 201.5Q3460 253 3460 353ZM3541 420Q3541 338 3574 276.5Q3607 215 3665.5 182.5Q3724 150 3799 150Q3905 150 3966.5 202.5Q4028 255 4041 344H3907Q3889 257 3798 257Q3741 257 3708 300Q3675 343 3675 419Q3675 496 3708 540Q3741 584 3799 584Q3845 584 3871 562.5Q3897 541 3907 497H4040Q4027 586 3964.5 638.5Q3902 691 3799 691Q3724 691 3665.5 658Q3607 625 3574 564Q3541 503 3541 420ZM4602 354V679H4470V380Q4470 322 4441.5 291.5Q4413 261 4368 261Q4321 261 4291.5 293Q4262 325 4262 382V679H4130V-41H4262V231Q4285 192 4322 171Q4359 150 4409 150Q4495 150 4548.5 203.5Q4602 257 4602 354Z"/></svg></a><nav aria-label="Pages"><a href="why.html">Overview</a><a href="method.html">Method</a><a href="explore.html">Examples</a><a href="explore.html#plan">Your trial</a><a href="paper.html">Paper</a><a href="https://github.com/anibiome/anibench-open">GitHub</a></nav></header>
+<main id="main">
+  <section class="cover">
+    <div>
+      <p class="edition">AniBench 3.4</p>
+      <h1>Human trials for the age of superintelligence</h1>
+      <p class="lead">AniBench shows how much of human biology a trial can teach us. Learn from past trials, see where yours stands, and design a better one.</p>
+      <p class="go"><a class="pill" href="explore.html#plan">Score your trial</a><a class="pill quiet" href="#examples">See the examples</a></p>
+      <p class="sources"><a href="why.html">Two-minute overview</a><a href="method.html">Scoring method</a><a href="https://github.com/anibiome/anibench-open">Source code</a></p>
+    </div>
+    <figure class="sky"><div id="field"></div><figcaption id="fieldnote" aria-live="off"></figcaption></figure>
+  </section>
+
+  <section id="why" class="chapter">
+    <h2>Trials were designed for people to read</h2>
+    <div class="columns">
+      <p>A classic trial asks one question. Did this drug move that marker? One target, one pathway, one result that a team of people can interpret. Medicine was built this way, and it has served us well.</p>
+      <p>A future superintelligence could read far more. It could take in molecules, microbes, movement, mood, voice and sleep together, and look for how they move as one. But it can only learn from what was measured, in the same person, over time.</p>
+    </div>
+    <p class="belief">We believe human biology needs a million times more data per person. And then more again.</p>
+    <figure><figcaption><b>How many values each example study reads from one person</b><span>Each step to the right is ten times more<span class="k"><i class="dot"></i>Example study</span> <span class="k"><i class="dot ani"></i>Run by ANI</span> <span class="k"><i class="dot ring"></i>Planned or hypothetical</span> </span></figcaption><div class="scroll" id="readings"></div>
+    <p class="cap" id="readnote"></p></figure>
+  </section>
+
+  <section class="chapter">
+    <h2>The body works as one system</h2>
+    <div class="columns"><p>Genes, proteins, microbes, immunity, brain and behaviour exchange energy and information all the time. Health is in how they coordinate. You can only see that coordination if you measure many systems in the same person, change something, and watch what follows.</p>
+    <p>So AniBench turns the body into a list of questions: 16 systems, every pair of them, at rest, over time and in response to a treatment. Most questions ask how two systems work together. A trial scores by how much of the list it can answer.</p></div>
+    <dl class="three">
+      <div><dt>Observe</dt><dd>How is each system organised, how do they fit together, and how do they change?</dd></div>
+      <div><dt>Intervene</dt><dd>What does a treatment change, which systems respond together, and who responds?</dd></div>
+      <div><dt>Depth per person</dt><dd>How much of one person’s body does the study read, and how often?</dd></div>
+    </dl>
+  </section>
+
+  <section id="examples" class="chapter">
+    <h2>No study here reads<br>even half a person.</h2>
+    <p class="lead" id="exlead"></p>
+    <figure><figcaption><b>Depth per person against number of people</b><span class="key"><span class="k"><i class="dot"></i>Example study</span> <span class="k"><i class="dot ani"></i>Run by ANI</span> <span class="k"><i class="dot ring"></i>Planned or hypothetical</span> </span></figcaption><div class="scroll" id="gap"></div><p class="cap" id="gapnote"></p></figure>
+    <div class="tops" id="tops"></div>
+    <p class="go"><a class="pill" href="explore.html">Explore all examples</a><a class="pill quiet" href="explore.html#plan">Add your own trial</a></p>
+  </section>
+
+  <section id="design" class="chapter dark" data-study="finals-example" data-add="fmri">
+    <h2 id="askh">What if you added functional MRI?</h2>
+    <p class="lead">Change a trial before it starts, while change is still cheap. Pick a trial, pick an assay, and see what it would add.</p>
+    <div class="ask">
+      <div>
+        <label class="stack">Trial<select id="astudy"></select></label>
+        <fieldset><legend>Add</legend><div class="chips" id="aadd"></div></fieldset>
+        <fieldset><legend>In how many people</legend><div class="seg" role="group" aria-label="In how many people" id="ashare"><button type="button" data-v="1">Everyone</button><button type="button" data-v="0.5">Half</button><button type="button" data-v="0.25">A quarter</button></div></fieldset>
+      </div>
+      <div id="aout" aria-live="polite"></div>
+    </div>
+    <p class="go"><a class="pill" id="aopen" href="explore.html#plan">Open this design</a></p>
+  </section>
+
+  <section class="chapter">
+    <h2>Raise the bar together</h2>
+    <dl class="three">
+      <div><dt>Look back</dt><dd>See what a past trial could answer, and what one more assay or group would have added.</dd></div>
+      <div><dt>See where you stand</dt><dd>Put your trial next to the landmarks in its field, on the same scale.</dd></div>
+      <div><dt>Design the next one</dt><dd>Try changes one at a time. Keep the ones that teach the most for the cost.</dd></div>
+    </dl>
+    <p class="after">We hope this sets a shared standard: every team can see the distance to a complete picture of the body, and every good trial moves all of us closer.</p>
+  </section>
+
+  <section id="logic" class="chapter">
+    <h2>The logic fits on one line</h2>
+    <div class="how"><p class="formula" aria-label="credit equals m tau squared over one plus m tau squared">credit = <span class="frac"><span>m τ²</span><span>1 + m τ²</span></span></p>
+    <div><p>For every question, <b>τ</b> is how large the true answer usually is, measured in real people. <b>m</b> is the information the trial brings: more people, steadier measurements, tighter co-timing, longer follow-up and a fair comparison all raise it. The credit is the share of our uncertainty that the trial can remove.</p>
+    <p>Each system is weighted by its Shannon bit-depth <b>log₂(reference features)</b> with zero tuned parameters, and each pair receives the product of the two weights. Each family contributes in proportion to its number of questions. In held-out splits on real iPOP and plasma-exchange data, AniBench tracks empirical recovery (ρ = 0.96 on iPOP, ρ = 1.00 with a 5.2× gain on matched linkage/visit designs where trivial formulas are blind, and ρ = 0.96 across randomised plasma-exchange trials).</p></div></div>
+    <ul class="limits"><li>It scores what a trial could teach, never whether the treatment worked.</li><li>Every assay a study reports counts. We mark the numbers that a paper does not print.</li><li>The 16 systems, their reference sizes and <code>log₂(F)</code> weights sit in open files, so you can change them and rerun everything.</li><li>Held-out split-half checks pass on real human data; prospective discovery yield across independent studies is our next falsification gate.</li></ul>
+    <p class="go"><a class="pill quiet" href="why.html">Short explainer</a><a class="pill quiet" href="paper.html">The paper and the maths</a></p>
+  </section>
+
+  <section id="share" class="chapter">
+    <h2>Open to everyone</h2>
+    <dl class="three steps">
+      <div><dt>1. Describe your trial</dt><dd>One line per assay: what you measure, in how many people, on which days. <a href="explore.html#plan">Search for a registered trial</a>, upload your design, or start from <a href="template.csv" download>a table</a>.</dd></div>
+      <div><dt>2. Score it here</dt><dd>Your design stays in your browser.</dd></div>
+      <div><dt>3. Share it</dt><dd><a href="contribute.html">Send the card</a> to the public database, with a link to the source.</dd></div>
+    </dl>
+    <h3>What the filters mean</h3>
+    <dl class="filters">
+      <div><dt>People</dt><dd>The smallest study to show, from one person up.</dd></div>
+      <div><dt>Paper</dt><dd>Peer reviewed, preprint, or no paper yet.</dd></div>
+      <div><dt>Ethics approval</dt><dd>Approved by a committee, or none confirmed.</dd></div>
+      <div><dt>Biohacking</dt><dd>One switch that adds self-experiments, pilots and very small studies. They are scored the same way and shown without a place.</dd></div>
+    </dl>
+    <p class="go"><a class="pill" href="https://github.com/anibiome/anibench-open">Code and data on GitHub</a></p>
+  </section>
+
+  <section class="chapter closing">
+    <h2>Let’s start the conversation</h2>
+    <div class="columns"><p>AniBench is built by <a href="https://ani.ai">ANI.AI</a>, a public benefit corporation building a world model of human biology. We run our own human trials and are a finalist in XPRIZE Healthspan.</p>
+    <p id="ownup"></p></div>
+    <p class="belief">What should a human trial measure, if a superintelligence will read all of it?</p>
+    <p class="go"><a class="pill" href="contribute.html">Shape it with us</a><a class="pill quiet" href="about.html#corrections">Tell us where we are wrong</a></p>
+  </section>
+</main>
+<footer><nav aria-label="About this website"><a href="about.html">About</a><a href="method.html">Method</a><a href="search.html">Missing a study?</a><a href="contribute.html">Contribute</a><a href="about.html#how-to-cite">Cite</a><a href="about.html#licences">Licences</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:info@ani.ai">Contact</a></nav><p>AniBench 3.4, © 2026 ANI BIOME PBC and contributors. Code Apache-2.0, data CC BY 4.0. The studies are examples and our reading of public sources. For research, not medical advice.</p></footer>
+<div id="tip" role="tooltip" hidden></div>
+<script type="module" src="home.mjs"></script>
+</body>
+</html>

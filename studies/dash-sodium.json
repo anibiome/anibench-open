@@ -1,0 +1,95 @@
+{
+ "id": "dash-sodium",
+ "name": "DASH-Sodium: stored-sample proteins and metabolites",
+ "short": "DASH-Sodium omics",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 412,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10122905/",
+ "summary": "412 adults with raised blood pressure ate all meals from the DASH diet or a typical American diet for 12 weeks, at three salt levels in random order.",
+ "oversight": "approved",
+ "approval": "\"The trial was approved by the Institutional Review Boards at each study center\"; no number printed",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 208,
+    "gives": [
+     "DASH diet"
+    ]
+   },
+   {
+    "n": 204,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "proteome",
+   "assay": "Serum proteins, SomaScan v4.1",
+   "features": 7241,
+   "n": 396,
+   "days": [
+    30
+   ],
+   "evidence": "paper",
+   "source": "PMC10122905"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Urine untargeted metabolomics",
+   "features": 938,
+   "n": 395,
+   "days": [
+    30,
+    60
+   ],
+   "evidence": "paper",
+   "source": "PMC7967699"
+  },
+  {
+   "system": "clinical",
+   "assay": "Fasting cholesterol",
+   "features": 3,
+   "n": 387,
+   "days": [
+    0,
+    30
+   ],
+   "evidence": "paper",
+   "source": "PMC12558031"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure",
+   "features": 2,
+   "n": 390,
+   "days": [
+    0,
+    30,
+    60,
+    90
+   ],
+   "evidence": "paper",
+   "source": "PMC11849912"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma metabolites, control group only",
+   "features": 214,
+   "n": 104,
+   "days": [
+    30,
+    60
+   ],
+   "evidence": "paper",
+   "arms": [
+    2
+   ]
+  }
+ ],
+ "notes": "Proteins and urine metabolites were measured only while people were on the diets. There is no sample from before the diet, so change within a person cannot be seen. Proteins were read once, at the end of the high-salt period. Salt order was random, so that day could be about 30, 60 or 90; 30 is a nominal day. The same applies to cholesterol, read at the start and end of feeding. Urine metabolites come from the end of the high- and low-salt periods, shown here as nominal days 30 and 60. The salt comparison was a crossover within each diet; this card describes only the parallel diet comparison, so it understates the design. The control arm of 204 is printed and 208 is the remainder of 412. Plasma metabolites (214) were also measured at two salt levels in 104 people of the control arm only (PMC13014506), so they cannot compare the two diets. The earlier DASH trial (215 people, same protein panel, week 8) is a different group and is not included."
+}

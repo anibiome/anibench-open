@@ -1,0 +1,168 @@
+{
+ "id": "abcd",
+ "name": "Adolescent Brain Cognitive Development Study",
+ "short": "ABCD",
+ "status": "ongoing",
+ "group": "cohort",
+ "organism": "human",
+ "n": 11868,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13315900/",
+ "summary": "11,868 US children aged 9 and 10 are being followed every year with brain scans every two years, with nobody assigned a treatment.",
+ "oversight": "approved",
+ "approval": "University of California, San Diego centralised Institutional Review Board; no number found",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Genotyping array",
+   "features": 733293,
+   "n": 11868,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9213568/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Cholesterol, HDL and HbA1c",
+   "features": 3,
+   "n": 1511,
+   "days": [
+    730
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13625891/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure",
+   "features": 2,
+   "n": 4718,
+   "days": [
+    730
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11102349/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Puberty hormones in saliva: DHEA, testosterone and oestradiol (girls)",
+   "features": 3,
+   "n": 3024,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12817136/"
+  },
+  {
+   "system": "brain",
+   "assay": "Structural brain MRI",
+   "features": 68,
+   "n": 10495,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13315900/"
+  },
+  {
+   "system": "brain",
+   "assay": "Structural brain MRI, three scans",
+   "features": 68,
+   "n": 9739,
+   "days": [
+    0,
+    730,
+    1460
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13315900/"
+  },
+  {
+   "system": "brain",
+   "assay": "Diffusion MRI",
+   "features": 1,
+   "n": 10245,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13315900/"
+  },
+  {
+   "system": "brain",
+   "assay": "Resting-state functional MRI",
+   "features": 1,
+   "n": 9992,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13315900/"
+  },
+  {
+   "system": "cognition",
+   "assay": "NIH Toolbox and other thinking tests at the first visit",
+   "features": 9,
+   "n": 11868,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13273778/"
+  },
+  {
+   "system": "cognition",
+   "assay": "Thinking tests at three visits",
+   "features": 5,
+   "n": 2944,
+   "days": [
+    0,
+    730,
+    1460
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13273778/"
+  },
+  {
+   "system": "mood",
+   "assay": "Child Behavior Checklist, internalising and externalising",
+   "features": 2,
+   "n": 5640,
+   "days": [
+    1095
+   ],
+   "evidence": "abstract",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13474284/"
+  },
+  {
+   "system": "daily",
+   "assay": "Fitbit, three weeks",
+   "features": 3,
+   "n": 5640,
+   "days": {
+    "every": 1,
+    "for": 21,
+    "from": 730
+   },
+   "evidence": "abstract",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13474284/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Drugs in hair",
+   "features": 7,
+   "n": 1390,
+   "days": [
+    365
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10757802/"
+  }
+ ],
+ "notes": "An observational cohort. Days are years after the first visit; scans and the main tests are every two years. Genotyping: the array size is printed, but the people passing quality control were not found, so the whole cohort is used and marked as an estimate. Brain: 68 cortical regions is our reading of the standard atlas and is not printed in the paper; diffusion and resting-state scans are counted as one measure each because no count was found. The three-scan layer uses the 9,739 people seen at year 4, so it is an upper limit. The people with thinking tests at all three visits come from an early release (2,944); more exist now. Hormones are placed at the first visit, although the girls were aged 9 to 13. Cholesterol came from year 2 for 78% and year 3 for the rest. Hair was taken at ages 9 to 13 from children mostly chosen for higher risk, and is placed at year 1. The checklist is given every year, but only the count in the Fitbit paper is used. Smartphone logging, baby teeth, a full blood count, sleep and screen questionnaires exist but are not credited, because no people count was read. We found no published methylation, protein, metabolite or stool data."
+}

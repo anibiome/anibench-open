@@ -1,0 +1,201 @@
+{
+ "id": "project-baseline",
+ "name": "Project Baseline Health Study",
+ "short": "Project Baseline",
+ "status": "completed",
+ "group": "cohort",
+ "organism": "human",
+ "n": 2502,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7275087/",
+ "summary": "A US cohort of 2,502 adults with yearly clinic visits, blood tests, scans and a study watch for four years.",
+ "oversight": "approved",
+ "approval": "WCG IRB (Western IRB), tracking number 20170163, and the IRBs of the sites",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "epigenome",
+   "assay": "Blood methylation array, EPIC",
+   "features": 850000,
+   "n": 1717,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12521830/"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Blood methylation array, repeated after a year",
+   "features": 850000,
+   "n": 260,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10330131/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma proteins, mass spectrometry",
+   "features": 289,
+   "n": 738,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12222898/"
+  },
+  {
+   "system": "immune",
+   "assay": "Immune cells, flow cytometry",
+   "features": 10,
+   "n": 2209,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "n_source": "estimate",
+   "source": "https://doi.org/10.1016/j.ahj.2024.06.010"
+  },
+  {
+   "system": "clinical",
+   "assay": "Clinical laboratory tests",
+   "features": 23,
+   "n": 2403,
+   "days": [
+    0,
+    365,
+    730,
+    1095,
+    1460
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Heart ultrasound and coronary calcium",
+   "features": 5,
+   "n": 2082,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870833/"
+  },
+  {
+   "system": "body",
+   "assay": "Grip strength, balance, chair stand, walk and lung function",
+   "features": 10,
+   "n": 2366,
+   "days": [
+    0,
+    365,
+    730,
+    1095,
+    1460
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11026445/"
+  },
+  {
+   "system": "body",
+   "assay": "Eye scans and photographs, corneal shape",
+   "features": 3,
+   "n": 2010,
+   "days": [
+    0,
+    730,
+    1460
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate"
+  },
+  {
+   "system": "cognition",
+   "assay": "Cognitive tests",
+   "features": 5,
+   "n": 2010,
+   "days": [
+    0,
+    365,
+    730,
+    1095,
+    1460
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate"
+  },
+  {
+   "system": "mood",
+   "assay": "Depression, anxiety and quality of life questionnaires",
+   "features": 5,
+   "n": 2490,
+   "days": [
+    0,
+    91,
+    182,
+    274,
+    365,
+    456,
+    548,
+    639,
+    730,
+    821,
+    912,
+    1004,
+    1095,
+    1186,
+    1278,
+    1369,
+    1460
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12235916/"
+  },
+  {
+   "system": "daily",
+   "assay": "Study watch and sleep sensor",
+   "features": 5,
+   "n": 875,
+   "days": {
+    "every": 1,
+    "for": 1460
+   },
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11699500/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Lifestyle and life-circumstances questionnaires",
+   "features": 10,
+   "n": 2490,
+   "days": [
+    91,
+    182,
+    274,
+    365,
+    456,
+    548,
+    639,
+    730,
+    821,
+    912,
+    1004,
+    1095,
+    1186,
+    1278,
+    1369,
+    1460
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12235916/"
+  }
+ ],
+ "notes": "Nobody was assigned a treatment. 1,489 people attended all four yearly visits and 2,010 at least three, so the yearly layers are an upper bound: their n is the number at the first visit, or 2,010 where no number is printed. The study watch was offered throughout, but 875 is the number in one heart-rate paper, so how many people wore it for how long is not known to us. Eye scans were done at three visits; which ones is our reading. People with flow cytometry are taken from the 2,209 in the artery paper, whose abstract does not print a separate number or the panel size. Counts for body, eye, cognition, mood, watch and questionnaire measures are our reading of the schedule. Stool, swabs, saliva, tears and urine were collected at every visit and participants could get gene-panel results, but we found no published microbiome, genome, RNA or metabolite measurements with numbers, so they have no layer."
+}

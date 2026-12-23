@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AniBench: contribute</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="mark" href="./" aria-label="AniBench home"><svg viewBox="0 -12 4648 703" aria-hidden="true"><path d="M464 517H195L140 679H-5L252 0H412L662 679H517ZM428 407 331 112 232 407ZM1343 0V679H1212L867 202V679H736V0H867L1212 476V0ZM1622 679H1485V0H1622ZM2328 483Q2328 571 2267 625Q2206 679 2087 679H1765V0H2068Q2183 0 2240.5 48Q2298 96 2298 180Q2298 231 2270.5 268.5Q2243 306 2189 322Q2262 339 2295 379Q2328 419 2328 483ZM1902 106V280H2056Q2106 280 2133.5 256Q2161 232 2161 192Q2161 150 2132 128Q2103 106 2050 106ZM2190 477Q2190 385 2070 385H1902V573H2069Q2190 573 2190 477ZM2901 420 2900 458H2526Q2533 526 2566.5 558.5Q2600 591 2655 591Q2734 591 2759 528H2890Q2872 600 2810.5 645.5Q2749 691 2654 691Q2573 691 2514.5 657.5Q2456 624 2425 563.5Q2394 503 2394 424Q2394 343 2426.5 281Q2459 219 2517 184.5Q2575 150 2650 150Q2728 150 2784.5 183.5Q2841 217 2871 278Q2901 339 2901 420ZM2767 372Q2762 314 2731.5 282Q2701 250 2651 250Q2602 250 2570 281Q2538 312 2528 372ZM3460 353V679H3328V383Q3328 321 3301 290.5Q3274 260 3227 260Q3179 260 3149.5 292Q3120 324 3120 383V679H2988V162H3107V235Q3158 150 3270 150Q3355 150 3407.5 201.5Q3460 253 3460 353ZM3541 420Q3541 338 3574 276.5Q3607 215 3665.5 182.5Q3724 150 3799 150Q3905 150 3966.5 202.5Q4028 255 4041 344H3907Q3889 257 3798 257Q3741 257 3708 300Q3675 343 3675 419Q3675 496 3708 540Q3741 584 3799 584Q3845 584 3871 562.5Q3897 541 3907 497H4040Q4027 586 3964.5 638.5Q3902 691 3799 691Q3724 691 3665.5 658Q3607 625 3574 564Q3541 503 3541 420ZM4602 354V679H4470V380Q4470 322 4441.5 291.5Q4413 261 4368 261Q4321 261 4291.5 293Q4262 325 4262 382V679H4130V-41H4262V231Q4285 192 4322 171Q4359 150 4409 150Q4495 150 4548.5 203.5Q4602 257 4602 354Z"/></svg></a><nav aria-label="Pages"><a href="why.html">Overview</a><a href="method.html">Method</a><a href="explore.html">Examples</a><a href="explore.html#plan">Your trial</a><a href="paper.html">Paper</a><a href="https://github.com/anibiome/anibench-open">GitHub</a></nav></header>
+<main class="article">
+<h1 id="contributing">Contributing</h1>
+<p>You do not need to write code. The most useful things you can do are to correct a card of a study you know, to send a design that gets an unfair score, and to argue with a rule.</p>
+<p>No GitHub account? Score your study on the website, download the card and send it with the source to <a href="mailto:info@ani.ai"><span>info@ani.ai</span></a>.</p>
+<h2 id="add-or-correct-a-study">Add or correct a study</h2>
+<ol type="1">
+<li>Copy a card in <code>studies/</code>, or run <code>anibench draft NCT...</code> for a registered trial.</li>
+<li>Fill it in from the publication. <a href="cards.html">Study cards</a> explains each field and grade.</li>
+<li>Run <code>anibench validate studies/your-study.json</code>.</li>
+<li>Run <code>make build</code>, commit the changed files and open a pull request with the source for every number.</li>
+</ol>
+<p>Never add data about individual people, participant codes or unpublished results without the study team's written permission.</p>
+<h2 id="change-the-method">Change the method</h2>
+<p>The method changes only with a reason that anyone can check. To change it, open an issue first and say what is wrong, ideally with a made-up study that scores too high or too low. An accepted change needs:</p>
+<ul>
+<li>a test that fails before the change and passes after it</li>
+<li>the same change in <code>src/anibench/engine.py</code> and <code>site/engine.mjs</code></li>
+<li>an entry under "Changes since 21 December" in <a href="method.html">METHOD.md</a>, with the effect on ranked studies</li>
+</ul>
+<p>"My study should rank higher" is not a reason. A missing fact with a source is.</p>
+<h2 id="become-a-co-author">Become a co-author</h2>
+<p>Authorship follows the <a href="https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html">ICMJE rules</a>: a real contribution to the work, writing or critical review, approval of the final version, and responsibility for it. Everyone else who helps is thanked by name, if they wish. Authors list the studies they work on that appear in the ranking.</p>
+<p>By contributing you agree that your code is published under Apache-2.0 and your cards and text under CC BY 4.0.</p>
+<h2 id="set-up">Set up</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> setup</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> test</span></code></pre></div>
+<h2 id="who-decides">Who decides</h2>
+<p>Bruno Balen maintains AniBench at ANI Biome. ANI runs some of the studies it scores, so two rules apply to ANI studies: they follow the same rules as every other study, and neither the method nor the website may name a study or sponsor in its code. A test checks this.</p>
+</main>
+<footer><nav aria-label="About this website"><a href="about.html">About</a><a href="method.html">Method</a><a href="search.html">Missing a study?</a><a href="contribute.html">Contribute</a><a href="about.html#how-to-cite">Cite</a><a href="about.html#licences">Licences</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:info@ani.ai">Contact</a></nav><p>AniBench 3.4, © 2026 ANI BIOME PBC and contributors. Code Apache-2.0, data CC BY 4.0. The studies are examples and our reading of public sources. For research, not medical advice.</p></footer>
+</body>
+</html>

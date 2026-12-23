@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AniBench: study cards</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="mark" href="./" aria-label="AniBench home"><svg viewBox="0 -12 4648 703" aria-hidden="true"><path d="M464 517H195L140 679H-5L252 0H412L662 679H517ZM428 407 331 112 232 407ZM1343 0V679H1212L867 202V679H736V0H867L1212 476V0ZM1622 679H1485V0H1622ZM2328 483Q2328 571 2267 625Q2206 679 2087 679H1765V0H2068Q2183 0 2240.5 48Q2298 96 2298 180Q2298 231 2270.5 268.5Q2243 306 2189 322Q2262 339 2295 379Q2328 419 2328 483ZM1902 106V280H2056Q2106 280 2133.5 256Q2161 232 2161 192Q2161 150 2132 128Q2103 106 2050 106ZM2190 477Q2190 385 2070 385H1902V573H2069Q2190 573 2190 477ZM2901 420 2900 458H2526Q2533 526 2566.5 558.5Q2600 591 2655 591Q2734 591 2759 528H2890Q2872 600 2810.5 645.5Q2749 691 2654 691Q2573 691 2514.5 657.5Q2456 624 2425 563.5Q2394 503 2394 424Q2394 343 2426.5 281Q2459 219 2517 184.5Q2575 150 2650 150Q2728 150 2784.5 183.5Q2841 217 2871 278Q2901 339 2901 420ZM2767 372Q2762 314 2731.5 282Q2701 250 2651 250Q2602 250 2570 281Q2538 312 2528 372ZM3460 353V679H3328V383Q3328 321 3301 290.5Q3274 260 3227 260Q3179 260 3149.5 292Q3120 324 3120 383V679H2988V162H3107V235Q3158 150 3270 150Q3355 150 3407.5 201.5Q3460 253 3460 353ZM3541 420Q3541 338 3574 276.5Q3607 215 3665.5 182.5Q3724 150 3799 150Q3905 150 3966.5 202.5Q4028 255 4041 344H3907Q3889 257 3798 257Q3741 257 3708 300Q3675 343 3675 419Q3675 496 3708 540Q3741 584 3799 584Q3845 584 3871 562.5Q3897 541 3907 497H4040Q4027 586 3964.5 638.5Q3902 691 3799 691Q3724 691 3665.5 658Q3607 625 3574 564Q3541 503 3541 420ZM4602 354V679H4470V380Q4470 322 4441.5 291.5Q4413 261 4368 261Q4321 261 4291.5 293Q4262 325 4262 382V679H4130V-41H4262V231Q4285 192 4322 171Q4359 150 4409 150Q4495 150 4548.5 203.5Q4602 257 4602 354Z"/></svg></a><nav aria-label="Pages"><a href="why.html">Overview</a><a href="method.html">Method</a><a href="explore.html">Examples</a><a href="explore.html#plan">Your trial</a><a href="paper.html">Paper</a><a href="https://github.com/anibiome/anibench-open">GitHub</a></nav></header>
+<main class="article">
+<h1 id="study-cards">Study cards</h1>
+<p>A card says what a study measured, in whom, when, and who got which treatment. The score uses nothing else.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;my-trial&quot;</span><span class="fu">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;My trial&quot;</span><span class="fu">,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;short&quot;</span><span class="fu">:</span> <span class="st">&quot;My trial&quot;</span><span class="fu">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;status&quot;</span><span class="fu">:</span> <span class="st">&quot;completed&quot;</span><span class="fu">,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;oversight&quot;</span><span class="fu">:</span> <span class="st">&quot;approved&quot;</span><span class="fu">,</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;approval&quot;</span><span class="fu">:</span> <span class="st">&quot;Name of the committee, 2026-001&quot;</span><span class="fu">,</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;publication&quot;</span><span class="fu">:</span> <span class="st">&quot;peer-reviewed&quot;</span><span class="fu">,</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;organism&quot;</span><span class="fu">:</span> <span class="st">&quot;human&quot;</span><span class="fu">,</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;n&quot;</span><span class="fu">:</span> <span class="dv">120</span><span class="fu">,</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://doi.org/...&quot;</span><span class="fu">,</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;summary&quot;</span><span class="fu">:</span> <span class="st">&quot;One sentence in plain words.&quot;</span><span class="fu">,</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;layers&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span><span class="dt">&quot;system&quot;</span><span class="fu">:</span> <span class="st">&quot;proteome&quot;</span><span class="fu">,</span> <span class="dt">&quot;assay&quot;</span><span class="fu">:</span> <span class="st">&quot;Olink Explore&quot;</span><span class="fu">,</span> <span class="dt">&quot;features&quot;</span><span class="fu">:</span> <span class="dv">2900</span><span class="fu">,</span> <span class="dt">&quot;n&quot;</span><span class="fu">:</span> <span class="dv">110</span><span class="fu">,</span> <span class="dt">&quot;days&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="dv">0</span><span class="ot">,</span> <span class="dv">56</span><span class="ot">]</span><span class="fu">,</span> <span class="dt">&quot;evidence&quot;</span><span class="fu">:</span> <span class="st">&quot;paper&quot;</span><span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span><span class="dt">&quot;system&quot;</span><span class="fu">:</span> <span class="st">&quot;daily&quot;</span><span class="fu">,</span> <span class="dt">&quot;assay&quot;</span><span class="fu">:</span> <span class="st">&quot;Wearable&quot;</span><span class="fu">,</span> <span class="dt">&quot;features&quot;</span><span class="fu">:</span> <span class="dv">20</span><span class="fu">,</span> <span class="dt">&quot;n&quot;</span><span class="fu">:</span> <span class="dv">95</span><span class="fu">,</span> <span class="dt">&quot;days&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;every&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span> <span class="dt">&quot;for&quot;</span><span class="fu">:</span> <span class="dv">56</span><span class="fu">},</span> <span class="dt">&quot;evidence&quot;</span><span class="fu">:</span> <span class="st">&quot;paper&quot;</span><span class="fu">}</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a> <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;design&quot;</span><span class="fu">:</span> <span class="fu">{</span><span class="dt">&quot;randomised&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span> <span class="dt">&quot;arms&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="fu">{</span><span class="dt">&quot;n&quot;</span><span class="fu">:</span> <span class="dv">60</span><span class="fu">,</span> <span class="dt">&quot;gives&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;rapamycin&quot;</span><span class="ot">]</span><span class="fu">}</span><span class="ot">,</span> <span class="fu">{</span><span class="dt">&quot;n&quot;</span><span class="fu">:</span> <span class="dv">60</span><span class="fu">,</span> <span class="dt">&quot;gives&quot;</span><span class="fu">:</span> <span class="ot">[]</span><span class="fu">}</span><span class="ot">]</span><span class="fu">}</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td><code>completed</code>, <code>ongoing</code>, <code>planned</code> or <code>hypothetical</code>. A running study whose assays are only known from its protocol is <code>planned</code> until it reports them</td>
+</tr>
+<tr>
+<td><code>system</code></td>
+<td>one of the 16 ids in <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/reference.json">reference.json</a></td>
+</tr>
+<tr>
+<td><code>features</code></td>
+<td>what the assay reports, after quality control if the paper says so</td>
+</tr>
+<tr>
+<td><code>n</code> in a layer</td>
+<td>people with usable data, not people enrolled</td>
+</tr>
+<tr>
+<td><code>days</code></td>
+<td>days from the start of treatment, or a repeating schedule. Day 0 and earlier count as before treatment. Samples on one day are one visit. Put a late scan on its real day: two assays more than a year apart are not read together. A crossover needs a sample in every period</td>
+</tr>
+<tr>
+<td><code>cohort</code></td>
+<td>only when panels were run on different people. Layers with different labels are never linked</td>
+</tr>
+<tr>
+<td><code>gives</code></td>
+<td>everything that arm received. Leave it empty for placebo or usual care. Write a dose after the name, as in <code>rapamycin 5 mg</code> or <code>sessions @ weekly</code>. Two doses of one drug count as one treatment, unless the dose is all that differs between the groups. If men and women were randomised separately to the same options, use the same names for both</td>
+</tr>
+<tr>
+<td><code>arms</code> in a layer</td>
+<td>only when some arms had the assay and others did not. The arms that had it, counted from 1</td>
+</tr>
+<tr>
+<td><code>adaptive</code></td>
+<td><code>true</code> on an arm where care is personalised</td>
+</tr>
+<tr>
+<td><code>design</code></td>
+<td>leave it out if nobody was assigned a treatment</td>
+</tr>
+<tr>
+<td><code>oversight</code></td>
+<td><code>approved</code> if an independent ethics committee approved the study, <code>self-run</code> for self-experiments, brand studies and pilots where the people who ran them cannot confirm one. Needed for finished and running studies</td>
+</tr>
+<tr>
+<td><code>approval</code></td>
+<td>the committee and, if known, the approval number. Say so if you could not find it. Needed when <code>oversight</code> is <code>approved</code></td>
+</tr>
+<tr>
+<td><code>publication</code></td>
+<td><code>peer-reviewed</code>, <code>preprint</code> or <code>none</code>. Needed for finished and running studies</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="where-an-assay-was-read">Where an assay was read</h2>
+<p>Every reported assay counts, whatever the grade. The grade tells a reader where to look.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>evidence</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>paper</code></td>
+<td>the paper, its supplement or its public data reports the assay</td>
+</tr>
+<tr>
+<td><code>abstract</code></td>
+<td>the abstract reports it</td>
+</tr>
+<tr>
+<td><code>web</code></td>
+<td>the people who ran the study state it in public, for example on their website</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>the study team told us</td>
+</tr>
+<tr>
+<td><code>estimate</code></td>
+<td>our own reading, still without a source</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the paper reports the assay but not how many people have it, add <code>n_source</code>: <code>team</code> or <code>estimate</code>. If one assay was read in a different paper from the rest of the card, add <code>source</code> with its link. Neither field changes a score.</p>
+<h2 id="from-a-spreadsheet">From a spreadsheet</h2>
+<p>The website can search every trial on ClinicalTrials.gov and write a first draft of its card. It also reads a CSV table with one assay per line. The columns are <code>system</code>, <code>assay</code>, <code>features</code>, <code>people</code> and <code>days</code>. Days look like <code>0 28 56</code>, <code>daily 56</code> or <code>weekly 12</code>. A <a href="template.csv">template</a> is included. Files you open stay in your browser.</p>
+<h2 id="conventions">Conventions</h2>
+<ul>
+<li>One card holds one whole study, with the people of each assay on its own line. A paper on a part of a trial adds lines to the card of that trial.</li>
+<li>Pooled samples count as pools, not as people.</li>
+<li>An assay counts from the day its results are reported. Planned assays make the study <code>planned</code>.</li>
+<li>If a paper gives no panel size: 16S is 300, shotgun metagenomics is 1,000, a methylation array is 850,000, RNA sequencing is 20,000 genes, whole-genome sequencing is 5,000,000 variants and genotyping with imputation is 500,000. Any other panel needs a source.</li>
+<li>Cytokine and inflammation panels go to <code>immune</code>. Broad protein panels go to <code>proteome</code>.</li>
+<li>Two assays of one system do not add up. The better one counts.</li>
+<li>If both arms got the same extra treatment, write it in both. Only the difference between the arms earns credit.</li>
+</ul>
+<p>Check a card with <code>anibench validate my-trial.json</code>.</p>
+</main>
+<footer><nav aria-label="About this website"><a href="about.html">About</a><a href="method.html">Method</a><a href="search.html">Missing a study?</a><a href="contribute.html">Contribute</a><a href="about.html#how-to-cite">Cite</a><a href="about.html#licences">Licences</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:info@ani.ai">Contact</a></nav><p>AniBench 3.4, © 2026 ANI BIOME PBC and contributors. Code Apache-2.0, data CC BY 4.0. The studies are examples and our reading of public sources. For research, not medical advice.</p></footer>
+</body>
+</html>

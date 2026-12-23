@@ -1,0 +1,57 @@
+{
+ "id": "ch-uncontrolled",
+ "name": "No control group",
+ "short": "Uncontrolled",
+ "status": "hypothetical",
+ "group": "challenge",
+ "organism": "human",
+ "n": 600,
+ "url": "",
+ "summary": "600 people treated, nobody to compare them with.",
+ "design": {
+  "randomised": false,
+  "arms": [
+   {
+    "n": 600,
+    "gives": [
+     "treatment"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "proteome",
+   "assay": "Protein panel",
+   "features": 3000,
+   "n": 600,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "NMR metabolites",
+   "features": 250,
+   "n": 600,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Function tests",
+   "features": 10,
+   "n": 600,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "estimate"
+  }
+ ]
+}

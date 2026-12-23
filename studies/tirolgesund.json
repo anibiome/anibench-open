@@ -1,0 +1,304 @@
+{
+ "id": "tirolgesund",
+ "name": "TirolGESUND lifestyle trial",
+ "short": "TirolGESUND",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 156,
+ "url": "https://www.biorxiv.org/content/10.1101/2025.08.30.673115v2.full",
+ "summary": "156 women aged 30 to 60 either ate within 8 hours a day or stopped smoking for 6 months, with blood, cheek, cervix, saliva, urine and stool sampled every 2 months.",
+ "oversight": "approved",
+ "approval": "Ethics Committee of the Medical University of Innsbruck, 1391/2020 (NCT05678426)",
+ "publication": "preprint",
+ "design": {
+  "randomised": false,
+  "arms": [
+   {
+    "n": 56,
+    "gives": [
+     "16:8 intermittent fasting",
+     "personal coaching",
+     "optional exercise guidance"
+    ]
+   },
+   {
+    "n": 58,
+    "gives": [
+     "16:8 intermittent fasting",
+     "MCT supplement",
+     "personal coaching",
+     "optional exercise guidance"
+    ]
+   },
+   {
+    "n": 42,
+    "gives": [
+     "smoking cessation programme",
+     "personal coaching",
+     "optional exercise guidance"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "epigenome",
+   "assay": "Blood methylation array, EPIC v1",
+   "features": 850000,
+   "n": 156,
+   "days": [
+    0,
+    61,
+    122,
+    183
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Cheek swab methylation array, EPIC v1",
+   "features": 850000,
+   "n": 156,
+   "days": [
+    0,
+    61,
+    122,
+    183
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Cervical swab methylation array, EPIC v1",
+   "features": 850000,
+   "n": 156,
+   "days": [
+    0,
+    61,
+    122,
+    183
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Saliva metabolites, NMR",
+   "features": 49,
+   "n": 156,
+   "days": [
+    0,
+    61,
+    122,
+    183
+   ],
+   "evidence": "web",
+   "source": "https://eutops.github.io/lifestyle-atlas/docs/data/datasets.html"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Urine metabolites, NMR",
+   "features": 36,
+   "n": 156,
+   "days": [
+    0,
+    61,
+    122,
+    183
+   ],
+   "evidence": "web",
+   "source": "https://eutops.github.io/lifestyle-atlas/docs/data/datasets.html"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool 16S",
+   "features": 1344,
+   "n": 156,
+   "days": [
+    0,
+    61,
+    122,
+    183
+   ],
+   "evidence": "web",
+   "source": "https://eutops.github.io/lifestyle-atlas/docs/data/datasets.html"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Saliva 16S",
+   "features": 553,
+   "n": 156,
+   "days": [
+    0,
+    61,
+    122,
+    183
+   ],
+   "evidence": "web",
+   "source": "https://eutops.github.io/lifestyle-atlas/docs/data/datasets.html"
+  },
+  {
+   "system": "immune",
+   "assay": "Flow cytometry of blood cells and T cell cytokines",
+   "features": 119,
+   "n": 156,
+   "days": [
+    0,
+    61,
+    122,
+    183
+   ],
+   "evidence": "web",
+   "source": "https://eutops.github.io/lifestyle-atlas/docs/data/datasets.html"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood count and CRP",
+   "features": 13,
+   "n": 156,
+   "days": [
+    0,
+    61,
+    122,
+    183
+   ],
+   "evidence": "web",
+   "source": "https://eutops.github.io/lifestyle-atlas/docs/data/datasets.html"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood chemistry",
+   "features": 28,
+   "n": 153,
+   "days": [
+    0,
+    183
+   ],
+   "evidence": "web",
+   "source": "https://eutops.github.io/lifestyle-atlas/docs/data/datasets.html"
+  },
+  {
+   "system": "body",
+   "assay": "Cycle exercise test, blood pressure and lung function",
+   "features": 11,
+   "n": 153,
+   "days": [
+    0,
+    183
+   ],
+   "evidence": "web",
+   "source": "https://eutops.github.io/lifestyle-atlas/docs/data/datasets.html"
+  },
+  {
+   "system": "body",
+   "assay": "Vascular and abdominal fat ultrasound",
+   "features": 5,
+   "n": 154,
+   "days": [
+    0,
+    183
+   ],
+   "evidence": "web",
+   "source": "https://eutops.github.io/lifestyle-atlas/docs/data/datasets.html"
+  },
+  {
+   "system": "body",
+   "assay": "Weight and bioimpedance",
+   "features": 5,
+   "n": 114,
+   "days": [
+    0,
+    61,
+    122,
+    183
+   ],
+   "evidence": "web",
+   "source": "https://eutops.github.io/lifestyle-atlas/docs/data/datasets.html",
+   "arms": [
+    1,
+    2
+   ]
+  },
+  {
+   "system": "body",
+   "assay": "Weight and BMI",
+   "features": 2,
+   "n": 156,
+   "days": [
+    0,
+    61,
+    122,
+    183
+   ],
+   "evidence": "web",
+   "source": "https://eutops.github.io/lifestyle-atlas/docs/data/datasets.html"
+  },
+  {
+   "system": "appearance",
+   "assay": "Skin histology and water loss",
+   "features": 4,
+   "n": 45,
+   "days": [
+    0,
+    183
+   ],
+   "evidence": "web",
+   "source": "https://eutops.github.io/lifestyle-atlas/docs/data/datasets.html"
+  },
+  {
+   "system": "exposure",
+   "assay": "Urine cotinine",
+   "features": 1,
+   "n": 42,
+   "days": [
+    0,
+    183
+   ],
+   "evidence": "web",
+   "source": "https://eutops.github.io/lifestyle-atlas/docs/data/datasets.html",
+   "arms": [
+    3
+   ]
+  },
+  {
+   "system": "exposure",
+   "assay": "Food intake and activity questionnaires",
+   "features": 2,
+   "n": 156,
+   "days": [
+    0,
+    61,
+    122,
+    183
+   ],
+   "evidence": "estimate",
+   "source": "https://clinicaltrials.gov/study/NCT05678426"
+  },
+  {
+   "system": "mood",
+   "assay": "Quality of life, EQ-5D-5L",
+   "features": 6,
+   "n": 156,
+   "days": [
+    0,
+    183
+   ],
+   "evidence": "estimate",
+   "source": "https://clinicaltrials.gov/study/NCT05678426"
+  },
+  {
+   "system": "daily",
+   "assay": "Fitness tracker",
+   "features": 7,
+   "n": 156,
+   "days": {
+    "every": 1,
+    "for": 183,
+    "from": 0
+   },
+   "evidence": "paper",
+   "n_source": "estimate"
+  }
+ ],
+ "notes": "Women chose neither arm at random: fasting or smoking cessation followed from eligibility, and there was no untreated group. Only the MCT supplement was randomised, within the fasting arm, so the card is marked not randomised and undersells that one comparison. People per layer are those with at least one sample, from the authors' public sample grid; 156 started, 149 gave blood at month 2, 136 at month 4 and 120 at month 6. Skin counts only the 45 with samples at both visits; 74 gave one at the start. 16S features are the sequence variants in the public variable catalogue; they group into 76 stool and 52 saliva families. Months are turned into days. Cotinine is described as the check on quitting at month 6; a baseline value is our reading. Not printed: how many wore the tracker or filled in questionnaires (all 156 assumed), and the size of the questionnaires (counted as one score each for food and activity, and the six standard items of the EQ-5D-5L). A subset of the fasting arm also measured blood ketones at home 2 to 3 times a week; the number of people is not printed, so it is not credited. Optional visits at months 12, 18 and 24 have no printed counts and are not credited. The companion paper on fasting (10.1101/2025.08.30.673138) could not be opened."
+}

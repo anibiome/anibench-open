@@ -1,0 +1,23 @@
+{
+ "id": "ch-million",
+ "name": "One question, a million people",
+ "short": "Million × 1",
+ "status": "hypothetical",
+ "group": "challenge",
+ "organism": "human",
+ "n": 1000000,
+ "url": "",
+ "summary": "One questionnaire item from each of a million people.",
+ "layers": [
+  {
+   "system": "mood",
+   "assay": "One item",
+   "features": 1,
+   "n": 1000000,
+   "days": [
+    0
+   ],
+   "evidence": "estimate"
+  }
+ ]
+}

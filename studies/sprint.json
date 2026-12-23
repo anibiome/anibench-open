@@ -1,0 +1,324 @@
+{
+ "id": "sprint",
+ "name": "SPRINT and SPRINT MIND: intensive blood pressure control",
+ "short": "SPRINT",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 9361,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4689591/",
+ "summary": "9,361 adults with high blood pressure and raised heart risk were treated to a systolic target below 120 or below 140 for about three years, with brain scans in some and memory tests in all.",
+ "oversight": "approved",
+ "approval": "\"The study was approved by the institutional review board at each participating study site\"; no number printed",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 4683,
+    "gives": []
+   },
+   {
+    "n": 4678,
+    "gives": [
+     "intensive blood pressure target"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Ancestry markers in Black participants",
+   "features": 106,
+   "n": 2466,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC8847245"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Kidney-secreted metabolites in urine and plasma",
+   "features": 10,
+   "n": 2089,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC9732413"
+  },
+  {
+   "system": "proteome",
+   "assay": "Alzheimer and nerve-damage proteins in plasma",
+   "features": 4,
+   "n": 517,
+   "days": [
+    0,
+    1388
+   ],
+   "evidence": "paper",
+   "source": "PMC9110563",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure at clinic visits",
+   "features": 2,
+   "n": 9361,
+   "days": [
+    0,
+    30,
+    60,
+    90,
+    180,
+    270,
+    360,
+    450,
+    540,
+    630,
+    720,
+    810,
+    900,
+    990,
+    1080,
+    1170
+   ],
+   "evidence": "paper",
+   "source": "PMC4689591"
+  },
+  {
+   "system": "clinical",
+   "assay": "Kidney, blood fat and glucose tests",
+   "features": 6,
+   "n": 9361,
+   "days": [
+    0,
+    30,
+    90,
+    180,
+    270,
+    365,
+    548,
+    730,
+    913,
+    1095
+   ],
+   "evidence": "estimate",
+   "source": "PMC4689591"
+  },
+  {
+   "system": "clinical",
+   "assay": "Heart-strain marker troponin I",
+   "features": 1,
+   "n": 8011,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC11064929"
+  },
+  {
+   "system": "clinical",
+   "assay": "Heart-strain markers troponin T and NT-proBNP",
+   "features": 2,
+   "n": 8011,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "abstract",
+   "source": "36533535",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Kidney tubule markers in plasma, people with acute kidney injury",
+   "features": 4,
+   "n": 652,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "abstract",
+   "source": "PMC12904759"
+  },
+  {
+   "system": "clinical",
+   "assay": "Urine epidermal growth factor",
+   "features": 1,
+   "n": 2346,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC11551059"
+  },
+  {
+   "system": "clinical",
+   "assay": "24-hour blood pressure",
+   "features": 4,
+   "n": 897,
+   "days": [
+    821
+   ],
+   "evidence": "estimate",
+   "source": "PMC5145774"
+  },
+  {
+   "system": "clinical",
+   "assay": "Artery stiffness, pulse wave velocity",
+   "features": 1,
+   "n": 614,
+   "days": [
+    0,
+    365,
+    730,
+    1095
+   ],
+   "evidence": "paper",
+   "source": "PMC13183588"
+  },
+  {
+   "system": "body",
+   "assay": "Body-mass index",
+   "features": 1,
+   "n": 9361,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC4689591"
+  },
+  {
+   "system": "body",
+   "assay": "Walking speed, people aged 75 and over",
+   "features": 1,
+   "n": 2636,
+   "days": [
+    0,
+    365,
+    730,
+    1095
+   ],
+   "evidence": "paper",
+   "source": "PMC5699455"
+  },
+  {
+   "system": "brain",
+   "assay": "MRI brain and white-matter lesion volumes",
+   "features": 2,
+   "n": 670,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "PMC6692679"
+  },
+  {
+   "system": "brain",
+   "assay": "MRI brain and white-matter lesion volumes, repeated",
+   "features": 2,
+   "n": 449,
+   "days": [
+    0,
+    1449
+   ],
+   "evidence": "abstract",
+   "source": "PMC6692679"
+  },
+  {
+   "system": "brain",
+   "assay": "Cerebral blood flow, MRI",
+   "features": 4,
+   "n": 315,
+   "days": [
+    0,
+    1460
+   ],
+   "evidence": "abstract",
+   "source": "PMC8902686"
+  },
+  {
+   "system": "brain",
+   "assay": "Resting functional MRI networks",
+   "features": 1,
+   "n": 406,
+   "days": [
+    0,
+    1402
+   ],
+   "evidence": "estimate",
+   "source": "PMC10171386"
+  },
+  {
+   "system": "cognition",
+   "assay": "Screening tests: MoCA, story recall, digit symbol",
+   "features": 4,
+   "n": 8563,
+   "days": [
+    0,
+    730,
+    1460
+   ],
+   "evidence": "paper",
+   "source": "PMC6439590"
+  },
+  {
+   "system": "cognition",
+   "assay": "Extended cognitive battery",
+   "features": 6,
+   "n": 2921,
+   "days": [
+    0,
+    730,
+    1460
+   ],
+   "evidence": "paper",
+   "source": "PMC7714000"
+  },
+  {
+   "system": "cognition",
+   "assay": "Long-term cognitive status",
+   "features": 1,
+   "n": 4232,
+   "days": [
+    0,
+    730,
+    1460,
+    2555
+   ],
+   "evidence": "abstract",
+   "source": "PMC11737843"
+  },
+  {
+   "system": "mood",
+   "assay": "Quality of life (VR-12) and depression (PHQ-9)",
+   "features": 3,
+   "n": 8144,
+   "days": [
+    0,
+    365,
+    730,
+    1095
+   ],
+   "evidence": "paper",
+   "source": "PMC5706112",
+   "n_source": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Smoking status",
+   "features": 1,
+   "n": 9335,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC4689591"
+  }
+ ],
+ "notes": "Both groups took blood pressure drugs; the only thing assigned was the target, so the standard group is listed as receiving nothing extra. We found no published broad proteomics, metabolomics, methylation or genome-wide data in SPRINT, only small targeted panels. The brain scans are a substudy: 670 people at the start and 449 again after about four years. The trial stopped early, so many people did not reach the year 4 visit. Our assumptions: blood pressure visits listed to 3.2 years, near the median time in the trial; six laboratory tests at every laboratory visit, though blood fats and glucose were probably measured less often; clinic visits at months 1, 2 and 3 and then every 3 months; 87% of people for yearly quality of life; the 8,011 people with troponin I also for the other two heart markers; one network score for resting functional MRI, because the abstract does not print how many networks were scored; day and night values for 24-hour blood pressure; the kidney-injury markers placed at one year, although some people were sampled at two. The later cognitive follow-up reached 4,232 people at a median of seven years. Several layers were read from abstracts only. No food, sleep or accelerometer data were found."
+}

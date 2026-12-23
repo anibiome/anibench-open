@@ -1,0 +1,127 @@
+{
+ "id": "single-person-3y",
+ "name": "One person with Crohn's disease over 3.6 years",
+ "short": "One person, 3.6 years",
+ "status": "completed",
+ "group": "cohort",
+ "organism": "human",
+ "n": 1,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13794679/",
+ "summary": "One man with Crohn's disease gave stool on 51 dates and clinical samples on 54 dates over 3.6 years.",
+ "oversight": "approved",
+ "approval": "University of California San Diego HRPP 141853 and 150275",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun metagenome",
+   "features": 251,
+   "n": 1,
+   "days": {
+    "every": 26,
+    "for": 1300,
+    "from": 0
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool microbial proteins",
+   "features": 29000,
+   "n": 1,
+   "days": [
+    0,
+    230,
+    459,
+    689,
+    918,
+    1148,
+    1377,
+    1607
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6372841/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Human proteins in stool",
+   "features": 1000,
+   "n": 1,
+   "days": [
+    0,
+    230,
+    459,
+    689,
+    918,
+    1148,
+    1377,
+    1607
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6372841/"
+  },
+  {
+   "system": "immune",
+   "assay": "Stool inflammation markers",
+   "features": 4,
+   "n": 1,
+   "days": {
+    "every": 26,
+    "for": 1300,
+    "from": 0
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Clinical blood, urine and stool tests",
+   "features": 220,
+   "n": 1,
+   "days": {
+    "every": 24,
+    "for": 1272,
+    "from": 0
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Colonoscopy with tissue samples",
+   "features": 1,
+   "n": 1,
+   "days": [
+    7,
+    587,
+    1287
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Weight and body mass index",
+   "features": 2,
+   "n": 1,
+   "days": {
+    "every": 41,
+    "for": 1075,
+    "from": 0
+   },
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6218438/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Medicines taken",
+   "features": 5,
+   "n": 1,
+   "days": [
+    36,
+    520,
+    690
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6218438/"
+  }
+ ],
+ "notes": "One person, no treatment assigned and nobody to compare with. He was treated by his doctors: prednisone and antibiotics in early 2012, then mesalamine and budesonide from June to November 2013. Day 0 is 28 December 2011. Visits are shown at the average gap, 26 days for stool and 24 for clinical tests; the real gaps ran from 1 day to about 4 months. Not every one of the 220 clinical tests was done at every visit. The metabolites in this paper were predicted by a computer model, not measured, so no metabolome layer is given. Stool proteins were measured in eight samples between December 2011 and May 2016. Only the first and last dates are printed, so the ones between are spread evenly. The paper says nearly 1,000 human proteins; 1,000 is used. Weight was recorded with 27 samples up to December 2014. Cytokines and immune cells were measured at too few visits for the authors to use, and no counts are printed, so they are not credited."
+}

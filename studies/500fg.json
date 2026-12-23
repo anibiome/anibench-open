@@ -1,0 +1,149 @@
+{
+ "id": "500fg",
+ "name": "500FG, Human Functional Genomics Project",
+ "short": "500FG",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 534,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6022810/",
+ "summary": "534 healthy Dutch adults measured once for genes, immune cells, cytokine responses, metabolites, hormones and gut microbes.",
+ "oversight": "approved",
+ "approval": "Ethical committee of Radboud University Nijmegen, no. 42561.091.12",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Genotyping array",
+   "features": 518980,
+   "n": 482,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC5130901"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "RNA-seq",
+   "features": 20000,
+   "n": 89,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC6022810"
+  },
+  {
+   "system": "immune",
+   "assay": "Flow cytometry",
+   "features": 73,
+   "n": 516,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC5130901"
+  },
+  {
+   "system": "immune",
+   "assay": "Stimulated cytokine production",
+   "features": 91,
+   "n": 489,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC6022810",
+   "n_source": "estimate"
+  },
+  {
+   "system": "immune",
+   "assay": "Circulating immune modulators",
+   "features": 6,
+   "n": 489,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC6022810"
+  },
+  {
+   "system": "immune",
+   "assay": "Immunoglobulins",
+   "features": 6,
+   "n": 489,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC6022810"
+  },
+  {
+   "system": "clinical",
+   "assay": "Hormones",
+   "features": 5,
+   "n": 486,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC6022810",
+   "n_source": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Flow-injection mass spectrometry (General Metabolics)",
+   "features": 1589,
+   "n": 397,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC8259168"
+  },
+  {
+   "system": "metabolome",
+   "assay": "NMR metabolites (Brainshake/Nightingale)",
+   "features": 231,
+   "n": 340,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC8259168"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun metagenomes",
+   "features": 162,
+   "n": 411,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC6022810"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Untargeted mass spectrometry, third platform",
+   "features": 8614,
+   "n": 458,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Platelet traits",
+   "features": 10,
+   "n": 489,
+   "days": [
+    0
+   ],
+   "evidence": "estimate"
+  }
+ ],
+ "notes": "Cohort; nobody was assigned a treatment and every assay has one visit. 534 enrolled, 489 after exclusions. Metabolite n are people who also have genotypes, so the assay itself may cover more. A third untargeted platform reports 8,614 features in 458 people; it is counted because it was reported, although most of these peaks have no name. RNA-seq n is 89 sequenced (69 used in the combined analysis) and uses the default 20,000 genes. The cytokine n is the 489 left after exclusions, not a printed assay count. Hormones: only five named steroids were visible, so the true count is higher. Microbiome counts are filtered taxa; another paper reports 219 species. Platelet traits (n = 489) are counted with an assumed panel of 10. The metagenomics paper (Schirmer 2016) could not be opened."
+}

@@ -1,0 +1,121 @@
+{
+ "id": "motrpac",
+ "name": "MoTrPAC, adult exercise bout",
+ "short": "MoTrPAC",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 175,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13184684/",
+ "summary": "One bout of endurance or strength exercise against rest, sampled within a day in blood, muscle and fat.",
+ "oversight": "approved",
+ "approval": "Johns Hopkins IRB, JHMIRB5",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 65,
+    "gives": [
+     "endurance"
+    ]
+   },
+   {
+    "n": 73,
+    "gives": [
+     "strength"
+    ]
+   },
+   {
+    "n": 37,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Whole genome",
+   "features": 5000000,
+   "n": 174,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Capture methylation",
+   "features": 3300000,
+   "n": 44,
+   "days": [
+    0,
+    0.15,
+    1
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "PMC13184684"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood RNA-seq",
+   "features": 20524,
+   "n": 173,
+   "days": [
+    0,
+    0.02,
+    0.15,
+    1
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "proteome",
+   "assay": "Olink plasma proteins",
+   "features": 1417,
+   "n": 44,
+   "days": [
+    0,
+    0.02,
+    0.15,
+    1
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma metabolites",
+   "features": 1141,
+   "n": 175,
+   "days": [
+    0,
+    0.02,
+    0.15,
+    1
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Clinical laboratory tests",
+   "features": 20,
+   "n": 175,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Fitness and strength",
+   "features": 10,
+   "n": 175,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  }
+ ],
+ "notes": "Each person was sampled at some of the time points, so this card is an upper bound. The 44 people with follow-up samples after training are not credited. The paper says that few people have methylation data but does not print how many. We use 44, the number with proteins."
+}

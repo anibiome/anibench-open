@@ -1,0 +1,176 @@
+{
+ "id": "nako",
+ "name": "German National Cohort (NAKO)",
+ "short": "NAKO",
+ "status": "ongoing",
+ "group": "cohort",
+ "organism": "human",
+ "n": 205415,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9581448/",
+ "summary": "205,415 adults in Germany were examined from 2014 to 2019, 30,861 of them with whole-body MRI, and are being invited back every few years.",
+ "oversight": "approved",
+ "approval": "Ethics Committee of the Bavarian Medical Association, 13023, then the local committees of all sites",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "microbiome",
+   "assay": "Nasal swab 16S",
+   "features": 358,
+   "n": 2070,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "https://europepmc.org/article/PPR/PPR1173331"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure and heart rate",
+   "features": 3,
+   "n": 150983,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13621648/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Lung function, spirometry",
+   "features": 3,
+   "n": 86893,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "https://pubmed.ncbi.nlm.nih.gov/32078705/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Exhaled nitric oxide",
+   "features": 1,
+   "n": 15228,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "https://pubmed.ncbi.nlm.nih.gov/32078705/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Tooth count",
+   "features": 1,
+   "n": 189205,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11773730/"
+  },
+  {
+   "system": "body",
+   "assay": "Grip strength",
+   "features": 1,
+   "n": 200389,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9879709/"
+  },
+  {
+   "system": "body",
+   "assay": "Muscle mass from whole-body MRI: psoas and gluteus",
+   "features": 2,
+   "n": 27805,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12839929/"
+  },
+  {
+   "system": "body",
+   "assay": "Fitness, bicycle test",
+   "features": 1,
+   "n": 3094,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12254163/"
+  },
+  {
+   "system": "brain",
+   "assay": "Brain images from whole-body 3T MRI",
+   "features": 1,
+   "n": 30861,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9581448/"
+  },
+  {
+   "system": "cognition",
+   "assay": "Word recall, fluency, Stroop and digit span",
+   "features": 4,
+   "n": 96401,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "https://pubmed.ncbi.nlm.nih.gov/35175181/"
+  },
+  {
+   "system": "mood",
+   "assay": "Depression, anxiety and stress scales, repeated by survey",
+   "features": 3,
+   "n": 70000,
+   "days": [
+    0,
+    1280,
+    2010
+   ],
+   "evidence": "estimate",
+   "source": "https://pubmed.ncbi.nlm.nih.gov/42810139/"
+  },
+  {
+   "system": "daily",
+   "assay": "Hip activity sensor, seven days",
+   "features": 2,
+   "n": 65028,
+   "days": {
+    "every": 1,
+    "for": 7,
+    "from": 0
+   },
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13756916/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Usual diet from food lists and questionnaire",
+   "features": 10,
+   "n": 9035,
+   "days": [
+    0,
+    1752
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13633634/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Usual diet at baseline",
+   "features": 10,
+   "n": 124903,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13633634/"
+  }
+ ],
+ "notes": "An observational cohort. 205,415 were recruited; later papers count slightly fewer after withdrawn consent. Many papers use the first 100,000 people, so spirometry, cognition and the bicycle test are lower than the full number examined. Blood, urine, saliva and stool are stored, but we found no published genome-wide, methylation, protein or metabolite data for the cohort, so none is credited. The nasal microbiome comes from a preprint. Estimates: how many brain measures are in use is not printed, so brain MRI is counted as one; ten diet measures; and the mood surveys of 2020 and 2022 are placed about 3.5 and 5.5 years after a mid-2016 baseline. 'Over 70,000' people is counted as 70,000. Re-examination data (planned for 135,000) are credited only for diet, 4.8 years after baseline. Echocardiograms, eye photographs, smell and hearing tests were done, but we did not find a count of people in the papers read."
+}

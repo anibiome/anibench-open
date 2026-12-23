@@ -1,0 +1,420 @@
+{
+ "id": "look-ahead",
+ "name": "Look AHEAD: Action for Health in Diabetes",
+ "short": "Look AHEAD",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 5145,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3791615/",
+ "summary": "5,145 adults with type 2 diabetes and overweight were given an intensive weight-loss and exercise programme or diabetes support and education for about ten years, and were followed after that.",
+ "oversight": "approved",
+ "approval": "\"The study was approved by institutional review boards at each center\"; no number printed",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 2575,
+    "gives": [
+     "diabetes support and education"
+    ]
+   },
+   {
+    "n": 2570,
+    "gives": [
+     "intensive lifestyle programme"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "epigenome",
+   "assay": "DNA methylation in blood (pilot, women)",
+   "features": 850000,
+   "n": 62,
+   "days": [
+    0,
+    5110
+   ],
+   "evidence": "estimate",
+   "source": "PMC10736054"
+  },
+  {
+   "system": "genome",
+   "assay": "IBC gene chip",
+   "features": 31692,
+   "n": 3899,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC4257841"
+  },
+  {
+   "system": "genome",
+   "assay": "IBC chip and Cardiometabochip together",
+   "features": 90003,
+   "n": 3676,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC4643359"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Targeted metabolites, mass spectrometry",
+   "features": 135,
+   "n": 80,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC7904757"
+  },
+  {
+   "system": "proteome",
+   "assay": "Alzheimer and nerve-damage proteins in plasma",
+   "features": 5,
+   "n": 770,
+   "days": [
+    0,
+    3650
+   ],
+   "evidence": "paper",
+   "source": "PMC10775955"
+  },
+  {
+   "system": "immune",
+   "assay": "C-reactive protein and interleukin-6",
+   "features": 2,
+   "n": 1507,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "abstract",
+   "source": "42687462",
+   "n_source": "estimate"
+  },
+  {
+   "system": "immune",
+   "assay": "C-reactive protein (baseline)",
+   "features": 1,
+   "n": 1902,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "42687462"
+  },
+  {
+   "system": "immune",
+   "assay": "C-reactive protein, first half of enrolment",
+   "features": 1,
+   "n": 1431,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC3689862"
+  },
+  {
+   "system": "immune",
+   "assay": "Adiponectin",
+   "features": 1,
+   "n": 1351,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "abstract",
+   "source": "PMC4451387"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure, HbA1c and blood fats, yearly",
+   "features": 6,
+   "n": 5145,
+   "days": {
+    "every": 365,
+    "for": 3285,
+    "from": 0
+   },
+   "evidence": "paper",
+   "source": "PMC3791615, PMC3084497"
+  },
+  {
+   "system": "clinical",
+   "assay": "Heart-strain markers NT-proBNP and troponin T",
+   "features": 2,
+   "n": 3984,
+   "days": [
+    0,
+    365,
+    1460
+   ],
+   "evidence": "abstract",
+   "source": "39551169",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Sex hormones and their binding protein",
+   "features": 3,
+   "n": 1740,
+   "days": [
+    0,
+    365,
+    1460
+   ],
+   "evidence": "abstract",
+   "source": "PMC12086392",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Calcium and bone hormones",
+   "features": 3,
+   "n": 123,
+   "days": [
+    0,
+    365,
+    1460
+   ],
+   "evidence": "estimate",
+   "source": "PMC13107178"
+  },
+  {
+   "system": "clinical",
+   "assay": "Overnight sleep study, sleep apnoea",
+   "features": 1,
+   "n": 264,
+   "days": [
+    0,
+    365,
+    730,
+    1460
+   ],
+   "evidence": "abstract",
+   "source": "PMC7874414"
+  },
+  {
+   "system": "clinical",
+   "assay": "Overnight sleep study to 10 years",
+   "features": 1,
+   "n": 134,
+   "days": [
+    0,
+    365,
+    730,
+    1460,
+    3650
+   ],
+   "evidence": "abstract",
+   "source": "PMC7874414"
+  },
+  {
+   "system": "body",
+   "assay": "Weight and waist, yearly",
+   "features": 2,
+   "n": 5145,
+   "days": {
+    "every": 365,
+    "for": 3285,
+    "from": 0
+   },
+   "evidence": "paper",
+   "source": "PMC3791615"
+  },
+  {
+   "system": "body",
+   "assay": "Fitness, treadmill test",
+   "features": 1,
+   "n": 5145,
+   "days": [
+    0,
+    365,
+    1460
+   ],
+   "evidence": "paper",
+   "source": "PMC3791615",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Bone density, fat and lean mass, DXA to 8 years",
+   "features": 6,
+   "n": 845,
+   "days": [
+    0,
+    365,
+    1460,
+    2920
+   ],
+   "evidence": "estimate",
+   "source": "PMC10348976"
+  },
+  {
+   "system": "body",
+   "assay": "Bone density, fat and lean mass, DXA to 16 years",
+   "features": 6,
+   "n": 462,
+   "days": [
+    0,
+    365,
+    1460,
+    2920,
+    5110
+   ],
+   "evidence": "estimate",
+   "source": "PMC11301635, PMC10348976"
+  },
+  {
+   "system": "body",
+   "assay": "DXA at baseline",
+   "features": 6,
+   "n": 1373,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "PMC10348976"
+  },
+  {
+   "system": "brain",
+   "assay": "Structural MRI volumes",
+   "features": 154,
+   "n": 319,
+   "days": [
+    4015
+   ],
+   "evidence": "paper",
+   "source": "PMC4839171"
+  },
+  {
+   "system": "brain",
+   "assay": "Cerebral blood flow, MRI",
+   "features": 5,
+   "n": 319,
+   "days": [
+    4015
+   ],
+   "evidence": "abstract",
+   "source": "PMC7205422"
+  },
+  {
+   "system": "brain",
+   "assay": "Functional MRI with food pictures",
+   "features": 1,
+   "n": 232,
+   "days": [
+    3650
+   ],
+   "evidence": "estimate",
+   "source": "PMC6591068"
+  },
+  {
+   "system": "cognition",
+   "assay": "Five paper-and-pencil tests, whole cohort",
+   "features": 5,
+   "n": 3751,
+   "days": [
+    4198
+   ],
+   "evidence": "paper",
+   "source": "PMC5435531"
+  },
+  {
+   "system": "cognition",
+   "assay": "Repeat cognitive tests in a subset",
+   "features": 5,
+   "n": 1089,
+   "days": [
+    3139,
+    4198
+   ],
+   "evidence": "abstract",
+   "source": "PMC7566388, PMC5861893"
+  },
+  {
+   "system": "cognition",
+   "assay": "NIH Toolbox cognition battery",
+   "features": 7,
+   "n": 1002,
+   "days": [
+    3979
+   ],
+   "evidence": "estimate",
+   "source": "PMC5675717"
+  },
+  {
+   "system": "cognition",
+   "assay": "Telephone cognitive battery, Look AHEAD Aging",
+   "features": 9,
+   "n": 1552,
+   "days": [
+    7300
+   ],
+   "evidence": "paper",
+   "source": "PMC10600408"
+  },
+  {
+   "system": "mood",
+   "assay": "Quality of life, SF-36, yearly",
+   "features": 8,
+   "n": 5145,
+   "days": {
+    "every": 365,
+    "for": 3285,
+    "from": 0
+   },
+   "evidence": "paper",
+   "source": "PMC8903054",
+   "n_source": "estimate"
+  },
+  {
+   "system": "mood",
+   "assay": "Mood and quality of life after the programme, PHQ-9 and SF-36",
+   "features": 9,
+   "n": 3845,
+   "days": [
+    4380
+   ],
+   "evidence": "paper",
+   "source": "PMC8903054"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food frequency questionnaire",
+   "features": 134,
+   "n": 2572,
+   "days": [
+    0,
+    365,
+    1460
+   ],
+   "evidence": "paper",
+   "source": "PMC12845383",
+   "n_source": "estimate"
+  },
+  {
+   "system": "daily",
+   "assay": "Accelerometer",
+   "features": 1,
+   "n": 1978,
+   "days": [
+    0,
+    365,
+    1460
+   ],
+   "evidence": "abstract",
+   "source": "PMC8918202",
+   "n_source": "estimate"
+  }
+ ],
+ "notes": "We found no published proteomics panel in Look AHEAD; only five brain-related blood proteins are credited. There was no cognitive test and no brain MRI at the start: both begin 8 to 12 years after randomisation, so they compare the groups but not change from baseline. Methylation is a pilot in 62 women; the array is not named in the abstract, so 850,000 sites is our convention. The metabolite study used 80 Look AHEAD people, before treatment only. Our assumptions: yearly visits are listed to nine years although not everybody stayed; six DXA measures (three bone sites, fat, lean and total mass); one contrast for the food-picture MRI; seven NIH Toolbox tests; three calcium hormones; food questionnaire in half of the cohort (printed as 'the first 50% of participants enrolled at each site'); fitness in the full cohort as planned; the methylation repeat at 14 years. Where a paper prints only the baseline number for repeated blood markers, that number is used for all its visits, which is an upper reading. The accelerometer number includes people with data at baseline and at year 1 or year 4, and the length of wear is not in the abstract. Depression scores (Beck) were also taken and are not counted separately. Several layers were read from abstracts only."
+}

@@ -1,0 +1,378 @@
+{
+ "id": "rotterdam",
+ "name": "Rotterdam Study",
+ "short": "Rotterdam Study",
+ "status": "ongoing",
+ "group": "cohort",
+ "organism": "human",
+ "n": 17931,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7250962/",
+ "summary": "17,931 people aged 40 or older from one district of Rotterdam have been examined every 3 to 5 years since 1990, with nobody assigned a treatment.",
+ "oversight": "approved",
+ "approval": "Medical Ethics Committee of Erasmus MC, MEC 02.1015",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Genotyping, imputed",
+   "features": 500000,
+   "n": 11502,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "genome",
+   "assay": "Exome sequencing",
+   "features": 693000,
+   "n": 3778,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "genome",
+   "assay": "Whole-genome sequencing",
+   "features": 3000000,
+   "n": 96,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Blood DNA methylation, 450K array",
+   "features": 450000,
+   "n": 1600,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood gene expression array",
+   "features": 25000,
+   "n": 881,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood RNA-seq",
+   "features": 20000,
+   "n": 829,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Plasma microRNA",
+   "features": 2083,
+   "n": 2684,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12188677/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma proteins, Olink second panel",
+   "features": 92,
+   "n": 3596,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "immune",
+   "assay": "Inflammation proteins, Olink",
+   "features": 84,
+   "n": 3456,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374359/"
+  },
+  {
+   "system": "immune",
+   "assay": "White cells and platelets",
+   "features": 3,
+   "n": 8711,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6043609/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma metabolites, Nightingale",
+   "features": 243,
+   "n": 3337,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10783258/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma metabolites, Metabolon",
+   "features": 1138,
+   "n": 1540,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10783258/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma metabolites, untargeted",
+   "features": 4000,
+   "n": 1826,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "glycome",
+   "assay": "IgG glycans",
+   "features": 12,
+   "n": 8242,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13753674/"
+  },
+  {
+   "system": "glycome",
+   "assay": "IgG glycans, repeated",
+   "features": 12,
+   "n": 448,
+   "days": [
+    0,
+    2045
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13753674/"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool 16S",
+   "features": 439,
+   "n": 1427,
+   "days": [
+    2190
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978381/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Hormones, vitamins and blood chemistry",
+   "features": 35,
+   "n": 9820,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure, repeated",
+   "features": 2,
+   "n": 7367,
+   "days": [
+    0,
+    1460
+   ],
+   "evidence": "abstract",
+   "source": "https://pubmed.ncbi.nlm.nih.gov/35512674/"
+  },
+  {
+   "system": "body",
+   "assay": "Weight, BMI, waist and hip, repeated",
+   "features": 4,
+   "n": 7367,
+   "days": [
+    0,
+    1460
+   ],
+   "evidence": "abstract",
+   "source": "https://pubmed.ncbi.nlm.nih.gov/35512674/"
+  },
+  {
+   "system": "body",
+   "assay": "Grip strength and body scan",
+   "features": 3,
+   "n": 5888,
+   "days": [
+    2190
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10964118/"
+  },
+  {
+   "system": "body",
+   "assay": "Gait on an electronic walkway",
+   "features": 7,
+   "n": 4490,
+   "days": [
+    2190
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7243583/"
+  },
+  {
+   "system": "brain",
+   "assay": "Brain MRI",
+   "features": 23,
+   "n": 5800,
+   "days": [
+    0,
+    1278
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4690838/"
+  },
+  {
+   "system": "cognition",
+   "assay": "Cognitive tests",
+   "features": 5,
+   "n": 9514,
+   "days": [
+    0,
+    1862
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7812437/"
+  },
+  {
+   "system": "mood",
+   "assay": "Depression scale",
+   "features": 1,
+   "n": 1734,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10009400/"
+  },
+  {
+   "system": "mood",
+   "assay": "Depression scale, repeated",
+   "features": 1,
+   "n": 947,
+   "days": [
+    0,
+    2190
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10009400/"
+  },
+  {
+   "system": "daily",
+   "assay": "Activity sensor and sleep, one week",
+   "features": 6,
+   "n": 1734,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10009400/"
+  },
+  {
+   "system": "daily",
+   "assay": "Activity sensor and sleep, repeated",
+   "features": 6,
+   "n": 947,
+   "days": [
+    0,
+    2190
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10009400/"
+  },
+  {
+   "system": "daily",
+   "assay": "Home sleep study",
+   "features": 10,
+   "n": 929,
+   "days": [
+    2190
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food frequency questionnaire",
+   "features": 389,
+   "n": 9701,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7058580/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food frequency questionnaire, repeated",
+   "features": 389,
+   "n": 2888,
+   "days": [
+    0,
+    4015
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7058580/"
+  },
+  {
+   "system": "appearance",
+   "assay": "Facial photographs: pigmented spots",
+   "features": 1,
+   "n": 2844,
+   "days": [
+    2190
+   ],
+   "evidence": "abstract",
+   "source": "https://pubmed.ncbi.nlm.nih.gov/25705849/"
+  },
+  {
+   "system": "appearance",
+   "assay": "Facial photographs: wrinkles",
+   "features": 1,
+   "n": 2753,
+   "days": [
+    2190
+   ],
+   "evidence": "abstract",
+   "source": "https://pubmed.ncbi.nlm.nih.gov/29601935/"
+  },
+  {
+   "system": "appearance",
+   "assay": "Skin autofluorescence",
+   "features": 1,
+   "n": 2521,
+   "days": [
+    2190
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9536452/"
+  }
+ ],
+ "notes": "An observational cohort recruited in four waves (1990, 2000, 2006 and 2016). Days count from the first examination of the third wave (2006 to 2008), where most omics were run; its second examination (2012 to 2014) is day 2190. Omics of the earlier waves come from other calendar years and are placed on day 0 as an approximation. Most omics were measured once per person, in different and only partly overlapping groups. The number of people who have several omics at once is not printed, so the smallest layer of a pair is an upper limit. Genotyping is counted as 500,000 (40 million after imputation are printed); RNA-seq uses the 20,000 convention. The untargeted metabolite count of 4,000 is signals, not identified metabolites. The 35 blood measures are the hormones, vitamins and blood chemistry of the omics table. Estimates: the number of IgG glycan traits (12), brain measures (the 23 tracts named are used, regional volumes come on top), sleep-study and activity-sensor measures, and the timing of repeat visits. The 2,888 people with two food questionnaires are the 12,589 records minus 9,701 people, at up to two visits each; blood pressure and body size were read in an abstract and are credited twice, although many people had more visits. Facial photographs, blood pressure and body size are from abstracts."
+}

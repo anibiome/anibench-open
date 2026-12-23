@@ -1,0 +1,103 @@
+{
+ "id": "life",
+ "name": "LIFE: exercise and mobility",
+ "short": "LIFE",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 1635,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4266388/",
+ "summary": "Structured exercise against health education in 1,635 older adults for 2.6 years.",
+ "oversight": "approved",
+ "approval": "IRBs at all sites",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 818,
+    "gives": [
+     "exercise"
+    ]
+   },
+   {
+    "n": 817,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "clinical",
+   "assay": "Blood pressure and vital signs",
+   "features": 5,
+   "n": 1635,
+   "days": {
+    "every": 180,
+    "for": 900,
+    "from": 0
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Walking, balance, chair stand",
+   "features": 8,
+   "n": 1635,
+   "days": {
+    "every": 180,
+    "for": 900,
+    "from": 0
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "cognition",
+   "assay": "Mental-state exam",
+   "features": 1,
+   "n": 1635,
+   "days": [
+    0,
+    720
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "mood",
+   "assay": "Quality of wellbeing",
+   "features": 2,
+   "n": 1635,
+   "days": {
+    "every": 180,
+    "for": 900,
+    "from": 0
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "daily",
+   "assay": "Seven-day accelerometer",
+   "features": 10,
+   "n": 1171,
+   "days": [
+    0,
+    180,
+    365,
+    730
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "exposure",
+   "assay": "Activity log and attendance",
+   "features": 5,
+   "n": 1635,
+   "days": {
+    "every": 180,
+    "for": 900,
+    "from": 0
+   },
+   "evidence": "paper"
+  }
+ ]
+}

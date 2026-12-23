@@ -1,0 +1,85 @@
+{
+ "id": "ch-phone",
+ "name": "Phone app only, ten thousand people",
+ "short": "Phone only",
+ "status": "hypothetical",
+ "group": "challenge",
+ "organism": "human",
+ "n": 10000,
+ "url": "",
+ "summary": "A randomised trial of 10,000 people that uses nothing but a phone. It should do well on what a phone can see and get nothing for molecules.",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 5000,
+    "gives": [
+     "A"
+    ]
+   },
+   {
+    "n": 5000,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "body",
+   "assay": "Strength and balance tasks",
+   "features": 50,
+   "n": 10000,
+   "days": [
+    0,
+    56
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "cognition",
+   "assay": "App tests",
+   "features": 20,
+   "n": 10000,
+   "days": [
+    0,
+    56
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "mood",
+   "assay": "App scales",
+   "features": 20,
+   "n": 10000,
+   "days": [
+    0,
+    56
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "appearance",
+   "assay": "Phone scan",
+   "features": 500,
+   "n": 10000,
+   "days": {
+    "every": 1,
+    "for": 56,
+    "from": 0
+   },
+   "evidence": "estimate"
+  },
+  {
+   "system": "daily",
+   "assay": "Phone signals",
+   "features": 100,
+   "n": 10000,
+   "days": {
+    "every": 1,
+    "for": 56,
+    "from": 0
+   },
+   "evidence": "estimate"
+  }
+ ]
+}

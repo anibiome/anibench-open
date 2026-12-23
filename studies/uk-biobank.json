@@ -1,0 +1,258 @@
+{
+ "id": "uk-biobank",
+ "name": "UK Biobank",
+ "short": "UK Biobank",
+ "status": "ongoing",
+ "group": "landmark",
+ "organism": "human",
+ "n": 502655,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4380465/",
+ "summary": "Half a million adults measured once, with large molecular, imaging and activity subsets.",
+ "episodes": [
+  {
+   "what": "20,000 repeat assessments",
+   "n": 20000,
+   "days": [
+    0,
+    1600
+   ],
+   "systems": [
+    "clinical",
+    "body",
+    "cognition",
+    "mood",
+    "exposure"
+   ]
+  }
+ ],
+ "oversight": "approved",
+ "approval": "UK Biobank research ethics committee",
+ "publication": "peer-reviewed",
+ "notes": "One card for the whole resource, so each layer has its own source and its own people. People joined in 2006 to 2010 and the scans began in 2014 (PMC7250878), so scans sit nine years after the first visit. The dates of the wrist sensor (year 6), the diet recall (year 2) and the mental health questionnaire (year 8) are our reading. Assays more than a year apart do not count as read together. Counts are the people in the cited paper; UK Biobank has scanned more people since. Panel sizes: retinal photographs use the 12 vessel measures that an automated tool read in both UK Biobank and the Human Phenotype Project; optical coherence tomography was done in the same 67,321 people and is not counted separately. The body scan counts fat and lean mass in two regions and visceral fat; the exercise test counts resting heart rate and recovery; carotid ultrasound counts left and right wall thickness. These three are cautious readings, the scans report more. The four-test cognition line uses the people of the smallest test. The mental health questionnaire counts its seven defined conditions, not its items. Whole-genome data replace the earlier exomes.",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Whole genome",
+   "features": 5000000,
+   "n": 490640,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "proteome",
+   "assay": "Olink Explore",
+   "features": 2923,
+   "n": 54219,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "NMR metabolites",
+   "features": 251,
+   "n": 488084,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood chemistry and counts",
+   "features": 60,
+   "n": 480000,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Exercise electrocardiogram",
+   "features": 2,
+   "n": 79217,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC6015434"
+  },
+  {
+   "system": "clinical",
+   "assay": "Telomere length",
+   "features": 1,
+   "n": 474074,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "PMID 37117760"
+  },
+  {
+   "system": "body",
+   "assay": "Physical measures",
+   "features": 12,
+   "n": 500000,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Heart and aorta MRI",
+   "features": 82,
+   "n": 26893,
+   "days": [
+    3285
+   ],
+   "evidence": "paper",
+   "source": "PMC7613250"
+  },
+  {
+   "system": "body",
+   "assay": "Abdominal organ and fat MRI",
+   "features": 11,
+   "n": 38881,
+   "days": [
+    3285
+   ],
+   "evidence": "paper",
+   "source": "PMC8205492"
+  },
+  {
+   "system": "body",
+   "assay": "Body scan (DXA)",
+   "features": 5,
+   "n": 32961,
+   "days": [
+    3285
+   ],
+   "evidence": "paper",
+   "source": "PMC13086945"
+  },
+  {
+   "system": "body",
+   "assay": "Carotid ultrasound",
+   "features": 2,
+   "n": 46102,
+   "days": [
+    3285
+   ],
+   "evidence": "paper",
+   "source": "PMC13477355"
+  },
+  {
+   "system": "cognition",
+   "assay": "Touchscreen reaction time and pairs matching",
+   "features": 2,
+   "n": 496117,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "cognition",
+   "assay": "Reasoning, reaction time, visual and prospective memory",
+   "features": 4,
+   "n": 134201,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC4844168",
+   "n_source": "estimate"
+  },
+  {
+   "system": "mood",
+   "assay": "Mood questions",
+   "features": 6,
+   "n": 501027,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "mood",
+   "assay": "Online mental health questionnaire",
+   "features": 7,
+   "n": 157366,
+   "days": [
+    2920
+   ],
+   "evidence": "paper",
+   "source": "PMC7176892"
+  },
+  {
+   "system": "brain",
+   "assay": "Brain MRI",
+   "features": 1000,
+   "n": 81876,
+   "days": [
+    3285
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "daily",
+   "assay": "Wrist accelerometer",
+   "features": 20,
+   "n": 103567,
+   "days": {
+    "every": 1,
+    "for": 7,
+    "from": 2190
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "exposure",
+   "assay": "Lifestyle questionnaire",
+   "features": 50,
+   "n": 500000,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "exposure",
+   "assay": "Online 24-hour diet recall",
+   "features": 24,
+   "n": 207144,
+   "days": [
+    730
+   ],
+   "evidence": "paper",
+   "source": "PMC8437868"
+  },
+  {
+   "system": "immune",
+   "assay": "Antibodies against 20 infections",
+   "features": 45,
+   "n": 9695,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC8983701"
+  },
+  {
+   "system": "appearance",
+   "assay": "Retinal photographs",
+   "features": 12,
+   "n": 67321,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC6398663, PMC13311152"
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "id": "dunedin",
+ "name": "Dunedin Multidisciplinary Health and Development Study",
+ "short": "Dunedin",
+ "status": "ongoing",
+ "group": "cohort",
+ "organism": "human",
+ "n": 1037,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11459797/",
+ "summary": "1,037 people born in Dunedin, New Zealand, in 1972 and 1973 have been examined from age 3 to age 45, with nobody assigned a treatment.",
+ "oversight": "approved",
+ "approval": "New Zealand Health and Disability Ethics Committee; no number found",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Genome-wide genotyping",
+   "features": 500000,
+   "n": 837,
+   "days": [
+    8395
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8172928/"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Blood DNA methylation at age 38, 450K array",
+   "features": 450000,
+   "n": 810,
+   "days": [
+    12775
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7282814/"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Blood DNA methylation at age 45, EPIC array",
+   "features": 850000,
+   "n": 818,
+   "days": [
+    15330
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8853656/"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood gene expression array at age 38",
+   "features": 20000,
+   "n": 836,
+   "days": [
+    12775
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7467214/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma pTau181",
+   "features": 1,
+   "n": 854,
+   "days": [
+    15330
+   ],
+   "evidence": "abstract",
+   "source": "https://pubmed.ncbi.nlm.nih.gov/42101744/"
+  },
+  {
+   "system": "immune",
+   "assay": "Inflammation markers: suPAR, CRP and IL-6",
+   "features": 3,
+   "n": 875,
+   "days": [
+    12775,
+    15330
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7741594/"
+  },
+  {
+   "system": "clinical",
+   "assay": "19 markers of heart, metabolism, kidney, liver, immune, teeth and lungs",
+   "features": 19,
+   "n": 955,
+   "days": [
+    8395,
+    10585,
+    12775,
+    15330
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8009092/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Oxidative and mitochondrial stress markers",
+   "features": 3,
+   "n": 849,
+   "days": [
+    15330
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12202046/"
+  },
+  {
+   "system": "body",
+   "assay": "Gait, grip, balance, chair stand, stepping and coordination",
+   "features": 8,
+   "n": 904,
+   "days": [
+    15330
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6804027/"
+  },
+  {
+   "system": "brain",
+   "assay": "Brain MRI: thickness, surface, hippocampus, white matter, brain age",
+   "features": 6,
+   "n": 851,
+   "days": [
+    15330
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8009092/"
+  },
+  {
+   "system": "cognition",
+   "assay": "IQ tests in childhood and at age 45",
+   "features": 5,
+   "n": 904,
+   "days": [
+    1460,
+    2190,
+    2920,
+    15330
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8009092/"
+  },
+  {
+   "system": "mood",
+   "assay": "Mental disorder interviews from age 11 to 45",
+   "features": 5,
+   "n": 938,
+   "days": [
+    2920,
+    3650,
+    4380,
+    5475,
+    6570,
+    8395,
+    10585,
+    12775,
+    15330
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12147428/"
+  },
+  {
+   "system": "appearance",
+   "assay": "Retina scans: nerve layers and vessel width",
+   "features": 4,
+   "n": 857,
+   "days": [
+    15330
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12371708/"
+  },
+  {
+   "system": "appearance",
+   "assay": "Facial age rated from photographs",
+   "features": 1,
+   "n": 904,
+   "days": [
+    15330
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6804027/"
+  }
+ ],
+ "notes": "An observational birth cohort. Day 0 is the first follow-up at age 3, when the 1,037 members were defined, so age 45 is day 15,330; records from birth also exist. Estimates: genotyping is counted at 500,000 by convention in the 837 people of European descent, with DNA placed at age 26; inflammation markers are placed at ages 38 and 45 as in the suPAR paper, although CRP and IL-6 go back further; childhood IQ is placed at ages 7, 9 and 11; five kinds of mental disorder; and 938 people (those seen at age 45) for the interviews. The facial-age people are read as the 904 with gait data. Methylation at age 26 also exists, but the number of people was not found. Also not credited, because no count was found: fitness tests at four ages, childhood lead in blood at 11, DXA, urine, personality and diet. We found no published metabolomics or stool data."
+}

@@ -1,0 +1,70 @@
+{
+ "id": "triim",
+ "name": "TRIIM: thymus renewal",
+ "short": "TRIIM",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 9,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6826138/",
+ "summary": "Growth hormone, DHEA and metformin in nine men for a year, without a control group.",
+ "oversight": "approved",
+ "approval": "Aspire IRB",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": false,
+  "arms": [
+   {
+    "n": 9,
+    "gives": [
+     "growth hormone",
+     "DHEA",
+     "metformin"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "epigenome",
+   "assay": "EPIC methylation array",
+   "features": 866836,
+   "n": 9,
+   "days": [
+    0,
+    270,
+    365,
+    545
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "immune",
+   "assay": "Mass cytometry",
+   "features": 30,
+   "n": 9,
+   "days": [
+    0,
+    270,
+    365
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood tests",
+   "features": 40,
+   "n": 9,
+   "days": [
+    0,
+    60,
+    90,
+    120,
+    180,
+    270,
+    365
+   ],
+   "evidence": "paper"
+  }
+ ]
+}

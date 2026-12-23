@@ -1,0 +1,167 @@
+{
+ "id": "calerie-2",
+ "name": "CALERIE 2: eating less for two years",
+ "short": "CALERIE 2",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 220,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9799188/",
+ "summary": "Two years of calorie restriction against eating as usual.",
+ "oversight": "approved",
+ "approval": "IRBs at the study sites",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 145,
+    "gives": [
+     "calorie restriction"
+    ]
+   },
+   {
+    "n": 75,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Genotyping",
+   "features": 500000,
+   "n": 216,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC11956694"
+  },
+  {
+   "system": "epigenome",
+   "assay": "EPIC methylation array",
+   "features": 828613,
+   "n": 197,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Muscle RNA-seq",
+   "features": 16450,
+   "n": 44,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "source": "PMC10726900"
+  },
+  {
+   "system": "proteome",
+   "assay": "SomaScan proteins",
+   "features": 7029,
+   "n": 42,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC13190345"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Untargeted metabolites",
+   "features": 864,
+   "n": 183,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "source": "preprint rs-9237764"
+  },
+  {
+   "system": "glycome",
+   "assay": "IgG glycans",
+   "features": 27,
+   "n": 26,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC12316861"
+  },
+  {
+   "system": "clinical",
+   "assay": "Heart and metabolic risk markers",
+   "features": 15,
+   "n": 218,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "source": "PMC6707879"
+  },
+  {
+   "system": "body",
+   "assay": "Weight and body composition",
+   "features": 5,
+   "n": 218,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "abstract"
+  },
+  {
+   "system": "cognition",
+   "assay": "Working memory",
+   "features": 2,
+   "n": 218,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "abstract"
+  },
+  {
+   "system": "mood",
+   "assay": "Mood, stress, sleep and quality of life",
+   "features": 6,
+   "n": 218,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "source": "PMC4905696"
+  },
+  {
+   "system": "exposure",
+   "assay": "Measured energy intake",
+   "features": 5,
+   "n": 218,
+   "days": [
+    0,
+    180,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  }
+ ],
+ "notes": "Proteins and glycans were analysed over time in the restricted group only. Without controls they count as one visit. Muscle RNA counts the 44 people with a biopsy before and after."
+}

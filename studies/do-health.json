@@ -1,0 +1,193 @@
+{
+ "id": "do-health",
+ "name": "DO-HEALTH: vitamin D, omega-3 and exercise",
+ "short": "DO-HEALTH",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 2157,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11922767/",
+ "summary": "2,157 adults aged 70 and over took vitamin D, omega-3 and exercise, alone and in every combination, for three years; methylation was read in 777.",
+ "oversight": "approved",
+ "approval": "Ethics Committee of the Canton of Zurich, 2021-02510",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 270,
+    "gives": []
+   },
+   {
+    "n": 267,
+    "gives": [
+     "exercise"
+    ]
+   },
+   {
+    "n": 269,
+    "gives": [
+     "omega-3"
+    ]
+   },
+   {
+    "n": 275,
+    "gives": [
+     "omega-3",
+     "exercise"
+    ]
+   },
+   {
+    "n": 272,
+    "gives": [
+     "vitamin D"
+    ]
+   },
+   {
+    "n": 275,
+    "gives": [
+     "vitamin D",
+     "exercise"
+    ]
+   },
+   {
+    "n": 265,
+    "gives": [
+     "vitamin D",
+     "omega-3"
+    ]
+   },
+   {
+    "n": 264,
+    "gives": [
+     "vitamin D",
+     "omega-3",
+     "exercise"
+    ]
+   }
+  ]
+ },
+ "notes": "The whole trial, a 2 × 2 × 2 factorial, the design that can separate treatments and their interactions. Group sizes are printed in the main paper. Methylation is a subset of 777 people. The registry sets visits at the start and after 12, 24 and 36 months. The main paper is open only as an abstract, so people per test are our reading: the 1,900 who finished. Clinical, performance and mental-health feature counts are the earlier card's reading of the registry list. Body scans came from the four centres with a scanner. The food questionnaire uses the 1,811 people analysed. Physical activity was also asked later, with people per visit not read. The approval listed is for the methylation work. Infections, falls and fractures are outcomes, not assays, and are not counted.",
+ "layers": [
+  {
+   "system": "epigenome",
+   "assay": "EPIC methylation array",
+   "features": 866238,
+   "n": 777,
+   "days": [
+    0,
+    1095
+   ],
+   "evidence": "paper",
+   "source": "PMC11922767"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure, glucose, insulin, vitamin D, kidney function",
+   "features": 10,
+   "n": 1900,
+   "days": [
+    0,
+    365,
+    730,
+    1095
+   ],
+   "evidence": "paper",
+   "source": "PMC7656284, NCT01745263",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Haemoglobin",
+   "features": 1,
+   "n": 2123,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC12552380"
+  },
+  {
+   "system": "body",
+   "assay": "Short physical performance battery, grip, gait and reaction",
+   "features": 9,
+   "n": 1900,
+   "days": [
+    0,
+    365,
+    730,
+    1095
+   ],
+   "evidence": "paper",
+   "source": "PMC7656284, NCT01745263",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Body scan (DXA), lean mass and bone density",
+   "features": 3,
+   "n": 1495,
+   "days": [
+    0,
+    365,
+    730,
+    1095
+   ],
+   "evidence": "paper",
+   "source": "PMC11970227"
+  },
+  {
+   "system": "cognition",
+   "assay": "Montreal Cognitive Assessment",
+   "features": 1,
+   "n": 1900,
+   "days": [
+    0,
+    365,
+    730,
+    1095
+   ],
+   "evidence": "paper",
+   "source": "PMC7656284, NCT01745263",
+   "n_source": "estimate"
+  },
+  {
+   "system": "mood",
+   "assay": "Mental health",
+   "features": 2,
+   "n": 1900,
+   "days": [
+    0,
+    365,
+    730,
+    1095
+   ],
+   "evidence": "paper",
+   "source": "NCT01745263",
+   "n_source": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food frequency questionnaire",
+   "features": 216,
+   "n": 1811,
+   "days": [
+    0,
+    1095
+   ],
+   "evidence": "paper",
+   "source": "PMC9573135"
+  },
+  {
+   "system": "exposure",
+   "assay": "Physical activity questionnaire",
+   "features": 1,
+   "n": 2155,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC12180030"
+  }
+ ]
+}

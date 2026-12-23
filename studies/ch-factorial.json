@@ -1,0 +1,74 @@
+{
+ "id": "ch-factorial",
+ "name": "Two drugs, factorial",
+ "short": "Factorial",
+ "status": "hypothetical",
+ "group": "challenge",
+ "organism": "human",
+ "n": 200,
+ "url": "",
+ "summary": "Rapamycin and metformin: neither, each, or both.",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 50,
+    "gives": []
+   },
+   {
+    "n": 50,
+    "gives": [
+     "rapamycin"
+    ]
+   },
+   {
+    "n": 50,
+    "gives": [
+     "metformin"
+    ]
+   },
+   {
+    "n": 50,
+    "gives": [
+     "rapamycin",
+     "metformin"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "proteome",
+   "assay": "Protein panel",
+   "features": 3000,
+   "n": 200,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "NMR metabolites",
+   "features": 250,
+   "n": 200,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Function tests",
+   "features": 10,
+   "n": 200,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "estimate"
+  }
+ ]
+}

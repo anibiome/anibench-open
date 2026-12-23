@@ -1,0 +1,107 @@
+{
+ "id": "step-1",
+ "name": "STEP 1: semaglutide for weight",
+ "short": "STEP 1",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 1961,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11750704/",
+ "summary": "Adults with overweight or obesity but no diabetes took weekly semaglutide 2.4 mg or placebo for 68 weeks, all with lifestyle support.",
+ "oversight": "approved",
+ "approval": "Ethics committee for the Region of Southern Denmark, H-21046833 (proteomic analyses)",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 1306,
+    "gives": [
+     "semaglutide",
+     "lifestyle programme"
+    ]
+   },
+   {
+    "n": 655,
+    "gives": [
+     "lifestyle programme"
+    ]
+   }
+  ]
+ },
+ "notes": "The whole trial of 1,961 people, with group sizes and people per test from the posted results on ClinicalTrials.gov. Proteins are a subset: 1,311 gave samples and 1,133 were left after quality control. 7,289 is a count of aptamers, which read about 6,400 different proteins. Where tests in one line have different counts, the smallest is used; the 14 blood tests take the 1,677 of PAI-1. Pulse, amylase, lipase and calcitonin were read in fewer people (1,547 to 1,558) and are not counted. SF-36 counts its eight scales. Both groups got a reduced-calorie diet and activity advice. Only the first and last visit are credited; the trial had visits in between whose counts are not posted. The approval listed is for the protein work.",
+ "layers": [
+  {
+   "system": "proteome",
+   "assay": "SomaScan v4.1",
+   "features": 7289,
+   "n": 1133,
+   "days": [
+    0,
+    476
+   ],
+   "evidence": "paper",
+   "source": "PMC11750704"
+  },
+  {
+   "system": "body",
+   "assay": "Weight, BMI and waist",
+   "features": 3,
+   "n": 1785,
+   "days": [
+    0,
+    476
+   ],
+   "evidence": "paper",
+   "source": "NCT03548935"
+  },
+  {
+   "system": "body",
+   "assay": "Body scan (DXA): fat, lean and visceral mass",
+   "features": 3,
+   "n": 122,
+   "days": [
+    0,
+    476
+   ],
+   "evidence": "paper",
+   "source": "NCT03548935"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure, HbA1c, glucose, insulin, lipids, leptin, PAI-1",
+   "features": 14,
+   "n": 1677,
+   "days": [
+    0,
+    476
+   ],
+   "evidence": "paper",
+   "source": "NCT03548935"
+  },
+  {
+   "system": "immune",
+   "assay": "High-sensitivity CRP",
+   "features": 1,
+   "n": 1762,
+   "days": [
+    0,
+    476
+   ],
+   "evidence": "paper",
+   "source": "NCT03548935"
+  },
+  {
+   "system": "mood",
+   "assay": "SF-36 quality of life",
+   "features": 8,
+   "n": 1761,
+   "days": [
+    0,
+    476
+   ],
+   "evidence": "paper",
+   "source": "NCT03548935"
+  }
+ ]
+}

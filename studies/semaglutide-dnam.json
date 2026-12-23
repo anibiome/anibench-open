@@ -1,0 +1,115 @@
+{
+ "id": "semaglutide-dnam",
+ "name": "Semaglutide in HIV-associated lipohypertrophy",
+ "short": "Semaglutide",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 108,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13381876/",
+ "summary": "Semaglutide against placebo for 32 weeks in adults with HIV-associated lipohypertrophy.",
+ "oversight": "approved",
+ "approval": "Institutional review board, named in the paper",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 54,
+    "gives": [
+     "semaglutide"
+    ]
+   },
+   {
+    "n": 54,
+    "gives": []
+   }
+  ]
+ },
+ "notes": "The whole trial of 108 people, 54 in each group, with tests from the posted results on ClinicalTrials.gov. Methylation covers 84 people, 45 on semaglutide and 39 on placebo. The registry gives all 108 as the analysed group for every test, so people with both visits may be fewer. The nine soluble markers are two TNF receptors, sCD14, sCD163, sVCAM-1, sICAM-1, D-dimer, hsCRP and IL-6. A follow-up 24 weeks after stopping is registered without posted results and is not counted.",
+ "layers": [
+  {
+   "system": "epigenome",
+   "assay": "EPIC methylation array",
+   "features": 850000,
+   "n": 84,
+   "days": [
+    0,
+    224
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Metabolic blood tests and vital signs",
+   "features": 15,
+   "n": 108,
+   "days": [
+    0,
+    224
+   ],
+   "evidence": "paper",
+   "source": "NCT04019197"
+  },
+  {
+   "system": "body",
+   "assay": "Body scans",
+   "features": 10,
+   "n": 108,
+   "days": [
+    0,
+    224
+   ],
+   "evidence": "paper",
+   "source": "NCT04019197"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food recalls, total calories",
+   "features": 1,
+   "n": 108,
+   "days": [
+    0,
+    224
+   ],
+   "evidence": "paper",
+   "source": "NCT04019197"
+  },
+  {
+   "system": "exposure",
+   "assay": "Physical activity questionnaire",
+   "features": 3,
+   "n": 108,
+   "days": [
+    0,
+    224
+   ],
+   "evidence": "paper",
+   "source": "NCT04019197"
+  },
+  {
+   "system": "immune",
+   "assay": "Soluble inflammation markers",
+   "features": 9,
+   "n": 108,
+   "days": [
+    0,
+    224
+   ],
+   "evidence": "paper",
+   "source": "NCT04019197"
+  },
+  {
+   "system": "immune",
+   "assay": "Activated and exhausted immune cells",
+   "features": 6,
+   "n": 108,
+   "days": [
+    0,
+    224
+   ],
+   "evidence": "paper",
+   "source": "NCT04019197"
+  }
+ ]
+}

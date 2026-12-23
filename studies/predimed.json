@@ -1,0 +1,164 @@
+{
+ "id": "predimed",
+ "name": "PREDIMED: Mediterranean diet with olive oil or nuts",
+ "short": "PREDIMED",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 7447,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12245597/",
+ "summary": "7,447 older adults at high heart risk ate a Mediterranean diet with olive oil, one with nuts, or got low-fat advice for about five years; metabolites, inflammation, artery scans and memory were read in subgroups.",
+ "oversight": "approved",
+ "approval": "\"The protocol was approved by the Institutional Review Boards at all PREDIMED study locations\"; no number printed",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 2543,
+    "gives": [
+     "Mediterranean diet",
+     "extra-virgin olive oil"
+    ]
+   },
+   {
+    "n": 2454,
+    "gives": [
+     "Mediterranean diet",
+     "nuts"
+    ]
+   },
+   {
+    "n": 2450,
+    "gives": [
+     "low-fat diet advice"
+    ]
+   }
+  ]
+ },
+ "notes": "The whole trial; it replaces the metabolomics card. Group sizes are printed. The main paper was withdrawn in 2018 and published again (doi:10.1056/NEJMoa1800389), because some participants had not been randomised one by one. Metabolites: 1,628 people with a one-year sample, from two case-cohort studies, so people who later fell ill are over-represented; 41 more metabolites were read at the start only. The blood pressure and glucose line covers the same people and is our reading. Weight, waist and diet were recorded at yearly visits for up to five years; people per year are not printed, so later years are an upper bound. Small substudies have their own labels and are not linked. The Navarra memory tests were done once, after 6.5 years, so they compare groups but not change. A Barcelona memory study enrolled 447 people; its tests and repeat counts were not in the part we read, so it is not counted. Gene expression in 151 people is reported without a panel size in the abstract and is not counted. Genotypes, telomeres and urine polyphenols exist but were not read.",
+ "layers": [
+  {
+   "system": "metabolome",
+   "assay": "Plasma metabolites and lipids, mass spectrometry",
+   "features": 337,
+   "n": 1628,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC12245597"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure and fasting glucose",
+   "features": 3,
+   "n": 1628,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC10720204",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "24-hour blood pressure",
+   "features": 2,
+   "n": 235,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "abstract",
+   "source": "PMID 24799608",
+   "cohort": "pressure"
+  },
+  {
+   "system": "body",
+   "assay": "Weight and waist",
+   "features": 2,
+   "n": 1628,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC12245597, PMC10720204"
+  },
+  {
+   "system": "body",
+   "assay": "Weight and waist, whole trial",
+   "features": 2,
+   "n": 7447,
+   "days": [
+    0,
+    365,
+    730,
+    1095,
+    1460,
+    1825
+   ],
+   "evidence": "abstract",
+   "source": "PMID 31003626",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Carotid artery ultrasound, wall and plaque",
+   "features": 4,
+   "n": 164,
+   "days": [
+    0,
+    876
+   ],
+   "evidence": "abstract",
+   "source": "PMID 24285581",
+   "cohort": "carotid"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food frequency questionnaire",
+   "features": 137,
+   "n": 7447,
+   "days": [
+    0,
+    365,
+    730,
+    1095,
+    1460,
+    1825
+   ],
+   "evidence": "paper",
+   "source": "PMC10720204, PMC12245597",
+   "n_source": "estimate"
+  },
+  {
+   "system": "immune",
+   "assay": "Inflammation markers in blood (Luminex)",
+   "features": 14,
+   "n": 285,
+   "days": [
+    0,
+    1095
+   ],
+   "evidence": "abstract",
+   "source": "PMC8389558",
+   "cohort": "inflammation"
+  },
+  {
+   "system": "cognition",
+   "assay": "Memory and thinking tests, Navarra",
+   "features": 2,
+   "n": 522,
+   "days": [
+    2372
+   ],
+   "evidence": "abstract",
+   "source": "PMID 23670794",
+   "cohort": "navarra"
+  }
+ ]
+}

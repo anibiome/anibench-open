@@ -1,0 +1,199 @@
+{
+ "id": "twinsuk",
+ "name": "TwinsUK",
+ "short": "TwinsUK",
+ "status": "ongoing",
+ "group": "landmark",
+ "organism": "human",
+ "n": 14838,
+ "url": "https://pubmed.ncbi.nlm.nih.gov/31526404/",
+ "summary": "A twin registry with four clinic waves and many molecular subsets.",
+ "oversight": "approved",
+ "approval": "St Thomas' Hospital Research Ethics Committee, EC04/015",
+ "publication": "peer-reviewed",
+ "notes": "Sources: doi 10.1016/j.ophtha.2016.11.018, PMC12536625, PMC5011064, PMC4469006, PMC4064254, PMC4882546, PMC12936091, PMC12276345 and PMC7619277. Smaller groups were measured again years later, which is not credited yet. Twins are not independent people, which this score does not correct. Immune-cell traits are the 23,394 that passed the quality filter in 497 women; an earlier paper read 78,000 in 669. Wrist activity and glucose sensors were used in a diet study that mixes twins with other people (833 in one paper), and the number of twins is not printed, so they are not counted. Dates: day 0 is 2002, when the anxiety and depression scale was first sent. It was repeated in 2017. The food questionnaire was sent in 1993 to 2001 and in 2014; the first round is placed on day 0. For the other assays the sources we read print no collection year, so they stay on day 0, and links between them are not confirmed, except that gene expression and metabolites came from the same visit in 484 people.",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Sequenced and imputed genotypes",
+   "features": 500000,
+   "n": 6092,
+   "days": [
+    0
+   ],
+   "evidence": "abstract"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Methylation array",
+   "features": 430768,
+   "n": 843,
+   "days": [
+    0
+   ],
+   "evidence": "abstract"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "RNA-seq in several tissues",
+   "features": 20000,
+   "n": 856,
+   "days": [
+    0
+   ],
+   "evidence": "abstract"
+  },
+  {
+   "system": "proteome",
+   "assay": "SomaScan proteins",
+   "features": 1129,
+   "n": 202,
+   "days": [
+    0
+   ],
+   "evidence": "abstract"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Mass-spectrometry metabolites",
+   "features": 529,
+   "n": 6054,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "glycome",
+   "assay": "IgG glycans",
+   "features": 24,
+   "n": 4511,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool metagenomes",
+   "features": 1000,
+   "n": 1390,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "immune",
+   "assay": "Olink inflammation panel",
+   "features": 74,
+   "n": 2144,
+   "days": [
+    0
+   ],
+   "evidence": "abstract"
+  },
+  {
+   "system": "immune",
+   "assay": "Deep immune-cell flow cytometry",
+   "features": 23394,
+   "n": 497,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC5227062"
+  },
+  {
+   "system": "clinical",
+   "assay": "Insulin, glucose, lipid profile and blood pressure",
+   "features": 4,
+   "n": 8298,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "TwinsUK registry update, 2019"
+  },
+  {
+   "system": "body",
+   "assay": "Body scan, hip and spine density, BMI, grip strength",
+   "features": 5,
+   "n": 6780,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "TwinsUK registry update, 2019"
+  },
+  {
+   "system": "cognition",
+   "assay": "Memory, fluency and reaction time tests",
+   "features": 4,
+   "n": 2091,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "TwinsUK registry update, 2019"
+  },
+  {
+   "system": "mood",
+   "assay": "Anxiety and depression scale",
+   "features": 2,
+   "n": 3452,
+   "days": [
+    5475
+   ],
+   "evidence": "abstract",
+   "source": "PMC7619277"
+  },
+  {
+   "system": "mood",
+   "assay": "Anxiety and depression scale, first round",
+   "features": 2,
+   "n": 3029,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC7619277"
+  },
+  {
+   "system": "mood",
+   "assay": "Anxiety and depression scale, both rounds",
+   "features": 2,
+   "n": 1485,
+   "days": [
+    0,
+    5475
+   ],
+   "evidence": "paper",
+   "source": "PMC7619277"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food frequency questionnaire",
+   "features": 120,
+   "n": 3452,
+   "days": [
+    4380
+   ],
+   "evidence": "abstract",
+   "source": "PMC7619277"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food frequency questionnaire, both rounds",
+   "features": 120,
+   "n": 1485,
+   "days": [
+    0,
+    4380
+   ],
+   "evidence": "paper",
+   "source": "PMC7619277",
+   "n_source": "estimate"
+  }
+ ]
+}

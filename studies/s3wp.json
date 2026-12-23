@@ -1,0 +1,281 @@
+{
+ "id": "s3wp",
+ "name": "Swedish SciLifeLab SCAPIS Wellness Profiling (S3WP)",
+ "short": "S3WP",
+ "status": "completed",
+ "group": "cohort",
+ "organism": "human",
+ "n": 101,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7479148/",
+ "summary": "101 healthy Swedish adults aged 50 to 65 were profiled up to six times over 2 years, with nobody assigned a treatment.",
+ "oversight": "approved",
+ "approval": "Ethical Review Board of Göteborg, 407-15",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Whole-genome sequencing",
+   "features": 7275131,
+   "n": 101,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7310558/"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood-cell RNA-seq",
+   "features": 11976,
+   "n": 77,
+   "days": [
+    0,
+    91,
+    182,
+    273
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "proteome",
+   "assay": "Olink, eleven panels",
+   "features": 794,
+   "n": 90,
+   "days": [
+    0,
+    91,
+    182,
+    273,
+    455,
+    637
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "proteome",
+   "assay": "Olink Explore",
+   "features": 1463,
+   "n": 76,
+   "days": [
+    0,
+    455,
+    637
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8093230/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Antibody bead arrays",
+   "features": 734,
+   "n": 101,
+   "days": [
+    0,
+    91,
+    182,
+    273
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7334812/",
+   "n_source": "estimate"
+  },
+  {
+   "system": "proteome",
+   "assay": "Apolipoproteins, targeted mass spectrometry",
+   "features": 13,
+   "n": 90,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9931122/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma metabolites, LC-MS",
+   "features": 413,
+   "n": 94,
+   "days": [
+    0,
+    91,
+    182,
+    273
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma lipids, LC-MS",
+   "features": 169,
+   "n": 48,
+   "days": [
+    0,
+    91,
+    182,
+    273
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool 16S",
+   "features": 1465,
+   "n": 89,
+   "days": [
+    0,
+    91,
+    182,
+    273
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun metagenomics, first year",
+   "features": 1413,
+   "n": 86,
+   "days": [
+    0,
+    91,
+    182,
+    273
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11381545/"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun metagenomics, both years",
+   "features": 1413,
+   "n": 67,
+   "days": [
+    0,
+    91,
+    182,
+    273,
+    455,
+    637
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11381545/"
+  },
+  {
+   "system": "immune",
+   "assay": "Blood cell populations, mass cytometry",
+   "features": 53,
+   "n": 93,
+   "days": [
+    0,
+    91,
+    182,
+    273
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "immune",
+   "assay": "Autoantibodies",
+   "features": 318,
+   "n": 91,
+   "days": [
+    0,
+    91,
+    182,
+    273
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Clinical chemistry and blood count",
+   "features": 30,
+   "n": 94,
+   "days": [
+    0,
+    91,
+    182,
+    273,
+    455,
+    637
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Body size, bioimpedance and blood pressure",
+   "features": 7,
+   "n": 94,
+   "days": [
+    0,
+    91,
+    182,
+    273,
+    455,
+    637
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Chemicals in plasma, LC-HRMS",
+   "features": 343,
+   "n": 46,
+   "days": [
+    0,
+    91,
+    182,
+    273,
+    455,
+    637
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11411717/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food questionnaire, Mini-Meal-Q",
+   "features": 35,
+   "n": 94,
+   "days": [
+    0,
+    91,
+    182,
+    273,
+    455,
+    637
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Questions on infection, disease, medicines, health and exercise",
+   "features": 5,
+   "n": 94,
+   "days": [
+    0,
+    91,
+    182,
+    273,
+    455,
+    637
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "daily",
+   "assay": "Wrist tracker: activity and sleep",
+   "features": 2,
+   "n": 94,
+   "days": {
+    "every": 1,
+    "for": 546,
+    "from": 91
+   },
+   "evidence": "estimate"
+  }
+ ],
+ "notes": "An observational cohort. Visits were every third month for the first year, then two more about 6 months apart, so days are rounded. People per layer are those the papers print as analysed; 94 completed all six visits and that number is used where none is printed (body measures, questionnaires, tracker). The bead-array count of 101 is the whole cohort. Olink Explore was run at three visits, read here as the first, fifth and sixth. The apolipoprotein paper prints 90 people and 90 samples, read as one visit; which visit is not stated. The exposome paper lists 519 substances; only the 343 environmental chemicals are counted. A later paper has 357 metabolites in 96 people and 170 lipids in 50. The food questionnaire size is its number of questions. CT and ultrasound imaging came from the parent SCAPIS study before entry and is not itemised here, so it is not credited. No methylation or glycan data were found."
+}

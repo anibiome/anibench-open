@@ -1,0 +1,505 @@
+{
+ "id": "inspiration4",
+ "name": "SpaceX Inspiration4, SOMA biobank",
+ "short": "Inspiration4",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 4,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11357997/",
+ "summary": "Four civilians were measured at ten time points before, during and after a 3-day flight around the Earth.",
+ "oversight": "approved",
+ "approval": "Weill Cornell Medicine IRB 21-05023569 and Baylor College of Medicine IRB 1316696",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Whole genome",
+   "features": 5000000,
+   "n": 4,
+   "days": [
+    -44,
+    48
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11022651/"
+  },
+  {
+   "system": "genome",
+   "assay": "Blood-clone gene panel",
+   "features": 9,
+   "n": 4,
+   "days": [
+    -44,
+    -3,
+    4,
+    48,
+    85,
+    197
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11022651/"
+  },
+  {
+   "system": "genome",
+   "assay": "Telomere length from dried blood spots",
+   "features": 1,
+   "n": 4,
+   "days": [
+    -92,
+    -44,
+    -3,
+    2,
+    3,
+    4,
+    48,
+    85
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11357981/"
+  },
+  {
+   "system": "genome",
+   "assay": "Cell-free DNA in plasma",
+   "features": 1,
+   "n": 4,
+   "days": [
+    -92,
+    -44,
+    -3,
+    4,
+    48,
+    85
+   ],
+   "evidence": "estimate",
+   "source": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-571"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Single-nucleus open chromatin (snATAC-seq)",
+   "features": 70000,
+   "n": 4,
+   "days": [
+    -92,
+    -44,
+    -3,
+    4,
+    48,
+    85
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11166952/"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Histone marks in T cells, one person",
+   "features": 3,
+   "n": 1,
+   "days": [
+    197
+   ],
+   "evidence": "paper",
+   "source": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-687"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Single-nucleus RNA, nine blood cell types",
+   "features": 167688,
+   "n": 4,
+   "days": [
+    -92,
+    -44,
+    -3,
+    4,
+    48,
+    85
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11166952/"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Whole-blood RNA, direct and short-read, with RNA methylation",
+   "features": 28438,
+   "n": 4,
+   "days": [
+    -92,
+    -44,
+    -3,
+    4,
+    48,
+    85,
+    197
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11166648/"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Skin RNA by tissue layer",
+   "features": 18422,
+   "n": 4,
+   "days": [
+    -44,
+    4
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11166909/"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Cell-free RNA in plasma",
+   "features": 20000,
+   "n": 4,
+   "days": [
+    -92,
+    -44,
+    -3,
+    4,
+    48,
+    85,
+    197
+   ],
+   "evidence": "paper",
+   "source": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-571"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma proteins, mass spectrometry",
+   "features": 1765,
+   "n": 4,
+   "days": [
+    -92,
+    -44,
+    -3,
+    4,
+    48,
+    85
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11166969/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Proteins in plasma vesicles",
+   "features": 527,
+   "n": 4,
+   "days": [
+    -92,
+    -44,
+    -3,
+    4,
+    48,
+    85
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11166969/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Untargeted plasma metabolites",
+   "features": 1135,
+   "n": 4,
+   "days": [
+    -92,
+    -44,
+    -3,
+    4,
+    48,
+    85
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11166969/"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Mouth, nose and skin metagenome and metatranscriptome",
+   "features": 1000,
+   "n": 4,
+   "days": [
+    -92,
+    -44,
+    -3,
+    2,
+    3,
+    4,
+    48,
+    85
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11222149/"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool metagenome, two people",
+   "features": 1000,
+   "n": 2,
+   "days": [
+    -92,
+    -44,
+    48,
+    85
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11222149/"
+  },
+  {
+   "system": "immune",
+   "assay": "Serum inflammation panel (NULISAseq)",
+   "features": 203,
+   "n": 4,
+   "days": [
+    -92,
+    -44,
+    -3,
+    4,
+    48,
+    85,
+    197
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11357981/"
+  },
+  {
+   "system": "immune",
+   "assay": "Serum cytokines and chemokines (71-plex)",
+   "features": 71,
+   "n": 4,
+   "days": [
+    -92,
+    -44,
+    -3,
+    4,
+    48,
+    85,
+    197
+   ],
+   "evidence": "paper",
+   "source": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-575"
+  },
+  {
+   "system": "immune",
+   "assay": "Urine inflammation panel (NULISAseq)",
+   "features": 203,
+   "n": 4,
+   "days": [
+    -92,
+    -44,
+    -3,
+    4,
+    48,
+    85
+   ],
+   "evidence": "paper",
+   "source": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-656"
+  },
+  {
+   "system": "immune",
+   "assay": "Antibodies to 80 virus species (PepSeq)",
+   "features": 80,
+   "n": 4,
+   "days": [
+    -92,
+    -44,
+    -3,
+    2,
+    3,
+    4
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "immune",
+   "assay": "T-cell and B-cell receptors",
+   "features": 10,
+   "n": 4,
+   "days": [
+    -3,
+    4,
+    48,
+    85
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11166952/"
+  },
+  {
+   "system": "immune",
+   "assay": "In-flight paper test for IgM and CRP",
+   "features": 2,
+   "n": 4,
+   "days": [
+    1,
+    2,
+    3
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Complete blood count",
+   "features": 15,
+   "n": 4,
+   "days": [
+    -92,
+    -44,
+    -3,
+    4,
+    48,
+    85,
+    197
+   ],
+   "evidence": "paper",
+   "source": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-569"
+  },
+  {
+   "system": "clinical",
+   "assay": "Comprehensive metabolic panel",
+   "features": 17,
+   "n": 4,
+   "days": [
+    -92,
+    -44,
+    -3,
+    4,
+    48,
+    85,
+    197
+   ],
+   "evidence": "estimate",
+   "source": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-575"
+  },
+  {
+   "system": "clinical",
+   "assay": "Serum heart-disease markers (9-plex)",
+   "features": 9,
+   "n": 4,
+   "days": [
+    -92,
+    -44,
+    -3,
+    4,
+    48,
+    85,
+    197
+   ],
+   "evidence": "paper",
+   "source": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-575"
+  },
+  {
+   "system": "body",
+   "assay": "Hand-held ultrasound: bladder and jugular vein",
+   "features": 2,
+   "n": 4,
+   "days": [
+    -3,
+    1,
+    2,
+    3
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Inner-ear balance: eye alignment",
+   "features": 2,
+   "n": 4,
+   "days": [
+    -44,
+    -3,
+    4,
+    48
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "cognition",
+   "assay": "Ten cognitive tests, speed and accuracy",
+   "features": 20,
+   "n": 4,
+   "days": [
+    -47,
+    -22,
+    1,
+    2,
+    3,
+    4
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "mood",
+   "assay": "Alertness and mood survey",
+   "features": 14,
+   "n": 4,
+   "days": [
+    -47,
+    -22,
+    1,
+    2,
+    3,
+    4
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "appearance",
+   "assay": "Skin biopsy under the microscope",
+   "features": 1,
+   "n": 4,
+   "days": [
+    -44,
+    4
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11166909/"
+  },
+  {
+   "system": "daily",
+   "assay": "Smartwatch: heart, oxygen, energy and sound",
+   "features": 6,
+   "n": 4,
+   "days": [
+    -22,
+    -21,
+    -20,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Cabin pressure, gases, humidity and temperature",
+   "features": 6,
+   "n": 4,
+   "days": [
+    1,
+    2,
+    3
+   ],
+   "evidence": "estimate"
+  }
+ ],
+ "design": {
+  "randomised": false,
+  "arms": [
+   {
+    "n": 4,
+    "gives": [
+     "spaceflight"
+    ]
+   }
+  ]
+ },
+ "notes": "All four people flew, so there is no comparison group and no effect of spaceflight can be shown. Day 0 is launch and day 3 is landing. The visits were 92, 44 and 3 days before launch, flight days 1 to 3, and 1, 45, 82 and 194 days after landing. People and visits per blood assay were checked against NASA's public sample tables (OSD-569 to 575, 630, 656, 687). A few samples are missing: one person at one visit for the inflammation panels and skin RNA, and up to two for plasma proteins and cell-free RNA. Single-nucleus RNA is counted as 18,632 genes in nine cell types. Swabs and stool use the usual 1,000 species; a sister paper lists 16,283 names before strict filtering. The metabolic panel is 97 blood analytes minus the 71 cytokines and 9 heart markers. Estimates: the papers do not print which eight visits gave telomeres, which six gave virus antibodies, or the days of the ultrasound and balance tests. Receptors and cell-free DNA have no printed feature count and are set low. The watch was worn for only part of the days listed, and two people have little oxygen data. The paper test found nothing above its limit, and eye ultrasound images were not usable. Saliva and urine were also stored for later work."
+}

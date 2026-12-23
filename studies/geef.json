@@ -1,0 +1,180 @@
+{
+ "id": "geef",
+ "name": "GEEF: fibre and fermented food",
+ "short": "GEEF",
+ "status": "completed",
+ "group": "ani",
+ "organism": "human",
+ "n": 147,
+ "url": "https://edepot.wur.nl/682065",
+ "summary": "Three groups for eight weeks: high fibre, fermented food with AgeBiotics, or control.",
+ "oversight": "approved",
+ "approval": "Medical Research Ethics Committee Brabant, P2306",
+ "publication": "preprint",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 49,
+    "gives": [
+     "high-fibre diet",
+     "dried chicory root"
+    ]
+   },
+   {
+    "n": 49,
+    "gives": [
+     "high-fermented-food diet",
+     "Agebiotics fermented liquid"
+    ]
+   },
+   {
+    "n": 49,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "microbiome",
+   "assay": "Stool 16S",
+   "features": 300,
+   "n": 99,
+   "days": [
+    0,
+    14,
+    56
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "immune",
+   "assay": "Olink Target 96 Inflammation, dried blood spots",
+   "features": 69,
+   "n": 127,
+   "days": [
+    0,
+    14,
+    56
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "exposure",
+   "assay": "Three-day food diary",
+   "features": 8,
+   "n": 130,
+   "days": [
+    0,
+    14,
+    56,
+    147
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "daily",
+   "assay": "Stool frequency and consistency",
+   "features": 2,
+   "n": 126,
+   "days": {
+    "every": 1,
+    "for": 56,
+    "from": 0
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "daily",
+   "assay": "Daily bloating, flatulence and cramping",
+   "features": 3,
+   "n": 126,
+   "days": {
+    "every": 1,
+    "for": 56,
+    "from": 0
+   },
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "mood",
+   "assay": "Well-being, sleep and digestion-related quality of life",
+   "features": 3,
+   "n": 144,
+   "days": [
+    0,
+    14,
+    56,
+    147
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "mood",
+   "assay": "Perception and awareness of food choices",
+   "features": 6,
+   "n": 144,
+   "days": [
+    0,
+    14,
+    56,
+    147
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Body weight",
+   "features": 1,
+   "n": 133,
+   "days": [
+    0,
+    14,
+    56,
+    147
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Gut transit time (blue muffin)",
+   "features": 1,
+   "n": 133,
+   "days": [
+    0,
+    14,
+    56
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool smear image, Prevotella to Bacteroides ratio",
+   "features": 1,
+   "n": 133,
+   "days": [
+    0,
+    14,
+    56
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Daily compliance with diet and product",
+   "features": 2,
+   "n": 133,
+   "days": {
+    "every": 1,
+    "for": 56,
+    "from": 0
+   },
+   "evidence": "paper",
+   "n_source": "estimate"
+  }
+ ],
+ "notes": "The results are a preprint (medRxiv 10.1101/2025.08.05.25332853) and a chapter of a 2026 Wageningen thesis. The design paper is peer reviewed (edepot.wur.nl/676007). People per assay are those with a sample at the start and at week 8 in the per-protocol group, as printed in the thesis. 92 inflammation proteins were measured and 69 analysed. The number of bacterial taxa is not printed, so 300 is the convention. The products started at week 2; the first two weeks were diet only."
+}

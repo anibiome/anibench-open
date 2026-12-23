@@ -1,0 +1,49 @@
+{
+ "id": "ch-unlinked",
+ "name": "Different people in every panel",
+ "short": "Unlinked",
+ "status": "hypothetical",
+ "group": "challenge",
+ "organism": "human",
+ "n": 100,
+ "url": "",
+ "summary": "The same three panels, but on different people.",
+ "layers": [
+  {
+   "system": "proteome",
+   "assay": "Protein panel",
+   "features": 3000,
+   "n": 50,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "estimate",
+   "cohort": "g1"
+  },
+  {
+   "system": "metabolome",
+   "assay": "NMR metabolites",
+   "features": 250,
+   "n": 50,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "estimate",
+   "cohort": "g2"
+  },
+  {
+   "system": "body",
+   "assay": "Function tests",
+   "features": 10,
+   "n": 50,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "estimate",
+   "cohort": "g3"
+  }
+ ]
+}

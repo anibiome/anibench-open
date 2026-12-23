@@ -1,0 +1,85 @@
+{
+ "id": "heritage",
+ "name": "HERITAGE Family Study, plasma proteomics before and after training",
+ "short": "HERITAGE",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 654,
+ "url": "https://insight.jci.org/articles/view/165867",
+ "summary": "654 sedentary adults had plasma proteins and fitness measured before and after 20 weeks of supervised endurance training, with no control group.",
+ "oversight": "approved",
+ "approval": "Beth Israel Deaconess Medical Center institutional review board (no number printed)",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": false,
+  "arms": [
+   {
+    "n": 654,
+    "gives": [
+     "supervised endurance training"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "proteome",
+   "assay": "SomaScan ~5000-plex",
+   "features": 4914,
+   "n": 654,
+   "days": [
+    0,
+    141
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Nontargeted LC-MS metabolomics",
+   "features": 250,
+   "n": 654,
+   "days": [
+    0,
+    141
+   ],
+   "evidence": "paper",
+   "source": "Circulation 2025",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "VO2max, body mass and hydrostatic weighing",
+   "features": 5,
+   "n": 654,
+   "days": [
+    0,
+    141
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood lipids, insulin and blood pressure",
+   "features": 10,
+   "n": 654,
+   "days": [
+    0,
+    141
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "proteome",
+   "assay": "Olink Explore, subset",
+   "features": 1536,
+   "n": 209,
+   "days": [
+    0,
+    141
+   ],
+   "evidence": "estimate"
+  }
+ ],
+ "notes": "Card describes the 654 who finished training with complete data; 745 had baseline proteomics (Robbins 2021, PMC9216203). Single arm, so change cannot be separated from time. Day 141 = 20 weeks plus the blood draw at least 24 hours after the last session. The metabolite count of 250 is a placeholder: the full metabolomics paper (PMC12862896) could not be opened. Body features counted as VO2max, body mass, BMI, percent fat, fat-free mass. Olink (1,536 assays) was run only in a subset, printed as 88 people in Robbins 2021 and 209 in the JCI Insight paper; we use 209. Blood lipids, insulin and blood pressure were published for HERITAGE elsewhere but could not be opened, so that layer is our estimate. 4,914 is targets assayed, not a post-QC count."
+}

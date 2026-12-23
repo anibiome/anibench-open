@@ -1,0 +1,301 @@
+{
+ "id": "direct-plus",
+ "name": "DIRECT-PLUS: green Mediterranean diet",
+ "short": "DIRECT-PLUS",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 294,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8515100/",
+ "summary": "294 adults with abdominal obesity or abnormal blood fats followed healthy guidelines, a Mediterranean diet or a green Mediterranean diet for 18 months, all with a gym membership.",
+ "oversight": "approved",
+ "approval": "Medical Ethics Board and Institutional Review Board, Soroka University Medical Centre, Be'er Sheva, 0280-16-SOR",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 98,
+    "gives": [
+     "physical activity",
+     "healthy dietary guidance"
+    ]
+   },
+   {
+    "n": 98,
+    "gives": [
+     "physical activity",
+     "calorie-restricted Mediterranean diet",
+     "walnuts"
+    ]
+   },
+   {
+    "n": 98,
+    "gives": [
+     "physical activity",
+     "calorie-restricted Mediterranean diet",
+     "walnuts",
+     "green tea",
+     "Mankai duckweed shake"
+    ]
+   }
+  ]
+ },
+ "notes": "Combined from at least ten sub-papers that analysed overlapping subsets of the same 294 people; how many people have every assay is not printed. Where printed, n is people with both a first and a last sample (methylation, proteins, MRI, cognition). For bile acids and shotgun metagenomes n is people with a baseline sample; follow-up numbers are not printed. At baseline 242 people had proteins and liver fat, 284 a brain scan, 200 the cognition test. The brain-connectivity group was a randomly chosen sub-study of 132, of whom 102 had valid scans. RNA sequencing and the 6-month protein visit come from abstracts only. A further 53 fecal amino-acid metabolites are reported in an abstract (PMID 43221860) without people per assay. Brain structures: the software measures more than the 6 named. An 18-month visit is taken as day 548 and 6 months as day 183. 88% of participants were men from one workplace. Some people also joined a fecal-transplant sub-study, which may blur later microbiome results. Inflammation markers and hormones come from the morning cortisol paper: 289 people had cortisol at the start, and 264, the people who finished, is our reading for repeats; interleukin-6 is printed at the start only, so it has no repeat. CRP may already be among the 17 blood tests. Not counted: a 5-year follow-up exists, but its people are printed together with those of an earlier trial (366 of both, 325 seen in person), and so are later brain scans and Montreal cognitive tests.",
+ "layers": [
+  {
+   "system": "epigenome",
+   "assay": "Blood methylation array (EPIC)",
+   "features": 865859,
+   "n": 256,
+   "days": [
+    0,
+    548
+   ],
+   "evidence": "paper",
+   "source": "PMC10519069"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood RNA sequencing",
+   "features": 20000,
+   "n": 260,
+   "days": [
+    0,
+    548
+   ],
+   "evidence": "abstract"
+  },
+  {
+   "system": "proteome",
+   "assay": "Serum proteins, Olink CVD II",
+   "features": 87,
+   "n": 184,
+   "days": [
+    0,
+    183,
+    548
+   ],
+   "evidence": "paper",
+   "source": "PMC11643130"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Fecal bile acids, mass spectrometry",
+   "features": 44,
+   "n": 284,
+   "days": [
+    0,
+    183,
+    548
+   ],
+   "evidence": "paper",
+   "source": "PMC11567240"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Urine polyphenols, mass spectrometry",
+   "features": 140,
+   "n": 264,
+   "days": [
+    0,
+    183,
+    548
+   ],
+   "evidence": "paper",
+   "source": "PMC8229908",
+   "n_source": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Fecal amino-acid metabolites",
+   "features": 53,
+   "n": 264,
+   "days": [
+    0,
+    183,
+    548
+   ],
+   "evidence": "abstract",
+   "n_source": "estimate"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun metagenomes",
+   "features": 151,
+   "n": 284,
+   "days": [
+    0,
+    183,
+    548
+   ],
+   "evidence": "paper",
+   "source": "PMC11567240"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool 16S sequencing",
+   "features": 300,
+   "n": 260,
+   "days": [
+    0,
+    183
+   ],
+   "evidence": "paper",
+   "source": "PMC8908597"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood tests and blood pressure",
+   "features": 17,
+   "n": 264,
+   "days": [
+    0,
+    183,
+    548
+   ],
+   "evidence": "paper",
+   "source": "PMC8515100",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Morning cortisol, testosterone, progesterone and TSH",
+   "features": 4,
+   "n": 264,
+   "days": [
+    0,
+    183,
+    548
+   ],
+   "evidence": "paper",
+   "source": "PMC10682947",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Weight and waist",
+   "features": 2,
+   "n": 264,
+   "days": [
+    0,
+    183,
+    548
+   ],
+   "evidence": "paper",
+   "source": "PMC8515100"
+  },
+  {
+   "system": "body",
+   "assay": "Abdominal fat depots, MRI",
+   "features": 3,
+   "n": 227,
+   "days": [
+    0,
+    548
+   ],
+   "evidence": "paper",
+   "source": "PMC9523931"
+  },
+  {
+   "system": "body",
+   "assay": "Liver fat, MR spectroscopy",
+   "features": 1,
+   "n": 231,
+   "days": [
+    0,
+    548
+   ],
+   "evidence": "paper",
+   "source": "PMC8515100"
+  },
+  {
+   "system": "brain",
+   "assay": "Brain volumes, MRI",
+   "features": 6,
+   "n": 224,
+   "days": [
+    0,
+    548
+   ],
+   "evidence": "paper",
+   "source": "PMC9071484",
+   "n_source": "estimate"
+  },
+  {
+   "system": "brain",
+   "assay": "Resting-state connectivity, fMRI",
+   "features": 4950,
+   "n": 102,
+   "days": [
+    0,
+    548
+   ],
+   "evidence": "paper",
+   "source": "PMC10174688"
+  },
+  {
+   "system": "cognition",
+   "assay": "Brief Executive Function battery",
+   "features": 4,
+   "n": 120,
+   "days": [
+    0,
+    548
+   ],
+   "evidence": "paper",
+   "source": "PMC9071484"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food frequency and activity questionnaire",
+   "features": 127,
+   "n": 264,
+   "days": [
+    0,
+    183,
+    548
+   ],
+   "evidence": "paper",
+   "source": "PMC9523931",
+   "n_source": "estimate"
+  },
+  {
+   "system": "immune",
+   "assay": "High-sensitivity CRP",
+   "features": 1,
+   "n": 264,
+   "days": [
+    0,
+    548
+   ],
+   "evidence": "paper",
+   "source": "PMC10682947",
+   "n_source": "estimate"
+  },
+  {
+   "system": "immune",
+   "assay": "Interleukin-6",
+   "features": 1,
+   "n": 289,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC10682947",
+   "n_source": "estimate"
+  },
+  {
+   "system": "genome",
+   "assay": "MTHFR genotype",
+   "features": 1,
+   "n": 264,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "PMID 42269400",
+   "n_source": "estimate"
+  }
+ ]
+}

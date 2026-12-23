@@ -1,0 +1,99 @@
+{
+ "id": "emperor",
+ "name": "EMPEROR-Reduced and EMPEROR-Preserved: empagliflozin in heart failure",
+ "short": "EMPEROR",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 9718,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9769969/",
+ "summary": "People with heart failure took empagliflozin or placebo, with blood proteins read before treatment and up to a year later.",
+ "oversight": "approved",
+ "approval": "Ethics approval was obtained at each study site (EMPEROR-Reduced, PMC7834905); no committee or number printed in the protein papers",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 4860,
+    "gives": [
+     "empagliflozin"
+    ]
+   },
+   {
+    "n": 4858,
+    "gives": []
+   }
+  ]
+ },
+ "notes": "Both trials of the programme, 3,730 and 5,988 people, on one card: same drug, same dose, same placebo. Group sizes come from ClinicalTrials.gov and are added across the two trials, which were randomised separately. Kidney function was read at the start and at weeks 4, 12, 32 and 52, and later; 9,427 people are in the posted analysis, and people per visit are not posted. The questionnaire count is the people in the posted week-52 analysis. Proteins come from two groups that do not overlap and have their own labels. Discovery patients had a baseline sample and one or both later samples, so fewer than 1,134 may have all three. We read only the abstract of the second protein paper (10.1016/j.jacc.2024.07.013); it names week 12, and a week-52 reading was not confirmed. Blood pressure, weight, haematocrit and NT-proBNP were followed in the main trials, but we did not find people per test, so they are counted only in the discovery group, by assumption.",
+ "layers": [
+  {
+   "system": "proteome",
+   "assay": "Olink Explore 1536",
+   "features": 1283,
+   "n": 1134,
+   "days": [
+    0,
+    84,
+    364
+   ],
+   "evidence": "paper",
+   "cohort": "discovery"
+  },
+  {
+   "system": "proteome",
+   "assay": "Olink Explore 3072",
+   "features": 2155,
+   "n": 1120,
+   "days": [
+    0,
+    84
+   ],
+   "evidence": "abstract",
+   "cohort": "validation"
+  },
+  {
+   "system": "clinical",
+   "assay": "Kidney function and NT-proBNP",
+   "features": 3,
+   "n": 1134,
+   "days": [
+    0,
+    84,
+    364
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "cohort": "discovery"
+  },
+  {
+   "system": "clinical",
+   "assay": "Kidney function (eGFR), both trials",
+   "features": 1,
+   "n": 9427,
+   "days": [
+    0,
+    28,
+    84,
+    224,
+    364
+   ],
+   "evidence": "paper",
+   "source": "NCT03057977, NCT03057951",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Kansas City heart failure questionnaire, clinical summary",
+   "features": 1,
+   "n": 7464,
+   "days": [
+    0,
+    364
+   ],
+   "evidence": "paper",
+   "source": "NCT03057977, NCT03057951"
+  }
+ ]
+}

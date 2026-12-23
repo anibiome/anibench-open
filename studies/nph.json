@@ -1,0 +1,351 @@
+{
+ "id": "nph",
+ "name": "Nutrition for Precision Health, powered by All of Us",
+ "short": "NPH",
+ "status": "planned",
+ "group": "landmark",
+ "organism": "human",
+ "n": 8000,
+ "url": "https://clinicaltrials.gov/study/NCT05701657",
+ "summary": "A US programme that measures 8,000 people before and after a test meal, and gives 1,350 of them three different diets in turn.",
+ "oversight": "approved",
+ "approval": "Central IRB named by NIH; registry protocol number Pro00062970; approval letter and number not found by us",
+ "publication": "none",
+ "design": {
+  "randomised": false,
+  "crossover": true,
+  "arms": [
+   {
+    "n": 1350,
+    "gives": [
+     "diet A"
+    ]
+   },
+   {
+    "n": 1350,
+    "gives": [
+     "diet B"
+    ]
+   },
+   {
+    "n": 1350,
+    "gives": [
+     "diet C"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Whole genome, from All of Us",
+   "features": 5000000,
+   "n": 8000,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "cohort": "module 1",
+   "n_source": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Targeted and untargeted metabolites",
+   "features": 250,
+   "n": 8000,
+   "days": [
+    -10,
+    0
+   ],
+   "evidence": "estimate",
+   "cohort": "module 1",
+   "n_source": "estimate"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool: 16S, shotgun DNA and RNA on a subset",
+   "features": 300,
+   "n": 8000,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "cohort": "module 1",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Meal tests: glucose, insulin, triglycerides and GLP-1",
+   "features": 4,
+   "n": 8000,
+   "days": [
+    0
+   ],
+   "evidence": "web",
+   "cohort": "module 1",
+   "n_source": "estimate"
+  },
+  {
+   "system": "daily",
+   "assay": "Glucose sensor, activity and sleep",
+   "features": 20,
+   "n": 8000,
+   "days": [
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1
+   ],
+   "evidence": "estimate",
+   "cohort": "module 1",
+   "n_source": "estimate"
+  },
+  {
+   "system": "cognition",
+   "assay": "Cognitive tests",
+   "features": 5,
+   "n": 8000,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "cohort": "module 1",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Physical exam and body composition",
+   "features": 10,
+   "n": 8000,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "cohort": "module 1",
+   "n_source": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Diet, environment and lifestyle questionnaires",
+   "features": 50,
+   "n": 8000,
+   "days": [
+    -10
+   ],
+   "evidence": "estimate",
+   "cohort": "module 1",
+   "n_source": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Targeted and untargeted metabolites",
+   "features": 250,
+   "n": 1200,
+   "days": [
+    0,
+    14,
+    42,
+    70
+   ],
+   "evidence": "estimate",
+   "cohort": "module 2",
+   "n_source": "estimate"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool: 16S, shotgun DNA and RNA on a subset",
+   "features": 300,
+   "n": 1200,
+   "days": [
+    0,
+    14,
+    42,
+    70
+   ],
+   "evidence": "estimate",
+   "cohort": "module 2",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Meal tests: glucose, insulin, triglycerides and GLP-1",
+   "features": 4,
+   "n": 1200,
+   "days": [
+    14,
+    42,
+    70
+   ],
+   "evidence": "web",
+   "cohort": "module 2",
+   "n_source": "estimate"
+  },
+  {
+   "system": "daily",
+   "assay": "Glucose sensor, activity and sleep",
+   "features": 20,
+   "n": 1200,
+   "days": {
+    "every": 1,
+    "for": 70
+   },
+   "evidence": "estimate",
+   "cohort": "module 2",
+   "n_source": "estimate"
+  },
+  {
+   "system": "cognition",
+   "assay": "Cognitive tests",
+   "features": 5,
+   "n": 1200,
+   "days": [
+    0,
+    14,
+    42,
+    70
+   ],
+   "evidence": "estimate",
+   "cohort": "module 2",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Physical exam and body composition",
+   "features": 10,
+   "n": 1200,
+   "days": [
+    0,
+    14,
+    42,
+    70
+   ],
+   "evidence": "estimate",
+   "cohort": "module 2",
+   "n_source": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Diet, environment and lifestyle questionnaires",
+   "features": 50,
+   "n": 1200,
+   "days": [
+    0,
+    14,
+    42,
+    70
+   ],
+   "evidence": "estimate",
+   "cohort": "module 2",
+   "n_source": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Targeted and untargeted metabolites",
+   "features": 250,
+   "n": 150,
+   "days": [
+    0,
+    14,
+    42,
+    70
+   ],
+   "evidence": "estimate",
+   "cohort": "module 3",
+   "n_source": "estimate"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool: 16S, shotgun DNA and RNA on a subset",
+   "features": 300,
+   "n": 150,
+   "days": [
+    0,
+    14,
+    42,
+    70
+   ],
+   "evidence": "estimate",
+   "cohort": "module 3",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Meal tests: glucose, insulin, triglycerides and GLP-1",
+   "features": 4,
+   "n": 150,
+   "days": [
+    14,
+    42,
+    70
+   ],
+   "evidence": "web",
+   "cohort": "module 3",
+   "n_source": "estimate"
+  },
+  {
+   "system": "daily",
+   "assay": "Glucose sensor, activity and sleep",
+   "features": 20,
+   "n": 150,
+   "days": {
+    "every": 1,
+    "for": 70
+   },
+   "evidence": "estimate",
+   "cohort": "module 3",
+   "n_source": "estimate"
+  },
+  {
+   "system": "cognition",
+   "assay": "Cognitive tests",
+   "features": 5,
+   "n": 150,
+   "days": [
+    0,
+    14,
+    42,
+    70
+   ],
+   "evidence": "estimate",
+   "cohort": "module 3",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Physical exam and body composition",
+   "features": 10,
+   "n": 150,
+   "days": [
+    0,
+    14,
+    42,
+    70
+   ],
+   "evidence": "estimate",
+   "cohort": "module 3",
+   "n_source": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Diet, environment and lifestyle questionnaires",
+   "features": 50,
+   "n": 150,
+   "days": [
+    0,
+    14,
+    42,
+    70
+   ],
+   "evidence": "estimate",
+   "cohort": "module 3",
+   "n_source": "estimate"
+  }
+ ],
+ "notes": "Everything here is a plan from the registry and the NIH pages; no results are published and people per assay are targets. Module 1 (8,000 people) is observational. Module 2 (1,200) and module 3 (150) are different people drawn from module 1, and only they get the diets; each eats all three for about 14 days with at least 14 days between, so diet periods are taken to end on days 14, 42 and 70. The registry calls the allocation non-randomised: the order of diets was randomised by kitchen and group of participants, not by person, so we do not claim randomisation. Panel sizes are not printed: genome and 16S use the usual convention; metabolites (250), wearables, cognition, body and questionnaires are our cautious reading. The visits for microbiome, cognition and body measures inside modules 2 and 3 are our reading of \"biospecimens\" and \"contextual assessments\". Metatranscriptomics is planned on a subset of samples whose size is not printed, so it has no layer of its own. The NIH says module 1 has two visits about two weeks apart; we use days -10 and 0. The score spreads the 1,350 diet arms over all 8,000 people, which understates modules 2 and 3."
+}

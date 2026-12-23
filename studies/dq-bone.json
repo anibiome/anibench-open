@@ -1,0 +1,66 @@
+{
+ "id": "dq-bone",
+ "name": "Dasatinib and quercetin, bone",
+ "short": "D+Q",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 60,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11705617/",
+ "summary": "Intermittent senolytics against no treatment for 20 weeks in older women.",
+ "oversight": "approved",
+ "approval": "Mayo Clinic IRB, 18-010546",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 30,
+    "gives": [
+     "dasatinib and quercetin"
+    ]
+   },
+   {
+    "n": 30,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "clinical",
+   "assay": "Bone-turnover markers",
+   "features": 5,
+   "n": 60,
+   "days": [
+    0,
+    14,
+    28,
+    140
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Bone density",
+   "features": 3,
+   "n": 46,
+   "days": [
+    0,
+    140
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "immune",
+   "assay": "Secreted ageing factors",
+   "features": 36,
+   "n": 60,
+   "days": [
+    0,
+    14
+   ],
+   "evidence": "paper"
+  }
+ ]
+}

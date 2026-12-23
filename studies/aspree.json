@@ -1,0 +1,236 @@
+{
+ "id": "aspree",
+ "name": "ASPREE, Aspirin in Reducing Events in the Elderly, with its extension",
+ "short": "ASPREE",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 19114,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6426126/",
+ "summary": "19,114 healthy older adults in Australia and the United States were given daily low-dose aspirin or placebo for a median of 4.7 years, and most were then followed further.",
+ "oversight": "approved",
+ "approval": "Monash University Human Research Ethics Committee, 2006/745MC, and each site",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 9525,
+    "gives": [
+     "aspirin 100 mg"
+    ]
+   },
+   {
+    "n": 9589,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Genotyping with imputation",
+   "features": 500000,
+   "n": 12031,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11805692/"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Blood DNA methylation, EPIC array",
+   "features": 850000,
+   "n": 560,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11212488/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Alzheimer markers in plasma: pTau181, NfL, GFAP and two amyloids",
+   "features": 5,
+   "n": 11868,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12183983/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma lipids, mass spectrometry",
+   "features": 724,
+   "n": 3495,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12269576/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Kidney function in blood and urine, yearly",
+   "features": 2,
+   "n": 9434,
+   "days": {
+    "every": 365,
+    "for": 1460,
+    "from": 0
+   },
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805017/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Hearing tests",
+   "features": 2,
+   "n": 279,
+   "days": [
+    0,
+    548,
+    1095
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11273233/"
+  },
+  {
+   "system": "body",
+   "assay": "Grip strength and walking speed",
+   "features": 2,
+   "n": 19114,
+   "days": [
+    0,
+    730,
+    1460
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479048/"
+  },
+  {
+   "system": "brain",
+   "assay": "Brain MRI, white matter damage",
+   "features": 3,
+   "n": 610,
+   "days": [
+    0,
+    1095
+   ],
+   "evidence": "abstract",
+   "source": "https://pubmed.ncbi.nlm.nih.gov/41698380/"
+  },
+  {
+   "system": "brain",
+   "assay": "Hearing responses of the brain, EEG",
+   "features": 4,
+   "n": 124,
+   "days": [
+    0,
+    548,
+    1095,
+    1460,
+    1825
+   ],
+   "evidence": "abstract",
+   "source": "https://pubmed.ncbi.nlm.nih.gov/41954898/"
+  },
+  {
+   "system": "cognition",
+   "assay": "Four tests: global, memory, speed and fluency",
+   "features": 4,
+   "n": 19114,
+   "days": [
+    0,
+    365,
+    1095,
+    1460
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12423393/"
+  },
+  {
+   "system": "cognition",
+   "assay": "Four tests, continued into the extension",
+   "features": 4,
+   "n": 15633,
+   "days": [
+    0,
+    365,
+    1095,
+    1460,
+    1825,
+    2190,
+    2555,
+    2920,
+    3285
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12551462/"
+  },
+  {
+   "system": "mood",
+   "assay": "Depression scale, CES-D-10, yearly",
+   "features": 1,
+   "n": 19114,
+   "days": {
+    "every": 365,
+    "for": 1460,
+    "from": 0
+   },
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12602314/"
+  },
+  {
+   "system": "appearance",
+   "assay": "Eye photographs, retinal vessel width",
+   "features": 2,
+   "n": 3540,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12423393/"
+  },
+  {
+   "system": "appearance",
+   "assay": "Eye photographs, retinal vessel width, repeated",
+   "features": 2,
+   "n": 610,
+   "days": [
+    0,
+    1095
+   ],
+   "evidence": "abstract",
+   "source": "https://pubmed.ncbi.nlm.nih.gov/41698380/"
+  },
+  {
+   "system": "daily",
+   "assay": "Home sleep study, one night",
+   "features": 2,
+   "n": 1288,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831622/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Diet questionnaire, two diet scores",
+   "features": 2,
+   "n": 7220,
+   "days": [
+    1095
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13736683/"
+  }
+ ],
+ "notes": "Randomised, double blind, stopped at a median of 4.7 years; the extension (median 4.3 more years) was observational. Biobank assays were done in Australian participants only and at the first sample, so they show the state before or near the start of treatment and not the effect of aspirin; first samples could be taken up to 12 months after joining. Lipids are a case-cohort of 3,495 people enriched for dementia, and 724 is the number of lipids shared with another study; the day is assumed to be baseline. Estimates: everyone enrolled is used for walking, grip, cognition and mood, although fewer attended later; the last trial visits are placed at year 4; the extension visits are placed yearly to year 9 for its 15,633 people; and kidney tests are counted for the 9,434 people of the paper that reports them. The hearing-response substudy enrolled after randomisation and its last two visits were after the trial. Not credited: targeted sequencing for blood-cell mutations in 9,434 people (the number of genes was not found), and Olink proteins (1,801) in a colorectal cancer case-control study, because the number of ASPREE people is not in the abstract. Three-year blood samples exist from 10,617 people."
+}

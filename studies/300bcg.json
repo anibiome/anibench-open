@@ -1,0 +1,136 @@
+{
+ "id": "300bcg",
+ "name": "300BCG, BCG vaccination cohort (Human Functional Genomics Project)",
+ "short": "300BCG",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 325,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7524503/",
+ "summary": "About 325 healthy Dutch adults received BCG vaccine and gave blood before, 2 weeks and 3 months after.",
+ "oversight": "approved",
+ "approval": "Arnhem-Nijmegen Medical Ethical Committee, NL58553.091.16",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": false,
+  "arms": [
+   {
+    "n": 325,
+    "gives": [
+     "BCG vaccine"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Genotyping array with imputation",
+   "features": 500000,
+   "n": 284,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC12239379",
+   "n_source": "estimate"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Whole-blood methylation array (EPIC)",
+   "features": 751564,
+   "n": 284,
+   "days": [
+    0,
+    14,
+    90
+   ],
+   "evidence": "paper",
+   "source": "PMC12239379"
+  },
+  {
+   "system": "immune",
+   "assay": "Circulating inflammatory proteins (Olink)",
+   "features": 73,
+   "n": 277,
+   "days": [
+    0,
+    14,
+    90
+   ],
+   "evidence": "paper",
+   "source": "PMC7524503"
+  },
+  {
+   "system": "immune",
+   "assay": "Stimulated cytokine and lactate production",
+   "features": 30,
+   "n": 275,
+   "days": [
+    0,
+    14,
+    90
+   ],
+   "evidence": "paper",
+   "source": "PMC7524503"
+  },
+  {
+   "system": "immune",
+   "assay": "Whole-blood immune cell counts",
+   "features": 19,
+   "n": 302,
+   "days": [
+    0,
+    14,
+    90
+   ],
+   "evidence": "paper",
+   "source": "PMC7524503",
+   "n_source": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Flow-injection TOF mass spectrometry",
+   "features": 1373,
+   "n": 303,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC9499240"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun metagenomes",
+   "features": 345,
+   "n": 321,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC8456614"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Chromatin accessibility (ATAC-seq)",
+   "features": 100000,
+   "n": 323,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Testosterone and adipokines",
+   "features": 4,
+   "n": 303,
+   "days": [
+    0
+   ],
+   "evidence": "estimate"
+  }
+ ],
+ "notes": "Single arm: everyone was vaccinated and there was no placebo group. Papers give 303, 307, 321, 323 or 325 people for the same cohort. Metabolites and stool were taken only before vaccination, so they cannot show a response. Inflammatory proteins fell from 301 people at baseline to 292 at 2 weeks and 277 at 3 months; the smallest is used. Whether cell counts have 302 people at later visits was not found. Chromatin accessibility (ATAC-seq, 323 people per the abstract of Moorlag 2024) is counted, but the number of regions could not be read; 100,000 is our assumption. The people and panel size for testosterone and adipokines are also our estimate."
+}

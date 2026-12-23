@@ -1,0 +1,79 @@
+{
+ "id": "fast-7day",
+ "name": "Seven-day complete fast with daily plasma proteomics",
+ "short": "7-day fast",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 12,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7617311/",
+ "summary": "12 healthy adults took only water for seven days, with blood proteins measured before, daily during, and three days after the fast.",
+ "oversight": "approved",
+ "approval": "Norwegian School of Sport Sciences local ethics committee, #15-220817",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": false,
+  "arms": [
+   {
+    "n": 12,
+    "gives": [
+     "7-day water-only fast"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "proteome",
+   "assay": "Olink Explore 3072",
+   "features": 2923,
+   "n": 12,
+   "days": [
+    -2,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "DXA scan and body weight",
+   "features": 4,
+   "n": 12,
+   "days": [
+    -4,
+    -1,
+    7,
+    10
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Glucose, insulin, fatty acids, ketones, lipids, liver enzymes, thyroid hormones",
+   "features": 10,
+   "n": 12,
+   "days": [
+    -2,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10
+   ],
+   "evidence": "estimate"
+  }
+ ],
+ "notes": "Single arm, no control group. Blood was drawn two days before, each day under study, and after three days of eating. The exact daily list is my reading: ten draws in 12 people would be 120 samples and 117 were run. Two people were excluded from some protein panels as outliers. Body features (weight, fat, lean, bone) and clinical features (four single analytes plus lipid, liver and thyroid groups, taken as a minimum of 10) are counted from the named tests, not printed totals; whether every clinical test was run every day is not stated. A separate 13-person fasting study by an overlapping team is a different cohort and is not included."
+}

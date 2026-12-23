@@ -1,0 +1,100 @@
+{
+ "id": "direct",
+ "name": "DiRECT, diabetes remission",
+ "short": "DiRECT",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 298,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709482/",
+ "summary": "Adults with recent type 2 diabetes followed a low-calorie weight programme or usual care, with blood read before and after one year.",
+ "oversight": "approved",
+ "approval": "West 3 Ethics Committee, January 2014, 13/WS/0314",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 149,
+    "gives": [
+     "weight-management programme"
+    ]
+   },
+   {
+    "n": 149,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "proteome",
+   "assay": "SomaScan",
+   "features": 4601,
+   "n": 262,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC10686974, PMC10628468"
+  },
+  {
+   "system": "proteome",
+   "assay": "Olink Target 96 Oncology II",
+   "features": 92,
+   "n": 260,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC10844806"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Metabolon untargeted",
+   "features": 1254,
+   "n": 261,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Nightingale NMR",
+   "features": 225,
+   "n": 258,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Glucose, HbA1c, cholesterol, HDL, triglycerides",
+   "features": 5,
+   "n": 261,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Weight and BMI",
+   "features": 2,
+   "n": 261,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "estimate"
+  }
+ ],
+ "notes": "Doctors' practices were randomised, not single people, so the trial carries less information than its head count suggests. 298 is the group analysed in the main trial, 149 on each side. The programme also stopped diabetes and blood-pressure drugs at the start, so its effect includes that. Four papers measured slightly different sets of the same people. The SomaScan panel size and head count come from two different papers with different quality checks. Blood tests and weight were taken at both visits, but the papers we read do not print how many people have them at one year. Trial visits at two years are left out because no assay here used them."
+}

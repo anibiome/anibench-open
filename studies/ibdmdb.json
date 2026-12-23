@@ -1,0 +1,244 @@
+{
+ "id": "ibdmdb",
+ "name": "Integrative Human Microbiome Project, Inflammatory Bowel Disease Multi-omics Database (IBDMDB)",
+ "short": "iHMP IBDMDB",
+ "status": "completed",
+ "group": "cohort",
+ "organism": "human",
+ "n": 132,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6650278/",
+ "summary": "132 people with Crohn's disease, ulcerative colitis or neither were followed for one year with stool every two weeks and blood about every three months, with nobody assigned a treatment.",
+ "oversight": "approved",
+ "approval": "Partners Data Coordination IRB 2013P002215; MGH 2004P001067 and 2014P001115; Emory IRB00071468; and the other sites",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Host exome sequencing",
+   "features": 60000,
+   "n": 92,
+   "days": [
+    0
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Bisulfite sequencing of biopsies and blood (RRBS)",
+   "features": 850000,
+   "n": 94,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Gut biopsy RNA-seq",
+   "features": 20000,
+   "n": 90,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Stool metabolites, LC-MS",
+   "features": 548,
+   "n": 106,
+   "days": [
+    0,
+    56,
+    112,
+    182,
+    252
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun metagenomics",
+   "features": 1000,
+   "n": 130,
+   "days": [
+    0,
+    28,
+    56,
+    84,
+    112,
+    140,
+    168,
+    196,
+    224,
+    252,
+    280,
+    308
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool metatranscriptomics",
+   "features": 1000,
+   "n": 106,
+   "days": [
+    0,
+    56,
+    112,
+    168,
+    224,
+    280,
+    336
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool metaproteome",
+   "features": 11284,
+   "n": 89,
+   "days": [
+    0,
+    56,
+    112,
+    182,
+    252
+   ],
+   "evidence": "web",
+   "source": "https://ibdmdb.org/"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool viromics",
+   "features": 100,
+   "n": 105,
+   "days": [
+    0,
+    56,
+    112,
+    168,
+    224,
+    280
+   ],
+   "evidence": "estimate",
+   "n_source": "estimate"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Gut biopsy 16S",
+   "features": 300,
+   "n": 79,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "immune",
+   "assay": "Antibody titres: ANCA, ASCA, OmpC, CBir1",
+   "features": 5,
+   "n": 61,
+   "days": [
+    0,
+    168
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "immune",
+   "assay": "Faecal calprotectin",
+   "features": 1,
+   "n": 98,
+   "days": [
+    0,
+    56,
+    112,
+    168,
+    224,
+    280
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "C-reactive protein and sedimentation rate",
+   "features": 2,
+   "n": 74,
+   "days": [
+    0,
+    168,
+    336
+   ],
+   "evidence": "web",
+   "source": "https://ibdmdb.org/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Disease activity score (HBI or SCCAI)",
+   "features": 1,
+   "n": 103,
+   "days": [
+    0,
+    36,
+    72,
+    108,
+    144,
+    180,
+    216,
+    252,
+    288,
+    324
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Height, weight and body mass index",
+   "features": 3,
+   "n": 82,
+   "days": [
+    0
+   ],
+   "evidence": "web",
+   "source": "https://ibdmdb.org/"
+  },
+  {
+   "system": "mood",
+   "assay": "Depression, anxiety and sleep questions",
+   "features": 3,
+   "n": 73,
+   "days": [
+    0
+   ],
+   "evidence": "web",
+   "source": "https://ibdmdb.org/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Diet recall and medicines, with each stool sample",
+   "features": 21,
+   "n": 130,
+   "days": [
+    0,
+    26,
+    52,
+    78,
+    104,
+    130,
+    156,
+    182,
+    208,
+    234,
+    260,
+    286,
+    312,
+    338
+   ],
+   "evidence": "web",
+   "source": "https://ibdmdb.org/"
+  }
+ ],
+ "notes": "An observational cohort. Stool was mailed every two weeks for up to 24 time points, but not every sample was run on every assay, so each schedule is the average number of samples per person (samples divided by people), spread over the year. Biopsies were taken once, at baseline. Layers marked web use people counted in the study's public sample table (release 2018-08-20) because the paper prints samples but not people: metaproteome 450 samples in 89 people, viromes 703 in 105, CRP and ESR 74, body size 82, diet recall 130, mood 73. The 11,284 stool proteins are the rows of the public protein table. Not printed and therefore estimates: exome size (60,000, as on the iPOP card), methylation sites (array convention, 850,000), metatranscriptome and virome sizes. RRBS was run on 221 biopsies and 228 blood samples; 94 people is the public table and one visit is credited. The pilot stool 16S (36 people) and the baseline food and environment questionnaires are covered by larger layers of the same system. No glycan, brain, cognition, appearance or wearable data were found."
+}

@@ -1,0 +1,64 @@
+{
+ "id": "tame",
+ "name": "TAME: metformin and ageing",
+ "short": "TAME",
+ "status": "planned",
+ "group": "landmark",
+ "organism": "human",
+ "n": 3000,
+ "url": "https://www.afar.org/tame-trial",
+ "summary": "A proposal to test metformin against age-related disease in 3,000 adults for six years.",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 1500,
+    "gives": [
+     "metformin"
+    ]
+   },
+   {
+    "n": 1500,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "clinical",
+   "assay": "Blood tests and ageing biomarkers",
+   "features": 30,
+   "n": 3000,
+   "days": {
+    "every": 365,
+    "for": 2190,
+    "from": 0
+   },
+   "evidence": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Mobility",
+   "features": 5,
+   "n": 3000,
+   "days": {
+    "every": 365,
+    "for": 2190,
+    "from": 0
+   },
+   "evidence": "estimate"
+  },
+  {
+   "system": "cognition",
+   "assay": "Cognitive screen",
+   "features": 2,
+   "n": 3000,
+   "days": {
+    "every": 365,
+    "for": 2190,
+    "from": 0
+   },
+   "evidence": "estimate"
+  }
+ ]
+}

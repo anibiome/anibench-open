@@ -1,0 +1,279 @@
+{
+ "id": "vegan-keto",
+ "name": "Vegan versus ketogenic diet (Link 2024)",
+ "short": "Vegan vs ketogenic",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 20,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878979/",
+ "summary": "20 adults lived on a hospital ward and ate a vegan, low-fat diet and an animal-based ketogenic diet for 2 weeks each, in random order.",
+ "oversight": "approved",
+ "approval": "Institutional Review Board of the National Institute of Diabetes and Digestive and Kidney Diseases; no number printed (NCT03878108)",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "crossover": true,
+  "arms": [
+   {
+    "n": 20,
+    "gives": [
+     "vegan low-fat diet"
+    ]
+   },
+   {
+    "n": 20,
+    "gives": [
+     "ketogenic diet"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "immune",
+   "assay": "Spectral flow cytometry of blood cells",
+   "features": 26,
+   "n": 7,
+   "days": [
+    0,
+    14,
+    28
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Whole-blood RNA-seq",
+   "features": 20000,
+   "n": 6,
+   "days": [
+    0,
+    14,
+    28
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "proteome",
+   "assay": "SomaScan",
+   "features": 1306,
+   "n": 20,
+   "days": [
+    0,
+    14,
+    28
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma metabolites",
+   "features": 678,
+   "n": 20,
+   "days": [
+    0,
+    14,
+    28
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "24-hour urine metabolites",
+   "features": 970,
+   "n": 20,
+   "days": [
+    14,
+    28
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun metagenomics",
+   "features": 1000,
+   "n": 10,
+   "days": [
+    0,
+    14,
+    28
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Fasting blood tests",
+   "features": 41,
+   "n": 20,
+   "days": [
+    0,
+    14,
+    28
+   ],
+   "evidence": "paper",
+   "source": "https://osf.io/preprints/nutrixiv/rdjfb",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Gut hormones and leptin",
+   "features": 6,
+   "n": 20,
+   "days": [
+    14,
+    28
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11357890/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Glucose tolerance test",
+   "features": 5,
+   "n": 20,
+   "days": [
+    14,
+    28
+   ],
+   "evidence": "paper",
+   "source": "https://osf.io/preprints/nutrixiv/rdjfb",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Liquid meal test",
+   "features": 6,
+   "n": 20,
+   "days": [
+    14,
+    28
+   ],
+   "evidence": "paper",
+   "source": "https://osf.io/preprints/nutrixiv/rdjfb",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Weight and body composition, DXA",
+   "features": 3,
+   "n": 20,
+   "days": [
+    0,
+    7,
+    14,
+    21,
+    28
+   ],
+   "evidence": "paper",
+   "source": "https://osf.io/preprints/nutrixiv/rdjfb",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Liver fat, MR spectroscopy",
+   "features": 1,
+   "n": 16,
+   "days": [
+    0,
+    14,
+    28
+   ],
+   "evidence": "paper",
+   "source": "https://osf.io/preprints/nutrixiv/rdjfb"
+  },
+  {
+   "system": "body",
+   "assay": "Respiratory chamber",
+   "features": 5,
+   "n": 20,
+   "days": [
+    7,
+    14,
+    21,
+    28
+   ],
+   "evidence": "paper",
+   "source": "https://osf.io/preprints/nutrixiv/rdjfb",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Blood pressure and pulse",
+   "features": 3,
+   "n": 20,
+   "days": {
+    "every": 1,
+    "for": 28,
+    "from": 0
+   },
+   "evidence": "paper",
+   "source": "https://osf.io/preprints/nutrixiv/rdjfb",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Sweet and salt taste tests",
+   "features": 4,
+   "n": 18,
+   "days": [
+    13,
+    27
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219350/"
+  },
+  {
+   "system": "daily",
+   "assay": "Continuous glucose monitor and accelerometer",
+   "features": 3,
+   "n": 20,
+   "days": {
+    "every": 1,
+    "for": 28,
+    "from": 0
+   },
+   "evidence": "paper",
+   "source": "https://osf.io/preprints/nutrixiv/rdjfb"
+  },
+  {
+   "system": "daily",
+   "assay": "Finger-prick ketones",
+   "features": 1,
+   "n": 15,
+   "days": {
+    "every": 1,
+    "for": 28,
+    "from": 0
+   },
+   "evidence": "paper",
+   "source": "https://osf.io/preprints/nutrixiv/rdjfb"
+  },
+  {
+   "system": "exposure",
+   "assay": "Weighed food intake",
+   "features": 7,
+   "n": 20,
+   "days": {
+    "every": 1,
+    "for": 28,
+    "from": 0
+   },
+   "evidence": "estimate",
+   "source": "https://osf.io/preprints/nutrixiv/rdjfb"
+  },
+  {
+   "system": "mood",
+   "assay": "Appetite scales",
+   "features": 4,
+   "n": 20,
+   "days": [
+    14,
+    28
+   ],
+   "evidence": "estimate",
+   "source": "https://osf.io/preprints/nutrixiv/rdjfb"
+  }
+ ],
+ "notes": "Each person had both diets with no washout, so effects may carry over. The molecular paper is Link 2024; ward measurements come from the parent trial (Hall 2021, Nature Medicine, 10.1038/s41591-020-01209-1), which is closed and was read as its public preprint. That preprint prints a different registry number, NCT03407053, in its ethics sentence. The immune layer counts the 26 antibodies listed, because the number of cell populations is not printed. RNA-seq and shotgun panel sizes follow the convention. Plasma metabolites are the 678 compared with baseline (the results text says 676); 859 were compared between diets. Stool was collected on days that varied, and two samples were left out. Fasting blood tests are the rows of the parent trial's table, some of them calculated; the registry shows fewer people for CRP. People are printed for the whole ward study, not per test, except liver fat (16) and ketones (15). Chamber, meal, glucose and taste tests are placed at the nearest week. Food intake is counted as 7 nutrients, as for Hall 2019. Appetite was asked on 3 days in the second week of each diet and sits under mood because no system fits it better; meal pleasantness ratings are not credited."
+}

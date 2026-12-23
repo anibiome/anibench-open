@@ -1,0 +1,357 @@
+{
+ "id": "myconnectome",
+ "name": "MyConnectome: one brain over 18 months",
+ "short": "MyConnectome",
+ "status": "completed",
+ "group": "cohort",
+ "organism": "human",
+ "n": 1,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4682164/",
+ "summary": "One scientist scanned his own brain 104 times over 18 months and tracked his blood, food, sleep and mood.",
+ "oversight": "self-run",
+ "approval": "The University of Texas decided that ethics approval was not needed; the 2015 scans at Washington University had approval",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Genotyping array",
+   "features": 996000,
+   "n": 1,
+   "days": [
+    27
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "genome",
+   "assay": "Exome",
+   "features": 60000,
+   "n": 1,
+   "days": [
+    27
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood-cell RNA-seq",
+   "features": 13072,
+   "n": 1,
+   "days": {
+    "every": 11,
+    "for": 505,
+    "from": 27
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Untargeted serum metabolites",
+   "features": 258,
+   "n": 1,
+   "days": {
+    "every": 11,
+    "for": 505,
+    "from": 27
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "brain",
+   "assay": "Resting-state connectivity, fMRI",
+   "features": 630,
+   "n": 1,
+   "days": [
+    0,
+    6,
+    13,
+    19,
+    26,
+    32,
+    38,
+    45,
+    51,
+    58,
+    64,
+    71,
+    77,
+    83,
+    90,
+    96,
+    103,
+    109,
+    115,
+    122,
+    128,
+    135,
+    141,
+    147,
+    154,
+    160,
+    167,
+    173,
+    179,
+    186,
+    192,
+    199,
+    205,
+    212,
+    218,
+    224,
+    231,
+    237,
+    244,
+    250,
+    256,
+    263,
+    269,
+    276,
+    282,
+    288,
+    295,
+    301,
+    308,
+    314,
+    320,
+    327,
+    333,
+    340,
+    346,
+    353,
+    359,
+    365,
+    372,
+    378,
+    385,
+    391,
+    397,
+    404,
+    410,
+    417,
+    423,
+    429,
+    436,
+    442,
+    449,
+    455,
+    461,
+    468,
+    474,
+    481,
+    487,
+    494,
+    500,
+    506,
+    513,
+    519,
+    526,
+    532,
+    920
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "brain",
+   "assay": "Task fMRI: memory, stopping, objects, language, vision, breath-holding",
+   "features": 630,
+   "n": 1,
+   "days": {
+    "every": 14,
+    "for": 532,
+    "from": 0
+   },
+   "evidence": "estimate"
+  },
+  {
+   "system": "brain",
+   "assay": "Brain structure, T1 and T2 MRI",
+   "features": 68,
+   "n": 1,
+   "days": [
+    0,
+    21,
+    42,
+    63,
+    84,
+    105,
+    126,
+    147,
+    168,
+    189,
+    217,
+    405
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "brain",
+   "assay": "Diffusion MRI, wiring between regions",
+   "features": 630,
+   "n": 1,
+   "days": [
+    0,
+    16,
+    31,
+    47,
+    62,
+    78,
+    93,
+    109,
+    124,
+    140,
+    155,
+    162,
+    190,
+    217,
+    962
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "cognition",
+   "assay": "Performance on tasks in the scanner",
+   "features": 4,
+   "n": 1,
+   "days": {
+    "every": 35,
+    "for": 525,
+    "from": 0
+   },
+   "evidence": "estimate"
+  },
+  {
+   "system": "mood",
+   "assay": "Mood words after each scan (PANAS-X)",
+   "features": 60,
+   "n": 1,
+   "days": {
+    "every": 5,
+    "for": 530,
+    "from": 0
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "mood",
+   "assay": "Daily sleep quality, soreness, stress and gut ratings",
+   "features": 4,
+   "n": 1,
+   "days": {
+    "every": 1,
+    "for": 532,
+    "from": 0
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "First check-up: metabolic panel, blood count, thyroid, ESR, lipids",
+   "features": 35,
+   "n": 1,
+   "days": [
+    0
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Monthly blood count, metabolic panel at times",
+   "features": 15,
+   "n": 1,
+   "days": {
+    "every": 30,
+    "for": 505,
+    "from": 27
+   },
+   "evidence": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure and pulse",
+   "features": 3,
+   "n": 1,
+   "days": {
+    "every": 1,
+    "for": 532,
+    "from": 0
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Naked weight and body fat",
+   "features": 2,
+   "n": 1,
+   "days": {
+    "every": 1,
+    "for": 532,
+    "from": 0
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Hearing tests",
+   "features": 6,
+   "n": 1,
+   "days": [
+    21,
+    22,
+    24,
+    162,
+    218,
+    540
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "appearance",
+   "assay": "Daily rating of psoriasis",
+   "features": 1,
+   "n": 1,
+   "days": {
+    "every": 1,
+    "for": 532,
+    "from": 0
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "daily",
+   "assay": "Sleep monitor, nights before scans",
+   "features": 5,
+   "n": 1,
+   "days": {
+    "every": 5,
+    "for": 530,
+    "from": 0
+   },
+   "evidence": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food, alcohol, exercise and time outdoors diary",
+   "features": 20,
+   "n": 1,
+   "days": {
+    "every": 1,
+    "for": 532,
+    "from": 0
+   },
+   "evidence": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Weather",
+   "features": 3,
+   "n": 1,
+   "days": {
+    "every": 1,
+    "for": 532,
+    "from": 0
+   },
+   "evidence": "paper"
+  }
+ ],
+ "notes": "One person who studied himself. No treatment was assigned; he fasted and skipped caffeine before the Tuesday scans and not before the Thursday scans. Day 0 is 25 September 2012 and regular work ended on day 532. A long resting scan on day 920 and a diffusion scan on day 962 came later. Scanning stopped from 6 March to 30 April 2013 because of a hearing worry. The schedules here are spread evenly over the study, with the number of usable sessions printed in the paper: 84 resting, 15 diffusion, 10 T1, 11 T2 and 48 blood draws. Real days are in the public data. Brain scans count the 630 regions the paper used. The six tasks were each run 1 to 15 times, and breath-holding 18 times. Not printed, so estimated: the exome size (same as our other exome cards), 68 brain structure regions, number of clinical tests, sleep measures, hearing measures and food items. Only 106 of the 258 blood compounds have a known name. Some nights have no sleep data."
+}

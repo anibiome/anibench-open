@@ -1,0 +1,174 @@
+{
+ "id": "masld-hiit",
+ "name": "Deep phenotyping of patients with MASLD upon high-intensity interval training",
+ "short": "MASLD HIIT",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 15,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11883402/",
+ "summary": "15 adults with fatty liver disease did 12 weeks of interval training with biopsies and omics before and after, next to 22 untrained patients from a separate Finnish study.",
+ "oversight": "approved",
+ "approval": "Medical Ethics Committee of Amsterdam UMC, location AMC (7/2019)",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": false,
+  "arms": [
+   {
+    "n": 15,
+    "gives": [
+     "high-intensity interval training"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "transcriptome",
+   "assay": "Muscle biopsy RNA-seq",
+   "features": 20000,
+   "n": 14,
+   "days": [
+    0,
+    84
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11883402/"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Fat biopsy RNA-seq",
+   "features": 20000,
+   "n": 15,
+   "days": [
+    0,
+    84
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11883402/"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Liver biopsy RNA-seq",
+   "features": 20000,
+   "n": 13,
+   "days": [
+    0,
+    84
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11883402/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Untargeted plasma metabolites",
+   "features": 250,
+   "n": 14,
+   "days": [
+    0,
+    84
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11883402/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Untargeted stool metabolites",
+   "features": 250,
+   "n": 15,
+   "days": [
+    0,
+    84
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11883402/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Untargeted urine metabolites",
+   "features": 250,
+   "n": 15,
+   "days": [
+    0,
+    84
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11883402/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Untargeted fat-tissue metabolites",
+   "features": 250,
+   "n": 14,
+   "days": [
+    0,
+    84
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11883402/"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun metagenomics",
+   "features": 1000,
+   "n": 15,
+   "days": [
+    0,
+    42,
+    84
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11883402/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Liver biopsy scores: steatosis, inflammation, ballooning, fibrosis",
+   "features": 4,
+   "n": 14,
+   "days": [
+    0,
+    84
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11883402/"
+  },
+  {
+   "system": "body",
+   "assay": "Peak oxygen uptake, power and liver fat by MRI",
+   "features": 3,
+   "n": 15,
+   "days": [
+    0,
+    84
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11883402/"
+  },
+  {
+   "system": "body",
+   "assay": "Liver scans: elastography, spectroscopy, stiffness and visceral fat",
+   "features": 5,
+   "n": 15,
+   "days": [
+    0,
+    84
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11883402/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food diary",
+   "features": 2,
+   "n": 15,
+   "days": [
+    0,
+    84
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11883402/"
+  }
+ ],
+ "notes": "Not randomised and without a control group. The paper compares the 15 trained patients with 22 untrained patients of another study in Kuopio, Finland. Those 22 belong to that study, so this card holds the 15. All omics and biopsies were done in the 15 trained patients only. Estimates: the number of metabolites is not printed in the main text, and 250 is the convention used for untyped metabolite panels in this project; 20,000 genes and 1,000 species are the conventions; the stool midpoint is placed at day 42; diet is counted as energy intake and macronutrients. One person declined the second liver biopsy, so histology is counted in 14 although the table prints 15."
+}

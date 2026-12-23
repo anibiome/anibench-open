@@ -1,0 +1,146 @@
+{
+ "id": "arivale",
+ "name": "Arivale scientific wellness programme",
+ "short": "Arivale",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 6223,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10115644/",
+ "summary": "6,223 paying members of a US wellness programme had genomes, blood tests, proteins, metabolites and stool measured in overlapping subsets, with blood repeated about every six months.",
+ "oversight": "approved",
+ "approval": "Western Institutional Review Board, study numbers 20170658 (Institute for Systems Biology) and 1178906 (Arivale)",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Whole genome",
+   "features": 5000000,
+   "n": 2845,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC6853785"
+  },
+  {
+   "system": "proteome",
+   "assay": "Olink panels",
+   "features": 274,
+   "n": 1277,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC10115644"
+  },
+  {
+   "system": "proteome",
+   "assay": "Olink panels, repeat subset",
+   "features": 274,
+   "n": 608,
+   "days": [
+    0,
+    180
+   ],
+   "evidence": "paper",
+   "source": "PMC10115644"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Metabolon",
+   "features": 766,
+   "n": 1277,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC10115644"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Metabolon, repeat subset",
+   "features": 766,
+   "n": 608,
+   "days": [
+    0,
+    180
+   ],
+   "evidence": "paper",
+   "source": "PMC10115644"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood tests",
+   "features": 71,
+   "n": 3549,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "Wilmanski 2021, PMC10115644",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood tests, repeat subset",
+   "features": 71,
+   "n": 608,
+   "days": [
+    0,
+    180
+   ],
+   "evidence": "paper",
+   "source": "PMC10115644"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool 16S",
+   "features": 300,
+   "n": 3653,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "Wilmanski 2021"
+  },
+  {
+   "system": "body",
+   "assay": "Weight, BMI and waist",
+   "features": 3,
+   "n": 2355,
+   "days": [
+    0,
+    180
+   ],
+   "evidence": "paper",
+   "source": "PMC6497671",
+   "n_source": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Diet and lifestyle questionnaire",
+   "features": 8,
+   "n": 3653,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "Wilmanski 2021",
+   "n_source": "estimate"
+  },
+  {
+   "system": "daily",
+   "assay": "Fitbit activity and sleep",
+   "features": 3,
+   "n": 1277,
+   "days": {
+    "every": 1,
+    "for": 180,
+    "from": 0
+   },
+   "evidence": "estimate"
+  }
+ ],
+ "notes": "No design is given: members chose to join and all received the same kind of personal telephone coaching, so there is no assigned treatment or comparison group. A reader could instead treat it as one uncontrolled coached group. Subsets differ by paper: 3,558 people in Earls 2019 (2,205 with two or more blood draws, 190 days apart on average), 3,653 with stool, 1,277 with proteins, metabolites and blood tests from one draw, 608 with repeats within 18 months. The repeat day of 180 is the planned six-monthly schedule; real dates varied and some people had three or more draws. Repeat days therefore understate visits for some and overstate regularity for others. Repeat subset n is people with repeats of omics as a group; per-platform repeat counts were not found. Fitbit activity was collected but no number of people was found; we assume the 1,277 of the main subset. Stool uses the 16S default of 300; one subset paper reports 394 species-level taxa. Questionnaire features (fruit, vegetables, grains, sweets, alcohol, tobacco, medication, sleep) are my count."
+}

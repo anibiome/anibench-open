@@ -1,0 +1,167 @@
+{
+ "id": "hpop",
+ "name": "Stanford hPOP",
+ "short": "hPOP",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 322,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13317443/",
+ "summary": "322 healthy people of three ancestries, profiled across continents. Mostly one visit.",
+ "episodes": [
+  {
+   "what": "37 people sampled again",
+   "n": 37,
+   "days": [
+    0,
+    365
+   ],
+   "systems": [
+    "transcriptome",
+    "proteome",
+    "metabolome",
+    "glycome",
+    "microbiome",
+    "immune",
+    "clinical"
+   ]
+  }
+ ],
+ "oversight": "approved",
+ "approval": "Stanford IRB 34563 and approved protocols at the other sites",
+ "publication": "peer-reviewed",
+ "notes": "The paper prints 322 people and 378 samples, not people per assay, so people per assay are our reading. 358 antibody readings were measured; the array was built from 37 microbial antigens, so many of the 358 are closely related. 37 people were sampled again at a later congress. The interval is not printed. The congresses were yearly from 2016 to 2019, so one year is our reading, and it is credited as one repeat. The eight metals are sodium, magnesium, potassium, calcium, copper, zinc, iron and selenium. The metabolite count includes plasma, lipids and urine. Body mass index comes from the four printed weight groups, which add up to 321.",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Whole genome",
+   "features": 5000000,
+   "n": 317,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "RNA-seq",
+   "features": 16305,
+   "n": 317,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "proteome",
+   "assay": "Olink and targeted proteins",
+   "features": 203,
+   "n": 322,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "proteome",
+   "assay": "Stool proteins, mass spectrometry",
+   "features": 198,
+   "n": 317,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Metabolites and lipids",
+   "features": 1627,
+   "n": 322,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "glycome",
+   "assay": "Lectin array",
+   "features": 93,
+   "n": 322,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool 16S",
+   "features": 160,
+   "n": 317,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "immune",
+   "assay": "Antibodies against microbes",
+   "features": 358,
+   "n": 322,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Clinical markers and hormones",
+   "features": 58,
+   "n": 322,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Metals and minerals in plasma",
+   "features": 8,
+   "n": 322,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food survey",
+   "features": 23,
+   "n": 322,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Body mass index",
+   "features": 1,
+   "n": 321,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  }
+ ]
+}

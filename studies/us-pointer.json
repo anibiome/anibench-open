@@ -1,0 +1,259 @@
+{
+ "id": "us-pointer",
+ "name": "U.S. POINTER",
+ "short": "U.S. POINTER",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 2111,
+ "url": "https://doi.org/10.1001/jama.2025.12923",
+ "summary": "Two years of a structured lifestyle programme against a self-guided one, in 2,111 older adults at risk of memory loss.",
+ "oversight": "approved",
+ "approval": "Wake Forest University School of Medicine single IRB, IRB00052881",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 1056,
+    "gives": [
+     "structured lifestyle programme"
+    ]
+   },
+   {
+    "n": 1055,
+    "gives": [
+     "self-guided lifestyle programme"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "APOE genotype",
+   "features": 1,
+   "n": 2111,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10916955/"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun sequencing, microbiome substudy",
+   "features": 1000,
+   "n": 654,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13868632/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Glucose, HbA1c and lipids",
+   "features": 6,
+   "n": 1879,
+   "days": [
+    0,
+    183,
+    365,
+    548,
+    730
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10916955/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Metabolic panel and haemoglobin",
+   "features": 16,
+   "n": 1879,
+   "days": [
+    0,
+    730
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10916955/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood vessel and heart-rate control, neurovascular substudy",
+   "features": 12,
+   "n": 440,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11849405/"
+  },
+  {
+   "system": "body",
+   "assay": "Weight",
+   "features": 1,
+   "n": 1879,
+   "days": [
+    0,
+    183,
+    365,
+    548,
+    730
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10916955/"
+  },
+  {
+   "system": "body",
+   "assay": "Blood pressure, waist, 400 m walk and physical performance",
+   "features": 5,
+   "n": 1879,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10916955/"
+  },
+  {
+   "system": "brain",
+   "assay": "Brain MRI: volumes, white matter, blood flow and wiring",
+   "features": 68,
+   "n": 865,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13868125/"
+  },
+  {
+   "system": "brain",
+   "assay": "Amyloid and tau PET",
+   "features": 68,
+   "n": 983,
+   "days": [
+    0,
+    730
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13097035/"
+  },
+  {
+   "system": "cognition",
+   "assay": "Memory, executive function and speed tests, with digital clock, BrainHQ and MMSE",
+   "features": 10,
+   "n": 1879,
+   "days": [
+    0,
+    183,
+    365,
+    548,
+    730
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10916955/"
+  },
+  {
+   "system": "cognition",
+   "assay": "Cogstate, clinical dementia rating and everyday function",
+   "features": 10,
+   "n": 1879,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10916955/"
+  },
+  {
+   "system": "mood",
+   "assay": "Geriatric Depression Scale",
+   "features": 1,
+   "n": 1879,
+   "days": [
+    0,
+    183,
+    365,
+    548,
+    730
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10916955/"
+  },
+  {
+   "system": "mood",
+   "assay": "Quality of life, SF-36 and EQ-5D",
+   "features": 4,
+   "n": 1879,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13880487/"
+  },
+  {
+   "system": "daily",
+   "assay": "Sleep at home: wrist actigraphy and oximetry, sleep substudy",
+   "features": 5,
+   "n": 686,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://doi.org/10.1093/gerona/glag198"
+  },
+  {
+   "system": "daily",
+   "assay": "Fitbit activity, structured group only",
+   "features": 3,
+   "n": 1056,
+   "days": {
+    "every": 1,
+    "for": 730
+   },
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10916955/",
+   "arms": [
+    1
+   ]
+  },
+  {
+   "system": "exposure",
+   "assay": "Diet, activity, sitting, cognitive activity and sleep questionnaires",
+   "features": 5,
+   "n": 1879,
+   "days": [
+    0,
+    183,
+    365,
+    548,
+    730
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10916955/"
+  }
+ ],
+ "notes": "Both groups were active, so only the difference between the two programmes is tested. The JAMA paper is open only as an abstract; visits come from the design paper. For the main trial we use 1,879 people, 89% of 2,111, the share who completed year 2. The substudies are subsets: imaging 983 (865 with repeated MRI), sleep 686, stool 654, blood vessels 440 (the number in one report; the plan was about 500). For sleep, stool and blood vessels only baseline numbers are published, so only the first visit counts until more is reported. Metabolomics is planned in the same substudy and not yet reported, so it is not on the card. Brain features (68 regions of the usual FreeSurfer map), test counts, the metabolic panel (16) and the split of the quality-of-life scores are our reading. Fasting blood was also stored at 0, 12 and 24 months; we found no protein, RNA or methylation results and give no credit for them."
+}

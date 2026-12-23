@@ -1,0 +1,217 @@
+{
+ "id": "fefifo",
+ "name": "FeFiFo: high-fibre versus fermented foods",
+ "short": "FeFiFo fibre/ferments",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 36,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9020749/",
+ "summary": "36 healthy adults ate more fibre or more fermented foods for 10 weeks, with 4 further weeks of follow-up.",
+ "oversight": "approved",
+ "approval": "\"The study was approved annually by the Stanford University Human Subjects Committee\"; no number printed",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 18,
+    "gives": [
+     "high-fibre diet"
+    ]
+   },
+   {
+    "n": 18,
+    "gives": [
+     "fermented foods"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "microbiome",
+   "assay": "Stool 16S sequencing",
+   "features": 300,
+   "n": 36,
+   "days": [
+    -14,
+    0,
+    14,
+    28,
+    42,
+    56,
+    70,
+    84,
+    98
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun metagenomes",
+   "features": 1000,
+   "n": 36,
+   "days": [
+    -14,
+    0,
+    56,
+    70
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "proteome",
+   "assay": "Stool host proteins, mass spectrometry",
+   "features": 230,
+   "n": 27,
+   "days": [
+    -14,
+    0,
+    14,
+    56,
+    70
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Stool short-chain fatty acids",
+   "features": 8,
+   "n": 36,
+   "days": [
+    -14,
+    70
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "immune",
+   "assay": "Serum inflammation proteins, Olink",
+   "features": 67,
+   "n": 35,
+   "days": [
+    -21,
+    0,
+    42,
+    56,
+    70
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "immune",
+   "assay": "Blood cell types and resting signalling, CyTOF",
+   "features": 77,
+   "n": 36,
+   "days": [
+    -21,
+    0,
+    42,
+    56,
+    70
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "immune",
+   "assay": "Cell response to stimulation, phospho-flow",
+   "features": 208,
+   "n": 36,
+   "days": [
+    -21,
+    0,
+    56,
+    70
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood tests and blood pressure",
+   "features": 7,
+   "n": 36,
+   "days": [
+    -21,
+    70
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Waist circumference",
+   "features": 1,
+   "n": 36,
+   "days": [
+    -21,
+    70
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "mood",
+   "assay": "Stress, well-being, fatigue and global health questionnaires",
+   "features": 4,
+   "n": 36,
+   "days": [
+    -14,
+    70
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Three-day food logs, nutrient database",
+   "features": 170,
+   "n": 36,
+   "days": [
+    -14,
+    28,
+    70,
+    98
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Untargeted serum metabolomics, fermented group only",
+   "features": 250,
+   "n": 18,
+   "days": [
+    -14,
+    70
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "arms": [
+    2
+   ]
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool microbial proteins, mass spectrometry",
+   "features": 2157,
+   "n": 27,
+   "days": [
+    -14,
+    0,
+    14,
+    56,
+    70
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "cognition",
+   "assay": "Self-rated cognition questionnaire",
+   "features": 1,
+   "n": 36,
+   "days": [
+    0
+   ],
+   "evidence": "estimate"
+  }
+ ],
+ "notes": "No untreated group: the two diets are compared with each other. 37 people were randomised and 2 more chose the fibre arm; 3 were lost, and the arms here are the 18 and 18 analysed, so up to two people were not randomised. People per assay were counted in the authors' public data (github.com/SonnenburgLab/fiber-fermented-study), because Table S2 could not be opened. Visit codes were matched to weeks using the printed schedule and the authors' code. The metagenome paper reports only carbohydrate-active enzymes, not species; 34 of the 36 have more than one metagenome. Untargeted serum metabolomics was reported only for the fermented arm (at most 18 people, weeks -2 and 10), so it cannot compare the two diets. Its panel size is not printed; 250 is our assumption. A cognition questionnaire (self-rated) was used but its timing is not printed; we assume the start."
+}

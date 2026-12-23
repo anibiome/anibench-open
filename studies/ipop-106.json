@@ -1,0 +1,271 @@
+{
+ "id": "ipop-106",
+ "name": "iPOP host and microbiome study",
+ "short": "iPOP",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 112,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6666404/",
+ "summary": "Up to 112 adults followed for years with repeated deep profiling, extra dense sampling around infections and vaccinations, and wearables, heart and microbiome studies in subsets.",
+ "episodes": [
+  {
+   "what": "54 respiratory infections",
+   "n": 54,
+   "days": [
+    0,
+    4,
+    10,
+    28
+   ],
+   "systems": [
+    "transcriptome",
+    "proteome",
+    "metabolome",
+    "microbiome",
+    "immune",
+    "clinical"
+   ]
+  },
+  {
+   "what": "29 vaccinations",
+   "n": 29,
+   "days": [
+    0,
+    4,
+    10,
+    28
+   ],
+   "systems": [
+    "transcriptome",
+    "proteome",
+    "metabolome",
+    "microbiome",
+    "immune",
+    "clinical"
+   ]
+  }
+ ],
+ "oversight": "approved",
+ "approval": "Stanford IRB 23602",
+ "publication": "peer-reviewed",
+ "notes": "One card for the whole iPOP cohort. Its papers print different people counts: 106 (Zhou 2019), 109 (Schüssler-Fiorenza Rose 2019) and 112 (Hornburg 2023); 112 is the study size here. Visits use printed averages, not the longest follow-up: seven over 1.6 years for the omics, ten over 3.2 years for lipids, about ten over 2.8 years for clinical tests (1,111 samples from 109 people) and about ten over 1,127 days for the microbiome of four body sites (926 stool samples from 86 people). Real visits are irregular. The 51 clinical tests are taken from the main paper for the longer follow-up. The 16S count of 300 is the convention. People per layer in the main paper come from the public seasonal release; the exome count of 88 is printed. Glucose tolerance counts glucose and insulin at three times; it was yearly, and only one repeat is credited. The heart line counts the nine measures we could read in the methods; 43 people were profiled and 35 analysed in one figure. The smartwatch was worn for 343 days on average. The glucose sensor was worn for 2 to 4 weeks; the number of people is not printed, so 8, the people who commented on it, is a floor. Not counted: insulin suppression test (66 people), personal exposure monitors (15 people, not stated to be iPOP members), the exercise study (36 people) and the overfeeding study, which are separate designs.",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Exome",
+   "features": 60000,
+   "n": 88,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC6713274"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood-cell RNA-seq",
+   "features": 13379,
+   "n": 103,
+   "days": [
+    0,
+    97,
+    195,
+    292,
+    389,
+    487,
+    584
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma SWATH proteins",
+   "features": 302,
+   "n": 106,
+   "days": [
+    0,
+    97,
+    195,
+    292,
+    389,
+    487,
+    584
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Untargeted metabolites",
+   "features": 722,
+   "n": 102,
+   "days": [
+    0,
+    97,
+    195,
+    292,
+    389,
+    487,
+    584
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma lipids",
+   "features": 846,
+   "n": 112,
+   "days": [
+    0,
+    130,
+    260,
+    389,
+    519,
+    649,
+    779,
+    908,
+    1038,
+    1168
+   ],
+   "evidence": "paper",
+   "source": "PMC10513930"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool, skin, mouth and nose 16S",
+   "features": 300,
+   "n": 86,
+   "days": [
+    0,
+    125,
+    250,
+    376,
+    501,
+    626,
+    751,
+    877,
+    1002,
+    1127
+   ],
+   "evidence": "paper",
+   "source": "PMC11022754"
+  },
+  {
+   "system": "immune",
+   "assay": "Cytokines and growth factors",
+   "features": 62,
+   "n": 101,
+   "days": [
+    0,
+    97,
+    195,
+    292,
+    389,
+    487,
+    584
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Clinical laboratory tests",
+   "features": 51,
+   "n": 109,
+   "days": [
+    0,
+    114,
+    227,
+    341,
+    454,
+    568,
+    681,
+    795,
+    908,
+    1022
+   ],
+   "evidence": "paper",
+   "source": "PMC6713274"
+  },
+  {
+   "system": "clinical",
+   "assay": "Yearly glucose tolerance test",
+   "features": 6,
+   "n": 84,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "source": "PMC6666404"
+  },
+  {
+   "system": "exposure",
+   "assay": "Diet, activity and medicine surveys",
+   "features": 10,
+   "n": 106,
+   "days": [
+    0,
+    97,
+    195,
+    292,
+    389,
+    487,
+    584
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "mood",
+   "assay": "Perceived stress",
+   "features": 1,
+   "n": 106,
+   "days": [
+    0,
+    97,
+    195,
+    292,
+    389,
+    487,
+    584
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Heart and vessel ultrasound, exercise test",
+   "features": 9,
+   "n": 43,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC6713274"
+  },
+  {
+   "system": "daily",
+   "assay": "Smartwatch: heart rate, skin temperature, movement, skin conductance",
+   "features": 153,
+   "n": 54,
+   "days": {
+    "every": 1,
+    "for": 343,
+    "from": 0
+   },
+   "evidence": "paper",
+   "source": "PMC8293303"
+  },
+  {
+   "system": "daily",
+   "assay": "Glucose sensor",
+   "features": 2,
+   "n": 8,
+   "days": {
+    "every": 1,
+    "for": 14,
+    "from": 0
+   },
+   "evidence": "estimate",
+   "source": "PMC6713274"
+  }
+ ]
+}

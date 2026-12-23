@@ -1,0 +1,86 @@
+{
+ "id": "ipop-one",
+ "name": "iPOP, the original person",
+ "short": "iPOP n=1",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 1,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3341616/",
+ "summary": "One man, 20 deep time points over 14 months.",
+ "oversight": "approved",
+ "approval": "Stanford IRB 23602, named in the 2019 iPOP paper",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Whole genome",
+   "features": 5000000,
+   "n": 1,
+   "days": [
+    0
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood-cell RNA-seq",
+   "features": 20000,
+   "n": 1,
+   "days": {
+    "every": 21,
+    "for": 400,
+    "from": 0
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "proteome",
+   "assay": "Blood-cell proteins",
+   "features": 6280,
+   "n": 1,
+   "days": {
+    "every": 30,
+    "for": 400,
+    "from": 0
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma metabolites",
+   "features": 1000,
+   "n": 1,
+   "days": {
+    "every": 21,
+    "for": 400,
+    "from": 0
+   },
+   "evidence": "estimate"
+  },
+  {
+   "system": "immune",
+   "assay": "Cytokines",
+   "features": 51,
+   "n": 1,
+   "days": {
+    "every": 21,
+    "for": 400,
+    "from": 0
+   },
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Clinical tests",
+   "features": 50,
+   "n": 1,
+   "days": {
+    "every": 21,
+    "for": 400,
+    "from": 0
+   },
+   "evidence": "estimate"
+  }
+ ]
+}

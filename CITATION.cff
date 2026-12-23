@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: "AniBench: how much human biology can a study teach us?"
+message: "Please cite AniBench and the original study."
+type: software
+authors:
+  - family-names: Balen
+    given-names: Bruno
+    affiliation: ANI Biome
+version: 3.4.0
+date-released: 2026-12-22
+license: Apache-2.0
+repository-code: "https://github.com/anibiome/anibench-open"
+abstract: "An open benchmark that scores human studies by the share of uncertainty about human biology they are able to remove, with separate scores for observing and intervening."
+keywords: [clinical trials, benchmark, multi-omics, experimental design, longevity]

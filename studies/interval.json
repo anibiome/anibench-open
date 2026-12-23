@@ -1,0 +1,175 @@
+{
+ "id": "interval",
+ "name": "INTERVAL, randomised trial of blood donation intervals",
+ "short": "INTERVAL",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 45263,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5714430/",
+ "summary": "45,263 blood donors in England were randomised by sex to standard or shorter gaps between donations for two years; omics were run in subsets.",
+ "oversight": "approved",
+ "approval": "National Research Ethics Service, 11/EE/0538",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 7452,
+    "gives": []
+   },
+   {
+    "n": 7449,
+    "gives": [
+     "donating sooner @ 2 weeks"
+    ]
+   },
+   {
+    "n": 7456,
+    "gives": [
+     "donating sooner @ 4 weeks"
+    ]
+   },
+   {
+    "n": 7550,
+    "gives": []
+   },
+   {
+    "n": 7567,
+    "gives": [
+     "donating sooner @ 2 weeks"
+    ]
+   },
+   {
+    "n": 7568,
+    "gives": [
+     "donating sooner @ 4 weeks"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Genotyping array with imputation",
+   "features": 500000,
+   "n": 43059,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC10323211"
+  },
+  {
+   "system": "proteome",
+   "assay": "SomaScan v3",
+   "features": 3622,
+   "n": 3301,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "Sun 2018",
+   "n_source": "estimate"
+  },
+  {
+   "system": "proteome",
+   "assay": "Olink Target 96 panels",
+   "features": 308,
+   "n": 4822,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC10323211",
+   "n_source": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Metabolon HD4",
+   "features": 913,
+   "n": 14296,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC11906350, Surendran 2022",
+   "n_source": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Nightingale NMR",
+   "features": 141,
+   "n": 37359,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC10323211"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Whole-blood RNA-seq",
+   "features": 19173,
+   "n": 4732,
+   "days": [
+    730
+   ],
+   "evidence": "paper",
+   "source": "PMC11906350"
+  },
+  {
+   "system": "clinical",
+   "assay": "Haemoglobin",
+   "features": 1,
+   "n": 30645,
+   "days": [
+    0,
+    730
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "mood",
+   "assay": "SF-36v2 physical and mental scores",
+   "features": 2,
+   "n": 29004,
+   "days": [
+    0,
+    730
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "cognition",
+   "assay": "Online cognitive tests",
+   "features": 4,
+   "n": 26350,
+   "days": [
+    730
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Full blood count",
+   "features": 29,
+   "n": 43059,
+   "days": [
+    0
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Ferritin, subset",
+   "features": 1,
+   "n": 18392,
+   "days": [
+    730
+   ],
+   "evidence": "paper"
+  }
+ ],
+ "notes": "Before treatment: Nightingale NMR (printed as baseline). After about 24 months of randomised treatment: RNA-seq, cognitive tests. Both: haemoglobin and SF-36. NOT FOUND in print: the visit used for SomaScan, Olink and Metabolon; day 0 is my reading, hence 'estimate'. No omics layer was found with both a before and an after sample at scale, so the omics cannot show a response to donation interval; RNA-seq is one visit after treatment with no baseline. SomaScan and Olink were mostly run in different people (only about 720 have both), and overlap between other subsets is not printed, so min(n) overstates linkage. Arms add to 45,042 analysed of 45,263 randomised; men and women were randomised separately and equally. The standard gap is 12 weeks for men and 16 for women, and both sexes were also given gaps 2 and 4 weeks shorter, so arms are listed by how much shorter the gap was. Full blood counts were run on all samples but only haemoglobin counts were found; ferritin at 2 years was a post hoc subset of 18,392. The cognitive n is borrowed from the 2-year activity survey (58.5% of 45,042). The mental score had slightly fewer people. Genotyping uses the brief's default feature count, not the 10.6 million imputed variants."
+}

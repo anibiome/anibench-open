@@ -1,0 +1,199 @@
+"""Plan a study: what one change would teach the most, and a first draft from a registry record."""
+from __future__ import annotations
+
+import copy
+import math
+import re
+
+from .engine import reference, score, visit_days
+from .studies import INERT
+
+
+def main_schedule(study: dict) -> list[float]:
+    """The visit schedule of the best-sampled system that is not measured daily."""
+    days = [visit_days(x) for x in study.get("layers", [])]
+    clinic = [d for d in days if len(d) <= 24]
+    return max(clinic or [[0]], key=len)
+
+
+def options(study: dict, ref: dict | None = None) -> list[tuple[str, dict]]:
+    """Every single change we try, as (name, changed study)."""
+    ref = ref or reference()
+    n, days, out = study["n"], main_schedule(study), []
+    have = {x["system"] for x in study.get("layers", [])}
+
+    def changed(**new):
+        out = {**copy.deepcopy(study), **new}
+        if "design" in new:                          # new groups: the note on which old arms had an assay no longer fits
+            for x in out.get("layers", []):
+                x.pop("arms", None)
+        return out
+
+    for s in ref["systems"]:
+        if s["id"] not in have:
+            when = [0] if not s["changes"] else ({"every": 1, "for": max(7, days[-1])} if s["id"] in ("daily", "appearance") else days)
+            layer = {"system": s["id"], "assay": s["standard"]["assay"], "features": s["standard"]["features"], "n": n, "days": when}
+            out.append((f"Add {s['standard']['assay']}", changed(layers=study.get("layers", []) + [layer])))
+    double = changed(n=2 * n)
+    for x in double["layers"]:
+        x["n"] = 2 * x.get("n", n)
+    for a in double.get("design", {}).get("arms", []):
+        a["n"] *= 2
+    out.append(("Double the number of people", double))
+    if len(days) < 13:
+        monthly = changed()
+        moving = {s["id"] for s in ref["systems"] if s["changes"]}
+        for x in monthly["layers"]:
+            if x["system"] in moving and len(visit_days(x)) < 13:
+                x["days"] = [30 * i for i in range(13)]
+        out.append(("Measure everyone monthly for a year", monthly))
+    arms = study.get("design", {}).get("arms", [])
+    if not arms:
+        out.append(("Randomise half to one intervention", changed(design={"randomised": True, "arms": [{"n": n / 2, "gives": ["A"]}, {"n": n / 2, "gives": []}]})))
+    if n:
+        quarter = [{"n": n / 4, "gives": g} for g in ([], ["A"], ["B"], ["A", "B"])]
+        out.append(("Test two interventions in a factorial", changed(design={"randomised": True, "arms": quarter})))
+        if not any(a.get("adaptive") for a in arms):
+            fifth = [{"n": n / 5, "gives": a["gives"]} for a in quarter] + [{"n": n / 5, "gives": ["A", "B"], "adaptive": True}]
+            out.append(("Factorial plus a personalised group", changed(design={"randomised": True, "arms": fifth})))
+    return out
+
+
+def improve(study: dict, level: int | None = None) -> list[dict]:
+    """The single changes that add most to the Whole Human score."""
+    now = score(study, level)
+    rows = []
+    for name, new in options(study):
+        s = score(new, level)
+        rows.append({"change": name, "whole": s["whole"], "gain": s["whole"] - now["whole"], "observe": s["observe"], "intervene": s["intervene"]})
+    return sorted(rows, key=lambda r: (-r["gain"], r["change"]))
+
+
+UNIT = {"day": 1, "week": 7, "month": 30.4, "year": 365}
+
+
+def road(study: dict, steps: int = 5, level: int | None = None) -> dict:
+    """The best change, then the best change after that, and so on. Each change is used once.
+
+    ``alone`` adds up what each change would give by itself. ``together`` is what they give in one study.
+    If together is larger, the changes compound.
+    """
+    start, now, path = score(study, level)["whole"], study, []
+    for _ in range(steps):
+        used = {p["change"] for p in path}
+        best = next((o for o in improve(now, level) if o["change"] not in used), None)
+        if not best or best["gain"] <= 5e-5:
+            break
+        now = dict(options(now))[best["change"]]
+        path.append({"change": best["change"], "gain": best["gain"], "score": best["whole"]})
+    single = {o["change"]: o["gain"] for o in improve(study, level)}
+    alone = sum(single.get(p["change"], 0) for p in path)
+    return {"path": path, "study": now, "alone": alone, "together": score(now, level)["whole"] - start}
+
+
+def share_out(total: int, sizes: list[float]) -> list[int]:
+    """Whole people per group, in proportion. One more person never takes anyone out of a group."""
+    everyone = sum(sizes)
+    if not everyone:
+        return [0] * len(sizes)
+    out = [max(0, math.floor(total * x / everyone) - len(sizes)) for x in sizes]
+    while sum(out) < total:                          # the next person goes to the group furthest below its share
+        i = max(range(len(sizes)), key=lambda j: sizes[j] / (2 * out[j] + 1))
+        out[i] += 1
+    return out
+
+
+def resize(study: dict, n: int, compare: str | None = None) -> dict:
+    """The same study with ``n`` different people, each measured the same way.
+
+    ``compare`` changes the comparison: "half" sends a random half to carry on as before and spreads the
+    other half over the study's treatment groups. "switch" has everyone go through every treatment, and
+    once through no treatment, in random order.
+    """
+    new, k = copy.deepcopy(study), n / study["n"]
+    whole = lambda x: math.floor(x * k + 0.5)
+    for x in new.get("layers", []):
+        x["n"] = min(n, whole(x.get("n", study["n"])))
+    for e in new.get("episodes", []):
+        e["n"] = whole(e["n"])
+    design = new.get("design", {})
+    arms = design.get("arms", [])
+    sizes = [a["n"] for a in arms]
+    for a, size in zip(arms, [whole(x) for x in sizes] if design.get("crossover") else share_out(whole(sum(sizes)), sizes)):
+        a["n"] = size
+    new["n"] = n
+    if compare:
+        for x in new.get("layers", []):
+            x.pop("arms", None)
+        treated = [a for a in copy.deepcopy(study.get("design", {}).get("arms", [])) if a["gives"] or a.get("adaptive")] or [{"n": 1, "gives": ["A"]}]
+        sizes = share_out(n, [a["n"] for a in treated] + [sum(a["n"] for a in treated)]) if compare == "half" else [n] * (len(treated) + 1)
+        new["design"] = {"randomised": True, "arms": [{**a, "n": size} for a, size in zip(treated + [{"gives": []}], sizes)]}
+        if compare == "switch":                      # every treatment gets its own period, as long as the study was
+            new["design"]["crossover"] = True
+            k = len(new["design"]["arms"])
+            span = max((max(visit_days(x)) for x in new.get("layers", [])), default=0)
+            for x in new.get("layers", []):
+                d = x.get("days", [0])
+                x["days"] = {**d, "for": d["for"] * k} if isinstance(d, dict) else sorted(set(d) | {span * j + v for j in range(k) for v in d if v > 0})
+    return new
+
+
+def group_sizes(record: dict, labels: list[str], n: int | None) -> tuple[list, bool]:
+    """People per group: as reported in the posted results, else split evenly in whole people."""
+    flow = record.get("resultsSection", {}).get("participantFlowModule", {})
+    titles = {g["id"]: g.get("title", "").strip().lower() for g in flow.get("groups", [])}
+    started: dict[str, int] = {}
+    for period in flow.get("periods", [])[:1]:
+        for m in period.get("milestones", []):
+            if m.get("type") == "STARTED":
+                started = {titles.get(a["groupId"], ""): int(a["numSubjects"]) for a in m.get("achievements", []) if a.get("numSubjects", "").isdigit()}
+    found = [started.get(x.strip().lower()) for x in labels]
+    if n and found and None not in found and len(set(labels)) == len(labels) and sum(found) <= n:
+        return found, True
+    return [n // len(labels) + (i < n % len(labels)) if n else None for i in range(len(labels))], False
+
+
+def draft(record: dict, ref: dict | None = None) -> dict:
+    """First draft of a study card from a ClinicalTrials.gov v2 record. A person must check it.
+
+    A registry lists outcomes, not assays, so layers are guesses from words. Nothing is invented for
+    a missing enrolment: ``n`` stays None and the study cannot be scored until someone fills it in.
+    """
+    ref = ref or reference()
+    p = record["protocolSection"]
+    design = p.get("designModule", {})
+    n = design.get("enrollmentInfo", {}).get("count") or None
+    outcomes = [o for k in ("primaryOutcomes", "secondaryOutcomes", "otherOutcomes") for o in p.get("outcomesModule", {}).get(k, [])]
+
+    def when(found: list[dict]) -> list[float]:
+        days = {0.0}
+        for o in found:
+            t = o.get("timeFrame", "").lower()
+            for a, u in re.findall(r"(\d+(?:\.\d+)?)[ -]*(day|week|month|year)", t):
+                days.add(round(float(a) * UNIT[u], 1))
+            for u, a in re.findall(r"(day|week|month|year)s? (\d+(?:\.\d+)?)", t):
+                days.add(round(float(a) * UNIT[u], 1))
+        return sorted(days)
+
+    layers = []
+    for s in ref["systems"]:                         # a system gets the visits of its own outcomes, not everyone's
+        found = [o for o in outcomes if re.search(s["registry"]["terms"], (o.get("measure", "") + " " + o.get("description", "")).lower())]
+        if found:
+            layers.append({"system": s["id"], "assay": "Named in the registry outcomes", "features": s["registry"]["features"], "n": n,
+                           "days": when(found) if s["changes"] else [0], "evidence": "estimate"})
+    groups = p.get("armsInterventionsModule", {}).get("armGroups", [])
+    sizes, reported = group_sizes(record, [g.get("label", "") for g in groups], n)
+    arms = []
+    for g, size in zip(groups, sizes):
+        names = [x.split(": ", 1)[-1].strip().lower() for x in g.get("interventionNames", [])]
+        inert = g.get("type") in ("PLACEBO_COMPARATOR", "SHAM_COMPARATOR", "NO_INTERVENTION")
+        arms.append({"n": size, "gives": [] if inert else sorted({x for x in names if not INERT.search(x)})})
+    info = design.get("designInfo", {})
+    card = {"id": p["identificationModule"]["nctId"].lower(), "name": p["identificationModule"]["briefTitle"], "short": p["identificationModule"]["nctId"],
+            "status": "draft", "group": "draft", "organism": "human", "n": n, "url": "https://clinicaltrials.gov/study/" + p["identificationModule"]["nctId"],
+            "summary": "Drafted from the registry. Check every line before using the score.", "layers": layers}
+    if design.get("studyType") == "INTERVENTIONAL" and arms:
+        card["design"] = {"randomised": info.get("allocation") == "RANDOMIZED", "arms": arms, **({"crossover": True} if info.get("interventionModel") == "CROSSOVER" else {})}
+        if n and len(arms) > 1 and not reported:
+            card["notes"] = "The registry does not give group sizes. Equal groups are assumed. Correct them if the split was different."
+    return card

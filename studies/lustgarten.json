@@ -1,0 +1,40 @@
+{
+ "id": "lustgarten",
+ "name": "Michael Lustgarten, self-tracking",
+ "short": "Lustgarten",
+ "status": "ongoing",
+ "group": "biohack",
+ "organism": "human",
+ "n": 1,
+ "url": "https://health.yahoo.com/wellness/healthy-aging/longevity/articles/top-longevity-competitors-lowered-estimated-133111918.html",
+ "summary": "One scientist with more than 70 blood tests on himself in ten years, next to a daily diet log.",
+ "oversight": "self-run",
+ "publication": "none",
+ "layers": [
+  {
+   "system": "clinical",
+   "assay": "Blood markers behind PhenoAge",
+   "features": 9,
+   "n": 1,
+   "days": {
+    "every": 52,
+    "for": 3650,
+    "from": 0
+   },
+   "evidence": "web"
+  },
+  {
+   "system": "exposure",
+   "assay": "Daily diet log",
+   "features": 50,
+   "n": 1,
+   "days": {
+    "every": 1,
+    "for": 3650,
+    "from": 0
+   },
+   "evidence": "estimate"
+  }
+ ],
+ "notes": "The nine blood markers are the ones PhenoAge needs. He tracks more, but we found no list with a count."
+}

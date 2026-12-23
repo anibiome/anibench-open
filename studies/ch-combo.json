@@ -1,0 +1,62 @@
+{
+ "id": "ch-combo",
+ "name": "Two drugs, one pill",
+ "short": "One pill",
+ "status": "hypothetical",
+ "group": "challenge",
+ "organism": "human",
+ "n": 200,
+ "url": "",
+ "summary": "The same two drugs, given only together, against placebo.",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 100,
+    "gives": [
+     "rapamycin",
+     "metformin"
+    ]
+   },
+   {
+    "n": 100,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "proteome",
+   "assay": "Protein panel",
+   "features": 3000,
+   "n": 200,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "NMR metabolites",
+   "features": 250,
+   "n": 200,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Function tests",
+   "features": 10,
+   "n": 200,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "estimate"
+  }
+ ]
+}

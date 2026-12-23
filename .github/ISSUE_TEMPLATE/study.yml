@@ -1,0 +1,15 @@
+name: Add or correct a study
+description: Tell us about a missing study or a wrong fact
+body:
+  - type: input
+    id: study
+    attributes: {label: Study, placeholder: Name or registry number}
+    validations: {required: true}
+  - type: textarea
+    id: fact
+    attributes: {label: What should the card say?, description: "Assays, people measured, visits and groups"}
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes: {label: Source, placeholder: "Link, and the page or table"}
+    validations: {required: true}

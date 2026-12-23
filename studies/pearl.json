@@ -1,0 +1,124 @@
+{
+ "id": "pearl",
+ "name": "PEARL: weekly rapamycin",
+ "short": "PEARL",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 114,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12074816/",
+ "summary": "Two doses of rapamycin against placebo for 48 weeks.",
+ "oversight": "approved",
+ "approval": "IRCM IRB, 2020-252",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 40,
+    "gives": [
+     "rapamycin 5 mg"
+    ]
+   },
+   {
+    "n": 35,
+    "gives": [
+     "rapamycin 10 mg"
+    ]
+   },
+   {
+    "n": 39,
+    "gives": []
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "epigenome",
+   "assay": "Methylation array subset",
+   "features": 850000,
+   "n": 24,
+   "days": [
+    0,
+    336
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool test subset",
+   "features": 300,
+   "n": 81,
+   "days": [
+    0,
+    336
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood panels",
+   "features": 52,
+   "n": 108,
+   "days": [
+    0,
+    168,
+    336
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Body scan",
+   "features": 4,
+   "n": 89,
+   "days": [
+    0,
+    168,
+    336
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "mood",
+   "assay": "Quality of life and pain scales",
+   "features": 11,
+   "n": 95,
+   "days": [
+    0,
+    168,
+    336
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "exposure",
+   "assay": "Adherence surveys",
+   "features": 2,
+   "n": 114,
+   "days": {
+    "every": 7,
+    "for": 336,
+    "from": 0
+   },
+   "evidence": "paper",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Safety blood tests",
+   "features": 20,
+   "n": 108,
+   "days": [
+    14,
+    28
+   ],
+   "evidence": "paper",
+   "n_source": "estimate"
+  }
+ ],
+ "notes": "People per assay are those with a result at the end where the supplement prints it. 24 people had a commercial methylation age test; its array is not named. The paper prints the share and number of women per group, which gives 40 people on 5 mg and 39 on placebo. The 35 on 10 mg is the remainder of 114."
+}

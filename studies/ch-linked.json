@@ -1,0 +1,46 @@
+{
+ "id": "ch-linked",
+ "name": "Same people in every panel",
+ "short": "Linked",
+ "status": "hypothetical",
+ "group": "challenge",
+ "organism": "human",
+ "n": 100,
+ "url": "",
+ "summary": "Three panels on the same 50 people.",
+ "layers": [
+  {
+   "system": "proteome",
+   "assay": "Protein panel",
+   "features": 3000,
+   "n": 50,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "NMR metabolites",
+   "features": 250,
+   "n": 50,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Function tests",
+   "features": 10,
+   "n": 50,
+   "days": [
+    0,
+    90
+   ],
+   "evidence": "estimate"
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "id": "cosmos",
+ "name": "COSMOS: cocoa extract and multivitamin trial",
+ "short": "COSMOS",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 21442,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13696102/",
+ "summary": "21,442 older adults took a daily multivitamin, cocoa extract, both or neither for a median of 3.6 years, with blood, methylation, memory and clinic tests in subgroups.",
+ "oversight": "approved",
+ "approval": "Human Subjects Committee at BWH/Mass General Brigham, 2014P002768",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 5363,
+    "gives": []
+   },
+   {
+    "n": 5360,
+    "gives": [
+     "multivitamin"
+    ]
+   },
+   {
+    "n": 5359,
+    "gives": [
+     "cocoa extract"
+    ]
+   },
+   {
+    "n": 5360,
+    "gives": [
+     "multivitamin",
+     "cocoa extract"
+    ]
+   }
+  ]
+ },
+ "notes": "The card now describes the whole trial, not the methylation group alone. Group sizes of the full trial come from ClinicalTrials.gov (NCT02422745). Substudies have their own labels, so no link is claimed between them, although some people are in more than one. The food questionnaire's size is not printed; 10 is a cautious reading. The memory-test counts are composites or named outcomes, not single tests. Everyone in the methylation group was chosen for staying free of heart disease and cancer for two years after the first blood sample, so this is a healthy subset. Its four groups have 219, 214, 263 and 262 people. Everyone had a baseline and at least one later methylation sample. The inflammation study covers 598 people; 573 of them also have methylation. The metabolite paper does not say how many of its 399 people are in the methylation group. The overlap may be small: a vitamin study of the same trial also has 399 people, and only 166 with vitamin data are in the methylation group. We gave metabolites their own label so that no link is claimed, although some people are probably in both. Folate, B12 and vitamin D were also measured in the 166, but we could not confirm at which visits; the days are our assumption. Cognition counts the three composite scores (global, memory, executive), not single tests. Nerve-damage proteins come from COSMOS-clinic (506 people, abstract only). The overlap is unknown, so they have their own label and are not linked.",
+ "layers": [
+  {
+   "system": "epigenome",
+   "assay": "EPIC+ methylation array",
+   "features": 822759,
+   "n": 958,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "cohort": "methylation"
+  },
+  {
+   "system": "immune",
+   "assay": "hsCRP, IL-6, TNF-alpha, IL-10, IFN-gamma",
+   "features": 5,
+   "n": 573,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "cohort": "methylation"
+  },
+  {
+   "system": "clinical",
+   "assay": "Carotenoids and vitamin E in blood",
+   "features": 7,
+   "n": 166,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "paper",
+   "cohort": "methylation"
+  },
+  {
+   "system": "clinical",
+   "assay": "Folate, vitamin B12 and vitamin D",
+   "features": 3,
+   "n": 166,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "cohort": "methylation"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure measured in the clinic",
+   "features": 2,
+   "n": 529,
+   "days": [
+    0,
+    730
+   ],
+   "evidence": "abstract",
+   "source": "PMC13017768",
+   "cohort": "clinic"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure measured at home",
+   "features": 2,
+   "n": 994,
+   "days": [
+    0,
+    730
+   ],
+   "evidence": "abstract",
+   "source": "PMC13017768",
+   "cohort": "home"
+  },
+  {
+   "system": "cognition",
+   "assay": "COSMOS-Mind telephone tests, composites",
+   "features": 3,
+   "n": 117,
+   "days": [
+    0,
+    365,
+    730,
+    1095
+   ],
+   "evidence": "paper",
+   "cohort": "methylation"
+  },
+  {
+   "system": "cognition",
+   "assay": "COSMOS-Mind telephone tests, composites, whole substudy",
+   "features": 3,
+   "n": 2262,
+   "days": [
+    0,
+    365,
+    730,
+    1095
+   ],
+   "evidence": "paper",
+   "source": "PMC6846601",
+   "cohort": "mind"
+  },
+  {
+   "system": "cognition",
+   "assay": "COSMOS-Web online memory tests",
+   "features": 3,
+   "n": 3562,
+   "days": [
+    0,
+    365,
+    730,
+    1095
+   ],
+   "evidence": "abstract",
+   "source": "PMC10375458",
+   "cohort": "web"
+  },
+  {
+   "system": "cognition",
+   "assay": "Clinic neuropsychological tests, composites",
+   "features": 2,
+   "n": 573,
+   "days": [
+    0,
+    730
+   ],
+   "evidence": "abstract",
+   "source": "PMC11103094",
+   "cohort": "clinic"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Nightingale NMR",
+   "features": 168,
+   "n": 399,
+   "days": [
+    0,
+    365,
+    730
+   ],
+   "evidence": "abstract",
+   "cohort": "metabolites",
+   "source": "Science 2026"
+  },
+  {
+   "system": "proteome",
+   "assay": "Nerve-damage proteins, clinic group",
+   "features": 4,
+   "n": 506,
+   "days": [
+    0,
+    730
+   ],
+   "evidence": "abstract",
+   "n_source": "estimate",
+   "cohort": "clinic"
+  },
+  {
+   "system": "body",
+   "assay": "Body mass index from the first questionnaire",
+   "features": 1,
+   "n": 21442,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "PMC13032829",
+   "n_source": "estimate"
+  },
+  {
+   "system": "body",
+   "assay": "Grip strength, walking speed, balance, chair stands, up-and-go",
+   "features": 5,
+   "n": 535,
+   "days": [
+    0,
+    730
+   ],
+   "evidence": "paper",
+   "source": "PMC13089503",
+   "cohort": "clinic"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food frequency questionnaire",
+   "features": 10,
+   "n": 21442,
+   "days": [
+    0
+   ],
+   "evidence": "estimate",
+   "source": "PMC12541352"
+  }
+ ]
+}

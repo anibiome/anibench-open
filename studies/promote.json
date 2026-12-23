@@ -1,0 +1,81 @@
+{
+ "id": "promote",
+ "name": "PROMOTe, older twins",
+ "short": "PROMOTe twins",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 72,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10904794/",
+ "summary": "In 36 pairs of twins aged 60 or over, one twin took a daily prebiotic and the other a placebo for 12 weeks; all took amino acids and were asked to exercise.",
+ "oversight": "approved",
+ "approval": "NHS North of Scotland Research Ethics Service, 21/NS/0045",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 36,
+    "gives": [
+     "prebiotic",
+     "amino acids",
+     "resistance exercise"
+    ]
+   },
+   {
+    "n": 36,
+    "gives": [
+     "amino acids",
+     "resistance exercise"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "microbiome",
+   "assay": "Stool metagenomes",
+   "features": 1494,
+   "n": 65,
+   "days": [
+    0,
+    84
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "cognition",
+   "assay": "CANTAB, done at home",
+   "features": 6,
+   "n": 26,
+   "days": [
+    0,
+    84
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Chair rise, grip, balance, SPPB, gait, weight, BMI",
+   "features": 7,
+   "n": 68,
+   "days": [
+    0,
+    84
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Three-day food diary",
+   "features": 35,
+   "n": 48,
+   "days": [
+    0,
+    84
+   ],
+   "evidence": "paper"
+  }
+ ],
+ "notes": "Randomised within twin pairs, so the groups are matched by design; the card cannot show that. Stool: 137 samples from at most 72 people over two visits means at least 65 people have both, but the paper does not print the number, so it is an estimate. Body: 72 minus 4 who dropped out; the paper does not print how many were measured at the end, and only 59 or 60 answered some final questions. Cognition: many tests are missing. The 26 at study end rests on the column order of Supplementary Table S3 (missing, then not missing). The amino acids were 3.3 g a day of branched-chain powder. Done at home over video, with self-taken samples. Food items are counted from Supplementary Table S4."
+}

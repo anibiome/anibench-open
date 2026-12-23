@@ -1,0 +1,130 @@
+{
+ "id": "johnson",
+ "name": "Bryan Johnson, Blueprint",
+ "short": "Bryan Johnson",
+ "status": "ongoing",
+ "group": "biohack",
+ "organism": "human",
+ "n": 1,
+ "url": "https://sites.google.com/view/blueprintdarus/resources/bryan-johnsons-blueprint",
+ "summary": "One man, measured widely and often, who changes many things at once.",
+ "oversight": "self-run",
+ "publication": "none",
+ "design": {
+  "randomised": false,
+  "arms": [
+   {
+    "n": 1,
+    "gives": [
+     "Blueprint"
+    ]
+   }
+  ]
+ },
+ "layers": [
+  {
+   "system": "epigenome",
+   "assay": "Methylation clocks",
+   "features": 850000,
+   "n": 1,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "web"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood markers",
+   "features": 50,
+   "n": 1,
+   "days": {
+    "every": 30,
+    "for": 730,
+    "from": 0
+   },
+   "evidence": "web"
+  },
+  {
+   "system": "body",
+   "assay": "Heart, lung, strength and scan measures",
+   "features": 59,
+   "n": 1,
+   "days": {
+    "every": 30,
+    "for": 730,
+    "from": 0
+   },
+   "evidence": "web"
+  },
+  {
+   "system": "brain",
+   "assay": "Brain MRI volumes",
+   "features": 8,
+   "n": 1,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "web"
+  },
+  {
+   "system": "cognition",
+   "assay": "Cognitive tests",
+   "features": 5,
+   "n": 1,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "web"
+  },
+  {
+   "system": "appearance",
+   "assay": "Skin imaging",
+   "features": 19,
+   "n": 1,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "web"
+  },
+  {
+   "system": "daily",
+   "assay": "Sleep and heart tracking",
+   "features": 8,
+   "n": 1,
+   "days": {
+    "every": 1,
+    "for": 500,
+    "from": 0
+   },
+   "evidence": "web"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool tests",
+   "features": 1000,
+   "n": 1,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "exposure",
+   "assay": "Fixed diet and supplements",
+   "features": 100,
+   "n": 1,
+   "days": {
+    "every": 1,
+    "for": 730,
+    "from": 0
+   },
+   "evidence": "estimate"
+  }
+ ],
+ "notes": "Counted from the list of measurements he published in 2023, read from a copy of his site. He says hundreds of measurements are taken, but not how often. We assume monthly blood, heart and fitness tests for two years, and yearly scans and clocks, which is generous. His stool test and diet have no panel size."
+}

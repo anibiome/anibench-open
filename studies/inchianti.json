@@ -1,0 +1,256 @@
+{
+ "id": "inchianti",
+ "name": "InCHIANTI, Invecchiare in Chianti (Aging in the Chianti Area)",
+ "short": "InCHIANTI",
+ "status": "ongoing",
+ "group": "cohort",
+ "organism": "human",
+ "n": 1453,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828316/",
+ "summary": "1,453 people from two towns in Tuscany have been examined about every three years since 1998, with nobody assigned a treatment.",
+ "oversight": "approved",
+ "approval": "Ethical committee at INRCA, Ancona, protocol 14/CE (2000), and later local committees",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Low-pass whole-genome sequencing",
+   "features": 5000000,
+   "n": 680,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4321449/"
+  },
+  {
+   "system": "genome",
+   "assay": "Genotyping array",
+   "features": 500000,
+   "n": 1200,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4321449/"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Blood DNA methylation at two visits, 450K array",
+   "features": 450000,
+   "n": 699,
+   "days": [
+    0,
+    3285
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13004684/"
+  },
+  {
+   "system": "epigenome",
+   "assay": "Blood DNA methylation at three visits, 450K array",
+   "features": 450000,
+   "n": 323,
+   "days": [
+    0,
+    3285,
+    5475
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13004684/"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood gene expression array",
+   "features": 17000,
+   "n": 694,
+   "days": [
+    3285
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4600657/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma proteins, SomaScan",
+   "features": 1301,
+   "n": 997,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7723412/"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma proteins, SomaScan, repeated at nine years",
+   "features": 1301,
+   "n": 623,
+   "days": [
+    0,
+    3285
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8784626/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Omega-3 and omega-6 fatty acids",
+   "features": 6,
+   "n": 1075,
+   "days": [
+    0
+   ],
+   "evidence": "abstract",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2613033/"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Hippuric acid, mass spectrometry",
+   "features": 1,
+   "n": 534,
+   "days": [
+    0,
+    1095,
+    2190,
+    3285
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13249886/"
+  },
+  {
+   "system": "immune",
+   "assay": "Interleukin-6",
+   "features": 1,
+   "n": 1035,
+   "days": [
+    0,
+    1095,
+    2190,
+    3285
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13439984/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Circulating blood markers",
+   "features": 93,
+   "n": 673,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4321449/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Nerve conduction and action potentials",
+   "features": 3,
+   "n": 1229,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12397046/"
+  },
+  {
+   "system": "clinical",
+   "assay": "Nerve conduction and action potentials, repeated",
+   "features": 3,
+   "n": 705,
+   "days": [
+    0,
+    1095,
+    2190,
+    3285
+   ],
+   "evidence": "paper",
+   "n_source": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12397046/"
+  },
+  {
+   "system": "body",
+   "assay": "Leg CT scan, grip strength, walking, chair and balance tests",
+   "features": 6,
+   "n": 1052,
+   "days": [
+    0,
+    1095,
+    2190,
+    3285
+   ],
+   "evidence": "estimate",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828316/"
+  },
+  {
+   "system": "cognition",
+   "assay": "Mini-Mental State Examination",
+   "features": 1,
+   "n": 848,
+   "days": [
+    0,
+    1095,
+    2190,
+    3285,
+    5475
+   ],
+   "evidence": "abstract",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10144730/"
+  },
+  {
+   "system": "mood",
+   "assay": "Depression scale, CES-D",
+   "features": 1,
+   "n": 1058,
+   "days": [
+    0,
+    1095,
+    2190,
+    3285
+   ],
+   "evidence": "abstract",
+   "source": "https://pubmed.ncbi.nlm.nih.gov/30588894/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food frequency questionnaire, 13 food groups",
+   "features": 13,
+   "n": 1058,
+   "days": [
+    0,
+    1095,
+    2190,
+    3285
+   ],
+   "evidence": "abstract",
+   "source": "https://pubmed.ncbi.nlm.nih.gov/30588894/"
+  },
+  {
+   "system": "exposure",
+   "assay": "Polyphenols in 24-hour urine",
+   "features": 1,
+   "n": 956,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7838067/"
+  },
+  {
+   "system": "daily",
+   "assay": "Body-worn walking sensor, one week",
+   "features": 24,
+   "n": 200,
+   "days": {
+    "every": 1,
+    "for": 7,
+    "from": 5475
+   },
+   "evidence": "paper",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12227531/"
+  }
+ ],
+ "notes": "An observational cohort. Visits were planned every three years, so days are 0, 1095, 2190 and 3285, and the 2013 visit is placed at day 5475. People were lost over time (1,229, 990, 890 and 705 at the four visits in the nerve paper), so repeated layers overstate the people at late visits, except the nerve and three-visit methylation layers. Estimates: 376 people had methylation at two of the three visits and are read as the first two; gene expression is placed at the nine-year visit, because the paper gives no date in its abstract, and '>17,000 genes' is counted as 17,000; the nine-year SomaScan is assumed to be the same 1,301 panel; IL-6 is read as measured at each visit; and leg CT and physical tests are counted as six measures. A mass-spectrometry metabolite panel was run in 735 people aged 70 or older, but the number of metabolites is not printed, so it is not credited. The 93 blood markers may include some cytokines. The walking sensor was used at follow-up 4 or 5."
+}

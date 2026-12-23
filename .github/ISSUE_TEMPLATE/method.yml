@@ -1,0 +1,11 @@
+name: Challenge the method
+description: Show us a design that scores too high or too low
+body:
+  - type: textarea
+    id: design
+    attributes: {label: The design, description: "A study card, or a description of one"}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: Why the score is wrong, description: "What should it be, and how do you know?"}
+    validations: {required: true}

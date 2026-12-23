@@ -1,0 +1,253 @@
+{
+ "id": "vital",
+ "name": "VITAL: vitamin D and omega-3 trial",
+ "short": "VITAL",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 25871,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9782648/",
+ "summary": "25,871 older US adults took vitamin D, omega-3, both or neither for about five years, with blood, body scans and memory tests in subgroups.",
+ "oversight": "approved",
+ "approval": "Partners' Health Care System's Institutional Review Board, 2016P001917/BWH",
+ "publication": "peer-reviewed",
+ "design": {
+  "randomised": true,
+  "arms": [
+   {
+    "n": 6474,
+    "gives": []
+   },
+   {
+    "n": 6464,
+    "gives": [
+     "vitamin D"
+    ]
+   },
+   {
+    "n": 6470,
+    "gives": [
+     "omega-3"
+    ]
+   },
+   {
+    "n": 6463,
+    "gives": [
+     "vitamin D",
+     "omega-3"
+    ]
+   }
+  ]
+ },
+ "notes": "The whole trial. This card replaces the two earlier ones, the Boston clinic group and the 200-person lipid group. Group sizes come from ClinicalTrials.gov (NCT01169259). Subgroups have their own labels, so no link is claimed between them; 262 people were in both memory studies. Clinic group: 1,054 people seen in Boston. Inflammation n is the year-2 count; only 685 have year 4, and 29% of IL-6 values were out of range. Telomere length is one number, filed under clinical, because it is not DNA methylation. Baseline blood values are listed once. Glucose tests use the 847 of 911 people who the paper reports with a second visit; physical performance and the memory tests give people at the start, so repeats are fewer. Lipid group: 200 people chosen for blood at baseline and one year, 100 on omega-3 and 100 on placebo; 7,049 is raw signals before filtering, almost all without a name. Depression scores and the 36-item frailty index are from yearly questionnaires; people per year are not printed, so later years are an upper bound. The frailty index mixes function, mood, thinking and illness, and we file it under clinical. The trial reports it as one score, so it counts as one feature, not 36. We found no published gene-expression study of VITAL.",
+ "layers": [
+  {
+   "system": "immune",
+   "assay": "hsCRP, IL-6, IL-10, TNF-alpha",
+   "features": 4,
+   "n": 977,
+   "days": [
+    0,
+    730,
+    1460
+   ],
+   "evidence": "paper",
+   "cohort": "clinic",
+   "source": "PMC9782648"
+  },
+  {
+   "system": "immune",
+   "assay": "hsCRP, IL-6, TNFR2",
+   "features": 3,
+   "n": 200,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "estimate",
+   "cohort": "lipids",
+   "source": "PMC7693376"
+  },
+  {
+   "system": "clinical",
+   "assay": "Leukocyte telomere length",
+   "features": 1,
+   "n": 1031,
+   "days": [
+    0,
+    730,
+    1460
+   ],
+   "evidence": "abstract",
+   "cohort": "clinic",
+   "source": "PMC12308094"
+  },
+  {
+   "system": "clinical",
+   "assay": "Blood pressure, vitamin D, omega-3 index",
+   "features": 4,
+   "n": 1054,
+   "days": [
+    0
+   ],
+   "evidence": "paper",
+   "cohort": "clinic",
+   "source": "PMC9782648"
+  },
+  {
+   "system": "clinical",
+   "assay": "HDL, LDL, triglycerides",
+   "features": 3,
+   "n": 200,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "estimate",
+   "cohort": "lipids",
+   "source": "PMC7693376"
+  },
+  {
+   "system": "clinical",
+   "assay": "HbA1c, fasting glucose and insulin",
+   "features": 3,
+   "n": 847,
+   "days": [
+    0,
+    730
+   ],
+   "evidence": "paper",
+   "source": "PMC11978796",
+   "cohort": "clinic",
+   "n_source": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Frailty index from yearly questionnaires",
+   "features": 1,
+   "n": 25057,
+   "days": [
+    0,
+    365,
+    730,
+    1095,
+    1460,
+    1825
+   ],
+   "evidence": "paper",
+   "source": "PMC9471979",
+   "n_source": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Plasma phospholipid fatty acids",
+   "features": 30,
+   "n": 188,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "cohort": "lipids",
+   "source": "PMC7693376"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Red-cell fatty acids",
+   "features": 24,
+   "n": 137,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "paper",
+   "cohort": "lipids",
+   "source": "PMC7693376"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Untargeted oxylipins and bioactive lipids",
+   "features": 7049,
+   "n": 198,
+   "days": [
+    0,
+    365
+   ],
+   "evidence": "estimate",
+   "cohort": "lipids",
+   "source": "PMC7693376"
+  },
+  {
+   "system": "body",
+   "assay": "Bone density of spine, hip and whole body (DXA)",
+   "features": 3,
+   "n": 687,
+   "days": [
+    0,
+    730
+   ],
+   "evidence": "paper",
+   "source": "PMC7217747",
+   "cohort": "clinic"
+  },
+  {
+   "system": "body",
+   "assay": "Grip strength, walking speed, balance, chair stands, up-and-go",
+   "features": 5,
+   "n": 1054,
+   "days": [
+    0,
+    730
+   ],
+   "evidence": "abstract",
+   "source": "PMC11651677",
+   "cohort": "clinic",
+   "n_source": "estimate"
+  },
+  {
+   "system": "cognition",
+   "assay": "Nine memory and thinking tests in person",
+   "features": 9,
+   "n": 794,
+   "days": [
+    0,
+    730
+   ],
+   "evidence": "paper",
+   "source": "PMC8984093",
+   "cohort": "clinic",
+   "n_source": "estimate"
+  },
+  {
+   "system": "cognition",
+   "assay": "Eight memory and thinking tests by phone",
+   "features": 8,
+   "n": 3424,
+   "days": [
+    0,
+    1022
+   ],
+   "evidence": "paper",
+   "source": "PMC8984093",
+   "cohort": "phone",
+   "n_source": "estimate"
+  },
+  {
+   "system": "mood",
+   "assay": "Depression score (PHQ-8)",
+   "features": 1,
+   "n": 18353,
+   "days": [
+    0,
+    365,
+    730,
+    1095,
+    1460,
+    1825
+   ],
+   "evidence": "abstract",
+   "source": "PMC8693224",
+   "n_source": "estimate"
+  }
+ ]
+}

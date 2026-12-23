@@ -1,0 +1,182 @@
+{
+ "id": "ipop-overfeeding",
+ "name": "iPOP weight gain and loss study",
+ "short": "iPOP overfeeding",
+ "status": "completed",
+ "group": "landmark",
+ "organism": "human",
+ "n": 23,
+ "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6021558/",
+ "summary": "23 overweight adults ate about 880 extra calories a day for a month, then lost the weight again.",
+ "oversight": "approved",
+ "approval": "Stanford University IRB, no number printed in the paper",
+ "publication": "peer-reviewed",
+ "layers": [
+  {
+   "system": "genome",
+   "assay": "Exome",
+   "features": 60000,
+   "n": 23,
+   "days": [
+    0
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "transcriptome",
+   "assay": "Blood-cell RNA-seq",
+   "features": 20000,
+   "n": 23,
+   "days": [
+    0,
+    37,
+    97,
+    187
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "proteome",
+   "assay": "Plasma proteins, Olink Proseek",
+   "features": 276,
+   "n": 23,
+   "days": [
+    0,
+    37,
+    97,
+    187
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "proteome",
+   "assay": "Blood-cell proteins, mass spectrometry",
+   "features": 276,
+   "n": 23,
+   "days": [
+    0,
+    37,
+    97,
+    187
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "metabolome",
+   "assay": "Untargeted plasma metabolites",
+   "features": 2472,
+   "n": 23,
+   "days": [
+    0,
+    37,
+    97,
+    187
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool shotgun metagenome",
+   "features": 1000,
+   "n": 23,
+   "days": [
+    0,
+    37,
+    97,
+    187
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "microbiome",
+   "assay": "Stool 16S",
+   "features": 300,
+   "n": 23,
+   "days": [
+    0,
+    37,
+    97,
+    187
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "immune",
+   "assay": "Cytokines and fat-tissue hormones (63-plex)",
+   "features": 63,
+   "n": 23,
+   "days": [
+    0,
+    37,
+    97,
+    187
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "clinical",
+   "assay": "Clinical blood tests and blood pressure",
+   "features": 14,
+   "n": 23,
+   "days": [
+    0,
+    37,
+    97,
+    187
+   ],
+   "evidence": "estimate"
+  },
+  {
+   "system": "clinical",
+   "assay": "Insulin resistance infusion test",
+   "features": 1,
+   "n": 23,
+   "days": [
+    0,
+    37,
+    97
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "body",
+   "assay": "Weight, body mass index and waist",
+   "features": 3,
+   "n": 23,
+   "days": [
+    0,
+    37,
+    97,
+    187
+   ],
+   "evidence": "paper"
+  },
+  {
+   "system": "exposure",
+   "assay": "Food diary",
+   "features": 1,
+   "n": 23,
+   "days": [
+    0,
+    7,
+    14,
+    21,
+    28
+   ],
+   "evidence": "estimate"
+  }
+ ],
+ "design": {
+  "randomised": false,
+  "arms": [
+   {
+    "n": 23,
+    "gives": [
+     "overfeeding",
+     "weight-loss diet"
+    ]
+   }
+  ]
+ },
+ "notes": "Everyone got the same diet, so there is no comparison group. 13 people were insulin resistant and 10 insulin sensitive; that is a trait, not a treatment. Three others left after the first tests and are not counted. Day 0 is the start of extra food. Day 37 is after 30 days of overeating and 7 days of steady weight. Day 97 is after a weight-loss diet that took about 60 days on average. Day 187 is about three months later, when only some people came back. The paper gives 90 samples in all, which would be about 21 people at the last visit if the other visits were complete. The 2,472 metabolite features include unnamed signals. The paper does not print how many blood-cell proteins were measured; the card repeats the plasma panel's 276 so that it adds nothing. The 14 clinical tests are our count of the tests named in the paper. The paper also checks its metabolites in 15 Swedish men from another study, who are not on this card."
+}

@@ -1,4 +1,4 @@
-// The AniBench study engine in JavaScript (v3.3). Same formulas as src/anibench/engine.py;
+// The AniBench study engine in JavaScript (v3.4). Same formulas as src/anibench/engine.py;
 // tests/test_parity.py checks that both give the same numbers.
 export const OBSERVE = ["within", "between", "change"], INTERVENE = ["response", "together", "personal"];
 const CONTRASTS = ["first", "second", "interaction", "policy"], PERSONAL = "*personal plan*";

@@ -29,10 +29,10 @@
       <button type="button" id="open" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 3.5h9M13 3.5h3M0 8h3M7 8h9M0 12.5h7M11 12.5h5"/><circle cx="11" cy="3.5" r="2"/><circle cx="5" cy="8" r="2"/><circle cx="9" cy="12.5" r="2"/></svg>Filters<b id="count" hidden></b></button>
     </div>
     <form class="panel" id="panel" hidden>
-      <div class="top"><div class="seg" role="group" aria-label="Which studies" id="preset"><button type="button" data-p="standard">Standard</button><button type="button" data-p="biohacking">Include biohacking</button></div><p class="note" id="shown" aria-live="polite"></p></div>
+      <div class="top"><div class="seg" role="group" aria-label="Which studies" id="preset"><button type="button" data-p="standard">Standard</button><button type="button" data-p="biohacking">Include self-run &amp; pilots</button></div><p class="note" id="shown" aria-live="polite"></p></div>
       <div><label for="min"><span>People</span><output id="minout" for="min"></output></label><input type="range" id="min" min="0" step="1"></div>
       <fieldset><legend>Paper</legend><label><input type="checkbox" name="pub" value="peer-reviewed"> Peer reviewed</label><label><input type="checkbox" name="pub" value="preprint"> Preprint</label><label><input type="checkbox" name="pub" value="none"> No paper</label></fieldset>
-      <fieldset><legend>Ethics approval</legend><label><input type="checkbox" name="eth" value="approved"> Approved</label><label><input type="checkbox" name="eth" value="self-run"> None confirmed</label></fieldset>
+      <fieldset><legend>Ethics review</legend><label><input type="checkbox" name="eth" value="approved"> Committee-reviewed</label><label><input type="checkbox" name="eth" value="self-run"> Self-run / pilot</label></fieldset>
       <div><label for="level"><span>Effect size</span></label><select id="level"></select></div>
     </form>
     <div class="seg" role="group" aria-label="How often the body was read" id="often" hidden></div>
@@ -94,7 +94,7 @@
   <section id="stress">
     <div class="head"><h2>Try to break it</h2><p>These made-up studies are built to cheat. They run on every change to the code. One result shows why we score large and small effects together: on large effects alone, five people with everything measured score as much as iPOP’s 112. Averaged over all sizes, they fall behind.</p></div>
     <div class="scroll"><table id="cheats"></table></div>
-    <h3>Held-out construct validation on real people</h3>
+    <h3>Within-dataset split-half construct validation</h3>
     <div id="validation"></div>
   </section>
 
@@ -104,7 +104,7 @@
       <div>
         <p class="formula" aria-label="credit equals m tau squared over one plus m tau squared">credit = <span class="frac"><span>m τ²</span><span>1 + m τ²</span></span></p>
         <p>Take one question, such as “does this treatment move blood proteins?”. Before the study, the true answer has a typical size <b>τ</b>. The study brings information <b>m</b>: more people, steadier measurements, tighter co-timing, longer follow-up and a fair comparison all raise it. The credit is the share of our uncertainty that the study removes.</p>
-        <p>We measured τ on real people instead of choosing it. Each system carries its Shannon bit-depth weight <b>log₂(reference features)</b> (zero tuned parameters), and each pair receives the product of the two weights. Each family contributes in proportion to its number of questions. Questions a study cannot ask count as zero.</p>
+        <p>We measured τ on real people instead of choosing it. Each system carries its parameter-free Shannon bit-depth weight <b>log₂(reference features)</b> (introduced after a phone-only app exploit broke flat weights; three separate trial and timing settings remain explicit methodological judgements), and each pair receives the product of the two weights. Each family contributes in proportion to its number of questions. Questions a study cannot ask count as zero.</p>
         <p><a href="paper.html">Read the paper</a>, or the <a href="method.html">full method</a>.</p>
       </div>
       <div class="scroll"><table id="taus"></table></div>

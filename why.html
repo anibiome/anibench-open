@@ -20,8 +20,8 @@
 <h2 id="how-it-works">How it works</h2>
 <p>The body works as one system, so we ask about it as one. AniBench lists the questions about 16 body systems: each one alone, every pair, at rest, over time and after a treatment. For every question it works out how much of our uncertainty a trial could remove:</p>
 <p><strong>credit = m τ² / (1 + m τ²)</strong></p>
-<p>Here τ is how large the true answer usually is, measured in two public human datasets. The information <em>m</em> grows with more people, more visits, steadier measurements, tighter co-timing, longer follow-up and a fair comparison. Each body system carries its Shannon bit-depth weight <code>log₂(reference features)</code> (zero tuned parameters), so a 20-item mood survey never outweighs the human proteome or epigenome. Every question counts the same, and most of them ask how two systems work together.</p>
-<p>In held-out split-half checks on real human data, the score tracks empirical recovery across 30 iPOP designs (ρ = 0.96, and ρ = 1.00 with a 5.2× gain on matched linkage and repeat-visit designs where trivial formulas are blind) and 19 plasma-exchange trials (ρ = 0.77 overall, 0.96 across randomised trials).</p>
+<p>Here τ is how large the true answer usually is, measured in two public human datasets. The information <em>m</em> grows with more people, more visits, steadier measurements, tighter co-timing, longer follow-up and a fair comparison. Each body system carries a parameter-free Shannon bit-depth weight <code>log₂(reference features)</code> (introduced after a phone-only app exploit broke flat system weights; three separate trial and timing settings remain explicit methodological judgements), so a 20-item mood survey never outweighs the human proteome or epigenome. Every question counts the same, and most of them ask how two systems work together.</p>
+<p>In within-dataset split-half checks on the same two datasets that supply the <code>τ</code> constants (iPOP and plasma exchange), the key differentiating test is the matched-cost linkage and repeat-visit check (<code>n = 5</code> iPOP designs holding people, systems and features fixed): AniBench tracks cross-system recovery with ρ = 1.00 (5.2× gain) while a simple <code>systems × log(N) × √features</code> baseline is blind (ρ = 0.00). Across all sub-designs, AniBench and the simple baseline show similar overall rank correlations (0.96 vs. 0.95 across 30 iPOP designs; 0.77 vs. 0.80 across 19 plasma-exchange trials, and 0.96 for AniBench across randomised trials).</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -113,20 +113,20 @@
 </tr>
 </tbody>
 </table></div>
-<p>The same people would score 8.2 times as high. You can ask the same about your trial, before it starts, while the design can still change.</p>
+<p>Adding functional MRI alone lifts Whole Human from 0.20 to 0.36 (+83% on unrounded scores; +80% from the two-decimal table values), and with all additions the same people score 8.2 times as high. You can ask the same about your trial, before it starts, while the design can still change.</p>
 <h2 id="use-it">Use it</h2>
 <ol type="1">
 <li><strong>Describe your trial.</strong> One line per assay: what you measure, in how many people, on which days. Or search for any trial on ClinicalTrials.gov and complete the draft.</li>
 <li><strong>Score it.</strong> Your design stays in your browser.</li>
 <li><strong>Share it.</strong> Send the card to the public list, so that others can learn from it.</li>
 </ol>
-<p>The filters choose which examples you see: number of people, type of paper and ethics approval. One switch adds biohacking, meaning self-experiments, pilots and very small studies. No filter changes a score.</p>
+<p>The filters choose which examples you see: number of people, type of paper and ethics review. One switch adds self-experiments, exploratory pilots and very small studies. No filter changes a score.</p>
 <h2 id="one-biohacker-or-a-thousand">One biohacker, or a thousand</h2>
 <p>One person who measures more than almost any trial does scores 0.01 on Whole Human. A thousand people doing the same, half of them as controls, would score 1.7. One person can learn a lot about themselves. To learn about others, more people need to do it, with a comparison.</p>
 <h2 id="what-it-does-not-say">What it does not say</h2>
-<p>It scores what a trial could teach, never whether the treatment worked. The 16 systems and their <code>log₂(F)</code> resolution weights sit in open files so anyone can inspect or change them. Held-out split-half checks verify construct validity on real iPOP and plasma-exchange data; testing prospectively whether independent studies with higher scores yielded more replicated discoveries is the decisive next step.</p>
+<p>It scores what a trial could teach, never whether the treatment worked. The 16 systems and their <code>log₂(F)</code> resolution weights sit in open files so anyone can inspect or change them. Within-dataset split-half checks on real iPOP and plasma-exchange data (the same two datasets supplying the <code>τ</code> constants) test construct validity; testing prospectively whether independent studies with higher scores yielded more replicated discoveries is the decisive next step.</p>
 <h2 id="who-we-are">Who we are</h2>
-<p>ANI is a public benefit corporation building a model of human biology. We run our own trials and are a finalist in XPRIZE Healthspan. Our trials follow the same rules as all others. hPOP (41.4%) reads the widest share of the body once among ranked examples, ELITE reads 39% (widest among interventional trials here, number 36 on Observe and 19 on Intervene), and S3WP (24.3%) and iPOP (12.6%) lead repeated dynamic reading. <a href="about.html">Our interests</a> are listed in full. We want to start this conversation, and we want your trial to beat ours.</p>
+<p>ANI is a public benefit corporation building a model of human biology. We run our own trials and are a finalist in XPRIZE Healthspan. Our trials follow the same rules as all others. ELITE (41.6%) and hPOP (41.4%) read the widest shares of the body once among ranked examples (overlapping within uncertainty), ELITE places number 36 on Observe and 17 on Intervene, and S3WP (24.3%) and iPOP (12.6%) lead repeated dynamic reading. <a href="about.html">Our interests</a> are listed in full. We want to start this conversation, and we want your trial to beat ours.</p>
 <p>We are inviting scientists who run human studies to shape the next version and publish it with us.</p>
 <p><a href="paper.html">The paper and the maths</a> · <a href="method.html">Every rule</a> · <a href="contribute.html">How to add a study</a></p>
 </main>

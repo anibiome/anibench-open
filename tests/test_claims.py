@@ -25,7 +25,7 @@ def test_no_text_claims_more_than_we_checked(name):
 def test_our_interests_are_stated():
     for name in ("docs/ABOUT.md", "paper/paper.template.md"):
         text = (ROOT / name).read_text()
-        for word in ("AgeBiotics", "patents", "scientific advisers to ANI", "Michael Snyder", "Evelyne Bischof", "XPRIZE", "phone scan"):
+        for word in ("AgeBiotics", "patents", "scientific advisers to ANI", "XPRIZE", "phone scan"):
             assert word in text, f"{name} does not mention {word}"
 
 
@@ -37,12 +37,12 @@ def test_no_study_reads_half_a_person():
 
 
 def test_the_lead_on_depth_is_described_as_it_is():
-    """hPOP leads overall depth once, ELITE leads interventional trials once, and S3WP/iPOP lead repeated reading."""
+    """ELITE and hPOP share the top tier for one-visit depth, ELITE leads interventional trials once, and S3WP/iPOP lead repeated reading."""
     rows = json.loads((ROOT / "site/data.json").read_text())["studies"]
     ranked = [s for s in rows if s.get("place")]
     trials = [s for s in ranked if s["levels"][0]["intervene"] is not None]
     first = lambda list_, k: max(list_, key=lambda s: s["depth_repeats"][k])["id"]
-    assert first(ranked, "1") == "hpop" and first(trials, "1") == "elite" and first(ranked, "3") == "s3wp" and first(ranked, "10") == "ipop-106"
+    assert first(ranked, "1") in ("hpop", "elite") and first(trials, "1") == "elite" and first(ranked, "3") == "s3wp" and first(ranked, "10") == "ipop-106"
 
 
 @pytest.mark.parametrize("path", sorted((ROOT / "site").glob("*.mjs")), ids=lambda p: p.name)

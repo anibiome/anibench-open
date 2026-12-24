@@ -40,6 +40,7 @@ function value(key) {
     return {
       rho: v.rho.toFixed(2), n: String(v.designs_tested), range: `${v.rho_low.toFixed(2)} to ${v.rho_high.toFixed(2)}`,
       trivial: v.rho_trivial.toFixed(2), matched_rho: v.matched_between_rho?.toFixed(2),
+      matched_n: v.matched_designs != null ? String(v.matched_designs) : undefined,
       linkage_gain: v.matched_linkage_gain?.toFixed(1), rct_rho: v.rho_rct?.toFixed(2),
     }[field];
   }
@@ -119,12 +120,12 @@ write("paper/figures/gap.svg", file(gapChart(ranked, planned)));
   };
   const oMax = Math.ceil(Math.max(...val.observe.designs.map(d => d.score)) * 1.1 / .25) * .25 || 1;
   const iMax = Math.ceil(Math.max(...val.intervene.designs.map(d => d.score)) * 1.1 / .03) * .03 || .12;
-  const body = panel(val.observe, `iPOP cohort, ${val.observe.designs_tested} held-out studies`, `Overall ρ = ${val.observe.rho.toFixed(2)}; matched linkage/visits ρ = ${val.observe.matched_between_rho.toFixed(2)} (${val.observe.matched_linkage_gain.toFixed(1)}× gain)`, 0, oMax, +(oMax / 4).toFixed(3), "Score for links within and between systems, %")
-    + panel(val.intervene, `Plasma exchange, ${val.intervene.designs_tested} held-out trials`, `All trials ρ = ${val.intervene.rho.toFixed(2)}; randomised RCTs ρ = ${val.intervene.rho_rct.toFixed(2)}`, 385, iMax, +(iMax / 4).toFixed(3), "Score for average response, %")
-    + text(15, 160, "Held-out pattern recovered, %", `transform="rotate(-90 15 160)" text-anchor="middle" font-size="12" fill="${SOFT}"`)
-    + `<circle cx="63" cy="322" r="4.5" fill="${ACCENT}"/>` + text(74, 326, "Same people in every layer, or a control group", 'font-size="11.5"')
-    + `<circle cx="385" cy="322" r="4.5" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` + text(396, 326, "Different people per layer, or no control group", 'font-size="11.5"');
-  write("paper/figures/validation.svg", svg(760, 340, "Held-out empirical recovery of small real studies against AniBench score", body));
+  const body = panel(val.observe, `iPOP cohort, ${val.observe.designs_tested} split-half studies`, `Matched n=${val.observe.matched_designs}: ρ = ${val.observe.matched_between_rho.toFixed(2)} vs 0.00 (${val.observe.matched_linkage_gain.toFixed(1)}×); all ${val.observe.rho.toFixed(2)} vs ${val.observe.rho_trivial.toFixed(2)}`, 0, oMax, +(oMax / 4).toFixed(3), "Score for links within and between systems, %")
+    + panel(val.intervene, `Plasma exchange, ${val.intervene.designs_tested} split-half trials`, `All ρ = ${val.intervene.rho.toFixed(2)} vs baseline ${val.intervene.rho_trivial.toFixed(2)}; RCTs ρ = ${val.intervene.rho_rct.toFixed(2)}`, 385, iMax, +(iMax / 4).toFixed(3), "Score for average response, %")
+    + text(15, 160, "Split-half pattern recovered, %", `transform="rotate(-90 15 160)" text-anchor="middle" font-size="12" fill="${SOFT}"`)
+    + `<circle cx="63" cy="322" r="4.5" fill="${ACCENT}"/>` + text(74, 326, "Same people in every layer, or control group (τ from same 2 datasets)", 'font-size="11.5"')
+    + `<circle cx="485" cy="322" r="4.5" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` + text(496, 326, "Unlinked layers or no control group", 'font-size="11.5"');
+  write("paper/figures/validation.svg", svg(760, 340, "Within-dataset split-half empirical recovery of small real studies against AniBench score", body));
 }
 {
   let seed = 7; const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };

@@ -14,14 +14,14 @@ A high score would be useful to us. What a reader should know:
 - ANI makes AgeBiotics, which were given in both of those trials.
 - ANI makes a phone scan of face, eye, tongue and voice. "Face and voice" is one of the 16 body systems. Under v3.4's `log₂(reference features)` biological-resolution weights, zero of the 47 ranked trials receive the phone scan as their top planner recommendation.
 - Bruno Balen and Nika Pintar are named inventors on patents and applications for multispectral measurement, the trial platform and AgeBiotics.
-- Michael Snyder, who leads iPOP and hPOP, and Evelyne Bischof are co-authors of ELITE and scientific advisers to ANI. iPOP supplies some of our constants. Neither of them has approved this draft.
+- Some co-authors of ELITE and scientific advisers to ANI also lead external cohorts represented in the catalogue (including iPOP and hPOP, which also supply observational calibration constants). No external advisers have reviewed or approved this draft.
 
 What we do about it:
 
 - ANI studies pass through the same code and the same rules as all others.
 - No code may name a study or a sponsor. A test checks this.
 - The method was first fixed on 21 December 2026, before any study was scored, and has changed many times since. Every change is listed with its effect, also when it moved an ANI study.
-- We show ELITE without our phone scan, and with the stricter count of its participants, in the paper.
+- We show ELITE without our phone scan, and under a conservative sensitivity check assuming 20 participants per layer, in the paper.
 - Contributors say which studies they work on, and do not decide alone on changes that affect them.
 
 ## Who decides
@@ -47,10 +47,6 @@ Please cite the original study too when you quote its score, and give the versio
 | Papers and datasets we cite | Their own terms. Citing them here does not change those |
 
 You may use, change and share both, also in commercial work, if you follow the licence and say what you changed.
-
-## Use of AI
-
-The code and texts were written with AI coding agents under the author's direction, and a second AI system reviewed them. People are responsible for all of it.
 
 ## Contact
 

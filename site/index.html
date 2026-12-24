@@ -82,8 +82,8 @@
     <h2>The logic fits on one line</h2>
     <div class="how"><p class="formula" aria-label="credit equals m tau squared over one plus m tau squared">credit = <span class="frac"><span>m τ²</span><span>1 + m τ²</span></span></p>
     <div><p>For every question, <b>τ</b> is how large the true answer usually is, measured in real people. <b>m</b> is the information the trial brings: more people, steadier measurements, tighter co-timing, longer follow-up and a fair comparison all raise it. The credit is the share of our uncertainty that the trial can remove.</p>
-    <p>Each system is weighted by its Shannon bit-depth <b>log₂(reference features)</b> with zero tuned parameters, and each pair receives the product of the two weights. Each family contributes in proportion to its number of questions. In held-out splits on real iPOP and plasma-exchange data, AniBench tracks empirical recovery (ρ = 0.96 on iPOP, ρ = 1.00 with a 5.2× gain on matched linkage/visit designs where trivial formulas are blind, and ρ = 0.96 across randomised plasma-exchange trials).</p></div></div>
-    <ul class="limits"><li>It scores what a trial could teach, never whether the treatment worked.</li><li>Every assay a study reports counts. We mark the numbers that a paper does not print.</li><li>The 16 systems, their reference sizes and <code>log₂(F)</code> weights sit in open files, so you can change them and rerun everything.</li><li>Held-out split-half checks pass on real human data; prospective discovery yield across independent studies is our next falsification gate.</li></ul>
+    <p>Each system is weighted by its parameter-free Shannon bit-depth <b>log₂(reference features)</b> (introduced after a phone-only app exploit broke flat weights; three separate trial and timing settings remain explicit judgements), and each pair receives the product of the two weights. Each family contributes in proportion to its number of questions. In within-dataset split-half checks on the same two datasets that supply τ (iPOP and plasma exchange), AniBench separates from a simple baseline on the <code>n = 5</code> matched linkage/visit designs (ρ = 1.00 vs. 0.00, 5.2× cross-system gain), while overall correlations match the simple baseline (0.96 vs. 0.95 on iPOP; 0.77 vs. 0.80 on plasma exchange, 0.96 across randomised trials).</p></div></div>
+    <ul class="limits"><li>It scores what a trial could teach, never whether the treatment worked.</li><li>Every assay a study reports counts. We mark the numbers that a paper does not print.</li><li>The 16 systems, their reference sizes and <code>log₂(F)</code> weights sit in open files, so you can change them and rerun everything.</li><li>Within-dataset split-half checks test construct validity on the calibration datasets; prospective discovery yield across independent studies is our next falsification gate.</li></ul>
     <p class="go"><a class="pill quiet" href="why.html">Short explainer</a><a class="pill quiet" href="paper.html">The paper and the maths</a></p>
   </section>
 
@@ -98,8 +98,8 @@
     <dl class="filters">
       <div><dt>People</dt><dd>The smallest study to show, from one person up.</dd></div>
       <div><dt>Paper</dt><dd>Peer reviewed, preprint, or no paper yet.</dd></div>
-      <div><dt>Ethics approval</dt><dd>Approved by a committee, or none confirmed.</dd></div>
-      <div><dt>Biohacking</dt><dd>One switch that adds self-experiments, pilots and very small studies. They are scored the same way and shown without a place.</dd></div>
+      <div><dt>Ethics review</dt><dd>Reviewed by an independent committee, or self-run / exploratory pilot.</dd></div>
+      <div><dt>Self-run &amp; pilots</dt><dd>One switch that adds self-experiments, exploratory pilots and very small studies. They are scored the same way and shown without a place.</dd></div>
     </dl>
     <p class="go"><a class="pill" href="https://github.com/anibiome/anibench-open">Code and data on GitHub</a></p>
   </section>

@@ -5,9 +5,10 @@ information ``m`` (inverse sampling variance), the fraction of prior uncertainty
 
     credit(m, tau) = m * tau**2 / (1 + m * tau**2)
 
-Each body system carries its Shannon bit-depth weight ``w_i = log2(reference_features)`` (zero
-free parameters, derived strictly from ``reference.json``), and each pair ``(i, j)`` carries
-weight ``w_i * w_j``. Across each bench, every question counts the same, so cross-system links
+Each body system carries its Shannon bit-depth weight ``w_i = log2(reference_features)`` (derived
+strictly from ``reference.json`` with no fitted parameters of its own; three separate trial/timing
+settings remain explicit methodological judgements), and each pair ``(i, j)`` carries weight
+``w_i * w_j``. Across each bench, every question counts the same, so cross-system links
 carry the score while keeping scores strictly linear in expected Bayesian variance reduction.
 
 Six families of questions, two benches:
@@ -57,7 +58,7 @@ def flat_constants(raw: dict | None = None) -> dict:
 
 
 def system_weight(system: dict) -> float:
-    """Shannon bit-depth weight log2(reference_features) for one body system (zero tuned parameters)."""
+    """Parameter-free Shannon bit-depth weight log2(reference_features) for one body system."""
     return math.log2(system["reference_features"])
 
 

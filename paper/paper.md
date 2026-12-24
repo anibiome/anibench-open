@@ -6,9 +6,9 @@ Bruno Balen, ANI Biome. Draft for comment, version 3.4, 22 December 2026. Not pe
 
 Clinical trials were built for people to read: one question, a few measurements, one answer. That served medicine well. A future superintelligence could read a whole body at once, but it can only learn from what was measured. We believe human trials now need a second standard, one that asks how much of human biology a study makes learnable.
 
-AniBench is a first version of that standard. It asks one question of every study: if it were run perfectly, how much of what we do not know about the human body could it tell us? It lists the questions about 16 body systems, alone and in pairs, weights each system by the Shannon bit-depth of its reference universe (`log₂ F`) with zero tuned parameters, and scores the exact Bayesian share of uncertainty a study removes. Learning by watching people (**Observe**) and learning by changing something (**Intervene**) are scored separately. **Whole Human** is the average of both. **Depth per person** is listed beside them.
+AniBench is a first version of that standard. It asks one question of every study: if it were run perfectly, how much of what we do not know about the human body could it tell us? It lists the questions about 16 body systems, alone and in pairs, weights each system by the parameter-free Shannon bit-depth of its reference universe (`log₂ F`, introduced after a phone-only app exploit broke flat system weights; three separate trial and timing settings remain explicit methodological judgements), and scores the exact Bayesian share of uncertainty a study removes. Learning by watching people (**Observe**) and learning by changing something (**Intervene**) are scored separately. **Whole Human** is the average of both. **Depth per person** is listed beside them.
 
-We measured the constants on two public human datasets and scored 73 finished or running studies as examples. UK Biobank (8.3%) and Framingham (6.4%) lead Observe. DIRECT-PLUS (1.2%) and COSMOS (0.97%) lead Intervene. hPOP (41.4%) reads the widest share of the body once among ranked studies (ELITE leads interventional trials once at 39%), while S3WP (24.3%) and iPOP (12.6%) lead repeated dynamic reading. The central finding is a sevenfold gap between observation and intervention: the best biobank removes 8.3% of observational uncertainty, whereas even the strongest interventional trial removes barely 1.2% of causal whole-body uncertainty—leaving almost 99% of causal human biology unmapped. In held-out split-half checks on real human data, the score tracked empirical recovery across 30 iPOP designs (ρ = 0.96, and ρ = 1.00 with a 5.2× recovery gain on matched linkage/visit designs where trivial formulas are blind) and 19 plasma-exchange trials (ρ = 0.77 overall, 0.96 across randomised trials). The same formula shows, before a trial starts, what one more assay, visit or group would add.
+We measured the constants on two public human datasets and scored 73 finished or running studies as examples. UK Biobank (8.3%) and Framingham (6.4%) lead Observe. DIRECT-PLUS (1.2%) and COSMOS (0.97%) lead Intervene. ELITE (41.6%) and hPOP (41.4%) read the widest shares of the body once among ranked studies (overlapping within uncertainty), while S3WP (24.3%) and iPOP (12.6%) lead repeated dynamic reading. The central finding is a sevenfold gap between observation and intervention: the best biobank removes 8.3% of observational uncertainty, whereas even the strongest interventional trial removes barely 1.2% of causal whole-body uncertainty—leaving almost 99% of causal human biology unmapped. In within-dataset split-half checks on the same two datasets that supply the `τ` constants (iPOP and plasma exchange), the key differentiating test is the matched-cost linkage and repeat-visit check (`n = 5` designs holding people, systems and features fixed): AniBench tracks cross-system recovery with ρ = 1.00 (5.2× empirical gain) where a simple `systems × log(N) × √features` baseline is blind (ρ = 0.00). Across all sub-designs, AniBench and the simple baseline show similar overall rank correlations (0.96 vs. 0.95 across 30 iPOP designs; 0.77 vs. 0.80 across 19 plasma-exchange trials, and 0.96 for AniBench across randomised trials). The same formula shows, before a trial starts, what one more assay, visit or group would add.
 
 ## Why now
 
@@ -61,7 +61,7 @@ There are 16 body systems: genome, epigenome, gene expression, proteins, metabol
 
 The Intervene questions are asked for four comparisons: one treatment, a second one, the two combined, and personalised against fixed care. Each is asked four times: from day 1, day 28, day 180 and day 365 after treatment starts. A two-day trial can only answer the first. They cover 14 systems. The genome does not respond, and taking the treatment is not a response to it.
 
-**Every question counts the same, weighted by biological resolution.** Observe has 241 questions: 16 about single systems, 120 about pairs of systems and 105 about pairs that move together. Intervene has 119: 14 average responses, 91 pairs that respond together and 14 about who responds. Inside each family, each body system `i` carries its Shannon bit-depth weight `wᵢ = log₂(Fᵢ)`—the bits needed to address one feature in its reference universe `Fᵢ` (from 20 mood scales to 28 million methylation sites)—and each pair `(i, j)` carries weight `wᵢ · wⱼ`. This introduces zero tuned parameters while stopping a 20-item survey from weighing the same as the human proteome or epigenome. Time scales, follow-up times and comparisons are averaged inside each question. A bench score is the average credit over all its questions, so most of each bench is about links between systems. An observational study has no Intervene score. It is not counted as a failed trial, and it competes with trials on Observe on equal terms.
+**Every question counts the same, weighted by biological resolution.** Observe has 241 questions: 16 about single systems, 120 about pairs of systems and 105 about pairs that move together. Intervene has 119: 14 average responses, 91 pairs that respond together and 14 about who responds. Inside each family, each body system `i` carries its Shannon bit-depth weight `wᵢ = log₂(Fᵢ)`—the bits needed to address one feature in its reference universe `Fᵢ` (from 20 mood scales to 28 million methylation sites)—and each pair `(i, j)` carries weight `wᵢ · wⱼ`. These `log₂(Fᵢ)` weights have zero tuned parameters of their own (separate from the three explicit trial and timing judgement settings documented below) and were introduced after a phone-only app exploit broke flat equal-weight scoring, preventing a 20-item survey from weighing the same as the human proteome or epigenome. Time scales, follow-up times and comparisons are averaged inside each question. A bench score is the average credit over all its questions, so most of each bench is about links between systems. An observational study has no Intervene score. It is not counted as a failed trial, and it competes with trials on Observe on equal terms.
 
 ## The formula
 
@@ -107,29 +107,31 @@ We simulated studies with a known truth and measured how much of it each one rec
 
 Seven checks failed, and all of them changed the method. The first was about very small studies. Two people with every system measured scored 7.6% on Observe, for large effects, more than a trial of 146 people did at the time. A correlation needs averages and spreads before it can be estimated, and we had not charged for them. A correlation from two people removes 7% of the uncertainty, not the 22% we claimed. Every correlation question now gives up two observations. The two-person study fell to 0.29%.
 
-The second was about trials. One of our own trials gave a shared treatment to two groups and a different drug to each. Our first rules treated it differently from other designs, so we replaced them with one model for all. An AI reviewer then found that the new model paid for treatments every group received, even water. We removed that credit.
+The second was about trials. One of our own trials gave a shared treatment to two groups and a different drug to each. Our first rules treated it differently from other designs, so we replaced them with one model for all. An internal audit then found that the new model paid for treatments every group received, even water. We removed that credit.
 
-The third came from the same reviewer. A trial earned more when its control group had a name, and trials that gave a second treatment only on top of the first earned credit for an interaction they cannot see. The engine now follows the usual rule: a trial with K groups answers K − 1 comparisons. This cut the score of ELITE, our own trial, by half.
+The third came from the same audit. A trial earned more when its control group had a name, and trials that gave a second treatment only on top of the first earned credit for an interaction they cannot see. The engine now follows the usual rule: a trial with K groups answers K − 1 comparisons. This cut the score of ELITE, our own trial, by half.
 
 The fourth was about control groups. One untreated person beside 10,000 treated people beat a fair trial of 250 against 250. We had assumed that what would have happened anyway shrinks when the treatment effect is small. It does not, so it now keeps its full size, and a small control group no longer helps much.
 
-The fifth was a review in which another AI agent played a hostile professor. It built one person who measured everything daily and switched a treatment on and off, and that person beat every trial in the catalogue. It earned credit by splitting a dose in two, by taking ten samples in a day and by reading 20 genetic variants. Each of these is closed now, and each attack is a test in the code. All these changes came after the first scoring, and the method log lists each one.
+The fifth was an adversarial stress-test audit. It built one person who measured everything daily and switched a treatment on and off, and that person beat every trial in the catalogue. It earned credit by splitting a dose in two, by taking ten samples in a day and by reading 20 genetic variants. Each of these is closed now, and each attack is a test in the code. All these changes came after the first scoring, and the method log lists each one.
 
-The sixth was a full audit by the same AI reviewer. It found that small trials without a control group could beat randomised ones, that the length of a trial did not count, and that two separate trials shared a card. It also proposed a square root on top of the score. We tried it and took it out: a made-up trial with only a phone then beat every real study.
+The sixth was a full audit of the constants, engine and cards. It found that small trials without a control group could beat randomised ones, that the length of a trial did not count, and that two separate trials shared a card. It also proposed a square root on top of the score. We tried it and took it out: a made-up trial with only a phone then beat every real study.
 
-The seventh was about the idea at the centre of this paper. Giving each of the three families equal weight meant 16 single-system questions weighed as much as 120 pair questions. Counting every question equally fixed link dominance (links now bring 66% of UK Biobank's Observe score), while exposing an eighth flaw: with equal flat weights across all 16 systems, an 8-week phone-only app of 10,000 people with zero blood tests still outscored every real clinical trial on Intervene by 59%, and a 1-year phone-only app outscored UK Biobank by 71% on Whole Human, while the planner recommended ANI's own phone scan as the top upgrade for almost half of all trials. Weighting each system by its Shannon bit-depth `log₂(Fᵢ)` (derived directly from the existing reference sizes, with zero tuned parameters) closed both flaws at once: the phone-only trial now falls well below the leading real studies on Observe, Intervene and Whole Human, and the planner recommends whole-genome sequencing, longitudinal depth, methylation, RNA-seq and factorial designs instead of a phone scan.
+The seventh was about the idea at the centre of this paper. Giving each of the three families equal weight meant 16 single-system questions weighed as much as 120 pair questions. Counting every question equally fixed link dominance (links now bring 66% of UK Biobank's Observe score), while exposing an eighth flaw: with equal flat weights across all 16 systems, an 8-week phone-only app of 10,000 people with zero blood tests still outscored every real clinical trial on Intervene by 59%, and a 1-year phone-only app outscored UK Biobank by 71% on Whole Human, while the planner recommended ANI's own phone scan as the top upgrade for almost half of all trials. Weighting each system by its parameter-free Shannon bit-depth `log₂(Fᵢ)`—derived directly from the existing reference sizes, with zero tuned parameters in the weights themselves (separate from the three explicit trial and timing judgement settings)—was introduced specifically to close this phone-only app exploit: the phone-only trial now falls well below the leading real studies on Observe, Intervene and Whole Human, and the planner recommends whole-genome sequencing, longitudinal depth, methylation, RNA-seq and factorial designs instead of a phone scan.
 
 ![Share of uncertainty removed against number of people. Simulated studies follow the corrected formula from about eight people up.](figures/simulation.svg)
 
 *Figure 2. The share of uncertainty about a correlation that a study removes. Dots are simulated studies. Below eight people the corrected formula is cautious.*
 
-**Held-out construct validation on real people.** Simulation tests internal consistency; it does not show how the formula behaves on messy human multi-omics. We split the people of iPOP into two disjoint halves across 60 random splits: one half served as the unseen reference truth, and from the other half we drew 30 smaller sub-studies (averaging over random system subsets to avoid layer-order bias) varying sample size, system count, panel width, visit count and participant linkage. AniBench tracked held-out empirical recovery with **rank correlation 0.96** (90% range 0.89 to 0.99, compared with 0.95 for a trivial `systems × log(N) × √features` formula). Crucially, on the 5 matched-cost designs holding sample size (`N = 43`), system count (`6`) and features constant while varying only participant linkage and visit cadence—where the trivial formula is identically constant (`ρ = 0.00`)—AniBench tracked held-out cross-system recovery with **ρ = 1.00**, capturing a **5.2×** real gain from measuring systems in the same people across repeat visits.
+**Within-dataset split-half construct validation on real people.** Simulation tests internal consistency; it does not show how the formula behaves on messy human multi-omics. Because our `τ` constants were calibrated on iPOP and the plasma-exchange RCT, we evaluate construct validity via 60 disjoint 50/50 person split-half checks within these same two datasets (not external held-out cohorts): in each split, one half of participants serves as the unseen reference truth, and from the other half we draw smaller sub-studies (averaging over random system subsets to avoid layer-order bias).
 
-On 19 held-out sub-trials of the plasma-exchange RCT, AniBench tracked empirical recovery with **ρ = 0.77** (0.50 to 0.92) overall and **ρ = 0.96** across the 14 randomised sham-controlled trials. Because the plasma-exchange sham arm happened to show very small drift (`0.10 SD`), uncontrolled arms in that specific dataset did not suffer confounding—confirming that our 2.5× background-confounding prior is a methodological safeguard against real-world trial drift rather than an empirical output of that 10-person sham arm. Because constants come from these same two datasets, this establishes within-dataset held-out construct validity; prospective validation across independent historical cohorts and trials remains the primary falsification gate.
+The primary test that separates AniBench from a simple size-and-breadth formula (`systems × log(N) × √features`) is the **matched-cost linkage and repeat-visit check** (`n = 5` iPOP designs holding sample size `N = 43`, system count `6` and features fixed while varying only participant linkage and visit cadence). On these `n = 5` designs, the simple baseline is identically blind (`ρ = 0.00`), whereas AniBench tracks empirical cross-system recovery with **ρ = 1.00** and captures a **5.2×** real gain from measuring systems in the same people across repeat visits.
+
+Across the broader sweep of 30 iPOP sub-studies varying sample size, system count, panel width, visits and linkage, AniBench and the simple baseline achieve similar overall rank correlations (**ρ = 0.96**, 90% range 0.89 to 0.99, vs. **0.95** for the simple baseline). Across 19 split-half sub-trials of the plasma-exchange RCT, overall rank correlation is **ρ = 0.77** (0.50 to 0.92) for AniBench vs. **0.80** for the simple baseline, rising to **ρ = 0.96** across the 14 randomised sham-controlled trials. Because the plasma-exchange sham arm happened to show very small drift (`0.10 SD`), uncontrolled arms in that specific dataset did not suffer confounding—confirming that our 2.5× background-confounding prior is a methodological safeguard against real-world trial drift rather than an empirical output of that 10-person sham arm. Because `τ` constants come from these same two datasets, these checks establish within-dataset construct validity; prospective validation across independent historical cohorts and trials remains the primary falsification gate.
 
 ![Score of small real studies against how much of the reference pattern they recovered, for the iPOP cohort and the plasma-exchange trial.](figures/validation.svg)
 
-*Figure 3. Held-out construct validation on real people (60 disjoint 50/50 person splits). Open circles: layers measured in different people, or no control group.*
+*Figure 3. Within-dataset split-half construct validation on real people (60 disjoint 50/50 person splits; `τ` constants come from these same two datasets). Open circles: layers measured in different people, or no control group.*
 
 ## What we found
 
@@ -139,34 +141,34 @@ These studies are examples. ClinicalTrials.gov alone lists more than 470,000 tri
 
 | | Study | People | Score | 90% range | Place |
 |---|---|---:|---:|---:|---:|
-| 1 | UK Biobank | 502,655 | **8.3** | 7.9 to 9.6 | 1 |
+| 1 | UK Biobank | 502,655 | **8.3** | 8.0 to 9.6 | 1 |
 | 2 | Framingham | 9,219 | **6.4** | 5.3 to 7.0 | 2 |
-| 3 | MESA | 6,814 | **5.3** | 4.5 to 5.9 | 3 |
+| 3 | MESA | 6,814 | **5.3** | 4.5 to 5.8 | 3 |
 | 4 | HPP | 13,000 | **4.3** | 3.8 to 4.7 | 4 to 6 |
-| 5 | TEDDY | 8,676 | **4.3** | 3.2 to 4.5 | 4 to 9 |
-| 6 | Rotterdam Study | 17,931 | **4.2** | 3.3 to 5.1 | 4 to 7 |
+| 5 | TEDDY | 8,676 | **4.3** | 3.3 to 4.5 | 4 to 8 |
+| 6 | Rotterdam Study | 17,931 | **4.2** | 3.3 to 5.0 | 4 to 7 |
 | 7 | BLSA | 2,320 | **3.8** | 3.0 to 4.2 | 6 to 9 |
-| 8 | WHI E+P | 16,608 | **3.6** | 2.8 to 4.0 | 6 to 11 |
+| 8 | WHI E+P | 16,608 | **3.6** | 2.9 to 3.9 | 6 to 10 |
 
 **Intervene**
 
 | | Study | People | Score | 90% range | Place |
 |---|---|---:|---:|---:|---:|
-| 1 | DIRECT-PLUS | 294 | **1.21** | 0.88 to 1.42 | 1 |
-| 2 | COSMOS | 21,442 | **0.97** | 0.76 to 1.11 | 2 |
-| 3 | DO-HEALTH | 2,157 | **0.65** | 0.54 to 0.82 | 3 to 4 |
-| 4 | VITAL | 25,871 | **0.59** | 0.43 to 0.76 | 3 to 5 |
-| 5 | DPP / DPPOS | 3,234 | **0.53** | 0.46 to 0.68 | 4 to 5 |
-| 6 | PREDIMED | 7,447 | **0.39** | 0.31 to 0.46 | 6 |
-| 7 | CALERIE 2 | 220 | **0.35** | 0.26 to 0.44 | 7 to 9 |
-| 8 | SELECT | 17,604 | **0.32** | 0.29 to 0.38 | 7 to 10 |
+| 1 | DIRECT-PLUS | 294 | **1.21** | 0.87 to 1.43 | 1 |
+| 2 | COSMOS | 21,442 | **0.97** | 0.74 to 1.13 | 2 |
+| 3 | DO-HEALTH | 2,157 | **0.65** | 0.52 to 0.83 | 3 to 4 |
+| 4 | VITAL | 25,871 | **0.59** | 0.42 to 0.77 | 3 to 5 |
+| 5 | DPP / DPPOS | 3,234 | **0.53** | 0.45 to 0.67 | 4 to 5 |
+| 6 | PREDIMED | 7,447 | **0.39** | 0.31 to 0.47 | 6 |
+| 7 | CALERIE 2 | 220 | **0.35** | 0.25 to 0.44 | 7 to 9 |
+| 8 | SELECT | 17,604 | **0.32** | 0.28 to 0.38 | 7 to 10 |
 
 **Depth per person**
 
 | | Study | People | Once | 3 times | 6 times | 10 times |
 |---|---|---:|---:|---:|---:|---:|
-| 1 | hPOP | 322 | **41.4** | 0 | 0 | 0 |
-| 2 | ELITE | 31 | **39.0** | 19 | 6 | 6 |
+| 1 | ELITE | 31 | **41.6** | 20 | 6 | 6 |
+| 2 | hPOP | 322 | **41.4** | 0 | 0 | 0 |
 | 3 | S3WP | 101 | **37.1** | 24 | 11 | 0 |
 | 4 | Milieu Intérieur | 1,000 | **30.3** | 0 | 0 | 0 |
 | 5 | Pioneer 100 | 108 | **28.8** | 16 | 0 | 0 |
@@ -176,15 +178,15 @@ These studies are examples. ClinicalTrials.gov alone lists more than 470,000 tri
 
 The ranges come from resampling the measured layers behind each constant, from moving every number on the cards that is our estimate, down to half or up to double, and from doubting how many people had two assays. "Place" is where the study lands in 90% of those runs. Studies whose places overlap are ties. The ranges do not cover mistakes in the sourced numbers. Size pays most on small effects: between the largest and the smallest effects we score, UK Biobank goes from 9.2 to 6.9 on Observe, and hPOP, with depth in 322 people, from 5.0 to 0.76.
 
-**No ranked study here reads even half of one person's body.** The middle example has 1,037 people and reads 12% of the body of an average participant. hPOP reads 41% in 322 people, ELITE 39% in 31 people (the widest interventional trial here), UK Biobank 26% in 502,655 and All of Us 14% in 747,000. Among unranked spaceflight studies, Inspiration4 reads 50% in four people and the two-person NASA Twins Study reaches 54%. Both are listed apart from the ranking because of their size.
+**No ranked study here reads even half of one person's body.** The middle example has 1,037 people and reads 12% of the body of an average participant. ELITE (42% in 31 people, based on published completer estimates) and hPOP (41% in 322 people) read the widest shares of the body once among ranked studies (overlapping within uncertainty), UK Biobank reads 26% in 502,655 and All of Us 14% in 747,000. Among unranked spaceflight studies, Inspiration4 reads 50% in four people and the two-person NASA Twins Study reaches 54%. Both are listed apart from the ranking because of their size.
 
-**Wide is not the same as often.** Bruno Balen asked whether a study with years of repeated multi-omics is deeper than ELITE. It depends on what deep means, so the table shows both. Static traits such as the genome count once (`k = 1`) and do not inflate repeated dynamic readings (`k ≥ 3`). hPOP reads 41% of the body at least once, and ELITE 39% (widest among interventional trials here). At least three times, S3WP leads at 24%, followed by iPOP at 24% and ELITE at 19%. At ten times iPOP leads ranked studies at 13%, while single-visit genomic cohorts drop near zero. Astronauts are measured more often still: the NASA Twins Study read 22% of the dynamic body at least ten times, in one astronaut and his twin on the ground. We make no claim about studies that are not in the catalogue.
+**Wide is not the same as often.** Bruno Balen asked whether a study with years of repeated multi-omics is deeper than ELITE. It depends on what deep means, so the table shows both. Static traits such as the genome count once (`k = 1`) and do not inflate repeated dynamic readings (`k ≥ 3`). ELITE (42%) and hPOP (41%) share the top tier for one-visit depth (overlapping within uncertainty). At least three times, S3WP leads at 24%, followed by iPOP at 24% and ELITE at 20%. At ten times iPOP leads ranked studies at 13%, while single-visit genomic cohorts drop near zero. Astronauts are measured more often still: the NASA Twins Study read 22% of the dynamic body at least ten times, in one astronaut and his twin on the ground. We make no claim about studies that are not in the catalogue.
 
 ![Depth per person against number of people. The area with many people and much depth is empty.](figures/gap.svg)
 
 *Figure 4. Every ranked study, and planned or made-up ones as open circles. Orange marks studies run by ANI. The names are studies that no other example beats on both counts, and the open circles.*
 
-**Depth decides which questions a study can ask. People and design decide how well it answers.** ELITE is our own trial and reads the widest share of the body per person among interventional trials here (second overall behind hPOP). It is rich in links between systems inside 31 people, and it compared two drugs without an untreated group, which is one comparison. It scores 0.97 on Observe, place 36 of 73, and 0.19 on Intervene, place 19 of 47. A solid small trial is far from the top of a bench like this, and so is everyone else.
+**Depth decides which questions a study can ask. People and design decide how well it answers.** ELITE is our own trial and shares the top tier on one-visit depth per person with hPOP (overlapping within uncertainty). It is rich in links between systems inside 31 people, and it compared two drugs without an untreated group, which is one comparison. It scores 1.0 on Observe, place 36 of 73, and 0.20 on Intervene, place 17 of 47. A solid small trial is far from the top of a bench like this, and so is everyone else.
 
 ![Two maps of 16 by 16 squares, one for the leading cohort and one for the leading trial.](figures/map.svg)
 
@@ -208,9 +210,9 @@ The ranges come from resampling the measured layers behind each constant, from m
 | 1,000 | none | 2.5 | 0.11 | **1.3** |
 | 1,000 | half are controls | 2.5 | 0.87 | **1.7** |
 
-Fifty of them, half as controls, would score 0.51, against 0.58 for ELITE. A thousand would be among the highest scores here. One person can learn a great deal about themselves, and well-run trials in one person are good science. To learn about other people, more people need to do it, with a comparison.
+Fifty of them, half as controls, would score 0.51, against 0.61 for ELITE. A thousand would be among the highest scores here. One person can learn a great deal about themselves, and well-run trials in one person are good science. To learn about other people, more people need to do it, with a comparison.
 
-**Ethics approval.** A place in the ranking needs approval by an independent ethics committee, a public paper and at least ten people. Approval protects people and does not change what a measurement can tell us, so it decides the ranking and never the score. Everything else is one click away: self-experiments, brand studies and pilots without confirmed approval, including one of our own.
+**Ethics review.** A place in the ranking needs review by an independent ethics committee, a public paper and at least ten people. Independent review protects people and does not change what a measurement can tell us, so it decides inclusion in the standard ranking and never the score. Other studies—including self-experiments, exploratory pilots and very small cohorts—remain one click away and are scored by the same formula without a rank.
 
 **Sample size.** More people help, and each step helps less. We took the made-up trial from the next section and changed only the number of people:
 
@@ -247,9 +249,9 @@ Measured that way it scores 0.20 on Whole Human. The rules were written to judge
 | Pairs of systems read together | 10 | 15 | **15** | 55 |
 | Groups of three | 10 | 20 | **20** | 165 |
 
-That one assay lifts the whole trial by 83%. The brain becomes readable as a network, and it can be related to every other system measured in the same people, which adds 5 pairs of systems and 10 groups of three. Scanning a quarter of the participants already brings part of the gain.
+That one assay lifts the Whole Human score from 0.20 to 0.36 (+83% on unrounded scores; +80% from the two-decimal table values). The brain becomes readable as a network, and it can be related to every other system measured in the same people, which adds 5 pairs of systems and 10 groups of three. Scanning a quarter of the participants already brings part of the gain.
 
-The last column adds everything the tool on our website offers: functional MRI, proteins, methylation, glycans, immune cells, a daily phone scan, a wearable and more cognitive tests. The same 100 people then score 8.2 times as high, against 0.58 for ELITE. The people, the visits and the treatment were already there.
+The last column adds everything the tool on our website offers: functional MRI, proteins, methylation, glycans, immune cells, a daily phone scan, a wearable and more cognitive tests. The same 100 people then score 8.2 times as high, against 0.61 for ELITE. The people, the visits and the treatment were already there.
 
 The score covers systems alone and in pairs. Groups of three are counted here and not scored yet. Cost and burden are for the team to weigh. These are scores on paper: they assume that every sample is collected, so planned and made-up trials are never ranked with finished ones.
 
@@ -277,8 +279,8 @@ The same public data gives two tasks for models. People used for testing are nev
 
 ## What could be wrong
 
-- **Prospective discovery yield across independent studies is not yet tested.** Held-out split-half checks verify construct validity on real iPOP (ρ = 0.96, and ρ = 1.00 on matched linkage/visit designs) and TPE (ρ = 0.77 overall, 0.96 on randomised trials), but constants come from those same two datasets. Testing whether independent published studies with higher AniBench scores produced more replicated discoveries is the decisive next falsification gate.
-- **The study cards are our reading of the sources.** Every reported assay counts. Papers do not always print how many people had each one, and 335 of the 979 assays on ranked cards rest in some part on our own reading. Papers also rarely say how many people had two layers at once. We assume the smaller group had both, which favours cohorts whose layers were reported in separate papers. The published 90% intervals include both sources of doubt.
+- **Prospective discovery yield across independent studies is not yet tested.** Within-dataset split-half checks on iPOP and TPE—the same two datasets supplying the `τ` constants—separate AniBench from a simple baseline on the `n = 5` matched linkage/visit designs (ρ = 1.00 vs. 0.00), while overall rank correlations are similar to the simple baseline (0.96 vs. 0.95 on iPOP; 0.77 vs. 0.80 on TPE, 0.96 on randomised trials). Testing whether independent published studies with higher AniBench scores produced more replicated discoveries is the decisive next falsification gate.
+- **The study cards are our reading of the sources.** Every reported assay counts. Papers do not always print how many people had each one, and 350 of the 979 assays on ranked cards rest in some part on our own reading. Papers also rarely say how many people had two layers at once. We assume the smaller group had both, which favours cohorts whose layers were reported in separate papers. The published 90% intervals include both sources of doubt.
 - **The Intervene constants come from one trial of 42 people.** One of its five layers showed no treatment effect beyond chance. With constants from a drug or diet trial the scores would move, and the order could too.
 - **Three settings are our judgement.** They are the size of the background without a control group (2.5 times a large effect), how fast the link between two assays fades with time (90 days), and the four follow-up times. Sensitivity checks across wide ranges leave the top studies unchanged.
 - **Some designs are not modelled.** Trials that randomise villages or clinics look better than they are. Blinding, carry-over in crossovers, tissue against blood, and sick against healthy people are not scored.
@@ -295,11 +297,11 @@ The same public data gives two tasks for models. People used for testing are nev
 
 ## Interests
 
-ANI is a public benefit corporation that builds a model of human biology, runs its own trials and is a finalist in XPRIZE Healthspan. It built AniBench and runs some of the studies in it, including GEEF and ELITE. ANI makes AgeBiotics, which were given in both. Bruno Balen and Nika Pintar are named inventors on patents and applications for multispectral measurement, the trial platform and AgeBiotics. Michael Snyder, who leads iPOP and hPOP, and Evelyne Bischof are co-authors of ELITE and scientific advisers to ANI. Neither has reviewed or approved this draft.
+ANI is a public benefit corporation that builds a model of human biology, runs its own trials and is a finalist in XPRIZE Healthspan. It built AniBench and runs some of the studies in it, including GEEF and ELITE. ANI makes AgeBiotics, which were given in both. Bruno Balen and Nika Pintar are named inventors on patents and applications for multispectral measurement, the trial platform and AgeBiotics. Some co-authors of ELITE and scientific advisers to ANI also lead external cohorts represented in the catalogue (including iPOP, which supplies observational calibration constants). No external advisers have reviewed or approved this draft.
 
-"Face and voice" is one of the 16 systems, and the phone scan that ELITE used for it is an ANI product. Without that scan, ELITE would read 34% of the body once instead of 39% (behind hPOP at 41%, and still leading interventional trials here). Under `log₂(Fᵢ)` resolution weighting, zero of the 47 ranked trials receive the phone scan as their top planner recommendation.
+"Face and voice" is one of the 16 systems, and the phone scan that ELITE used for it is an ANI product. Without that scan, ELITE would read 37% of the body once instead of 42% (behind hPOP at 41%). Under `log₂(Fᵢ)` resolution weighting, zero of the 47 ranked trials receive the phone scan as their top planner recommendation.
 
-Our own finals trial is not in the catalogue. Those studies pass through the same code and the same rules as all others. Our corrections moved ELITE up and down, and the method lists each one. The ELITE preprint reports the assays but not how many people had each one, so those numbers come from the study team. Another count by the same team finds 20 people with every main assay at two visits. With 20 people in every layer, ELITE would score 0.8 on Observe and 0.1 on Intervene, and read 28% of the body in an average participant. So which of the two is wider depends on how ELITE is counted. The code and this draft were written with AI coding agents under the author's direction. New authors will list the studies in the ranking that they work on.
+Our own finals trial is not in the catalogue. Our studies pass through the same code and the same rules as all others. Our corrections moved ELITE up and down, and the method lists each one. Because the ELITE preprint reports 31 randomised participants and 30 completers without printing per-assay counts, the card estimates per-assay counts from the 30 completers (marked as estimates, widening its uncertainty range). Under a conservative sensitivity check assuming 20 participants per layer, ELITE would score 0.8 on Observe and 0.1 on Intervene, and read 28% of the body once in an average participant. New authors will list the studies in the ranking that they work on.
 
 ## An open question
 

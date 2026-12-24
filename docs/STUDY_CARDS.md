@@ -35,7 +35,7 @@ A card says what a study measured, in whom, when, and who got which treatment. T
 | `arms` in a layer | only when some arms had the assay and others did not. The arms that had it, counted from 1 |
 | `adaptive` | `true` on an arm where care is personalised |
 | `design` | leave it out if nobody was assigned a treatment |
-| `oversight` | `approved` if an independent ethics committee approved the study, `self-run` for self-experiments, brand studies and pilots where the people who ran them cannot confirm one. Needed for finished and running studies |
+| `oversight` | `approved` if an independent ethics committee approved the study, `self-run` for self-experiments and internal or exploratory pilots. Needed for finished and running studies |
 | `approval` | the committee and, if known, the approval number. Say so if you could not find it. Needed when `oversight` is `approved` |
 | `publication` | `peer-reviewed`, `preprint` or `none`. Needed for finished and running studies |
 

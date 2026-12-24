@@ -32,145 +32,145 @@
    }
   ]
  },
- "notes": "Assays and panel sizes follow the ELITE preprint (October 2026). It does not print how many people have each assay, so those counts come from the team inventory: people with results at the last visit. The middle blood sample was a dried spot; the clinic drew blood at the start and the end. Both groups got metformin and AgeBiotics. Semaglutide against empagliflozin is randomised. The shared part can only be read as before against after. The middle visit is taken as day 28. Methylation counts the 1.1 million sites in the verified table, not the 28 million that sequencing can reach. Grip strength and leg press were also measured and are not in the inventory yet. Another team count finds 20 people with every main assay at two visits; the paper gives the score with 20 people in every layer. The NULISAseq CNS Disease Panel is one panel of 120 proteins. The manufacturer's public target list (alamarbio.com/nulisa-cns-disease-panel-target-list) puts 52 of its targets under inflammation. Those go to immune and the other 68 to proteome. We use the manufacturer's groups as they stand: a few inflammation entries, such as GFAP and CRH, are arguable, and IL-6 receptor and SAA1 sit in other groups. The list online now has 131 targets; that the 120-protein version has the same 52 comes from a University of Wisconsin copy of the list. The kit lot used in ELITE is not printed.",
+ "notes": "Assays and panel sizes follow the ELITE preprint (October 2026), which reports 31 randomised participants and 30 completers without printing per-assay counts; per-assay counts are estimated from the 30 completers and marked as estimates. The middle blood sample was a dried spot; the clinic drew blood at the start and the end. Both groups got metformin and AgeBiotics. Semaglutide against empagliflozin is randomised. The shared part can only be read as before against after. The middle visit is taken as day 28. Methylation counts the 1.1 million analysed sites rather than the 28 million sites in the human reference. The paper also reports a conservative sensitivity check assuming 20 participants per layer. The NULISAseq CNS Disease Panel is one panel of 120 proteins. The manufacturer's public target list (alamarbio.com/nulisa-cns-disease-panel-target-list) puts 52 of its targets under inflammation. Those go to immune and the other 68 to proteome. We use the manufacturer's groups as they stand: a few inflammation entries, such as GFAP and CRH, are arguable, and IL-6 receptor and SAA1 sit in other groups. The list online now has 131 targets; that the 120-protein version has the same 52 comes from a University of Wisconsin copy of the list. The kit lot used in ELITE is not printed.",
  "layers": [
   {
    "system": "epigenome",
-   "assay": "Whole-genome methylation, verified sites",
+   "assay": "Whole-genome methylation, analysed sites",
    "features": 1109686,
-   "n": 29,
+   "n": 30,
    "days": [
     0,
     56
    ],
    "evidence": "paper",
-   "n_source": "team"
+   "n_source": "estimate"
   },
   {
    "system": "transcriptome",
    "assay": "Blood-cell RNA-seq",
    "features": 22531,
-   "n": 26,
+   "n": 30,
    "days": [
     0,
     56
    ],
    "evidence": "paper",
-   "n_source": "team"
+   "n_source": "estimate"
   },
   {
    "system": "proteome",
    "assay": "Olink Reveal, dried blood",
    "features": 1034,
-   "n": 28,
+   "n": 30,
    "days": [
     0,
     28,
     56
    ],
    "evidence": "paper",
-   "n_source": "team"
+   "n_source": "estimate"
   },
   {
    "system": "proteome",
    "assay": "NULISA panel, brain and other proteins, dried blood",
    "features": 68,
-   "n": 27,
+   "n": 30,
    "days": [
     0,
     28,
     56
    ],
    "evidence": "paper",
-   "n_source": "team"
+   "n_source": "estimate"
   },
   {
    "system": "metabolome",
    "assay": "NMR metabolites",
    "features": 105,
-   "n": 28,
+   "n": 30,
    "days": [
     0,
     28,
     56
    ],
    "evidence": "paper",
-   "n_source": "team"
+   "n_source": "estimate"
   },
   {
    "system": "glycome",
    "assay": "IgG glycan peaks",
    "features": 27,
-   "n": 28,
+   "n": 30,
    "days": [
     0,
     56
    ],
    "evidence": "paper",
-   "n_source": "team"
+   "n_source": "estimate"
   },
   {
    "system": "microbiome",
    "assay": "Tongue metagenomes",
    "features": 1000,
-   "n": 29,
+   "n": 30,
    "days": [
     0,
     28,
     56
    ],
    "evidence": "paper",
-   "n_source": "team"
+   "n_source": "estimate"
   },
   {
    "system": "microbiome",
    "assay": "Stool metagenomes",
    "features": 1000,
-   "n": 25,
+   "n": 30,
    "days": [
     0,
     28,
     56
    ],
    "evidence": "paper",
-   "n_source": "team"
+   "n_source": "estimate"
   },
   {
    "system": "immune",
    "assay": "NULISA panel, inflammation proteins, dried blood",
    "features": 52,
-   "n": 27,
+   "n": 30,
    "days": [
     0,
     28,
     56
    ],
    "evidence": "paper",
-   "n_source": "team"
+   "n_source": "estimate"
   },
   {
    "system": "clinical",
    "assay": "Blood counts, chemistry and hormones",
    "features": 67,
-   "n": 25,
+   "n": 30,
    "days": [
     0,
     56
    ],
    "evidence": "paper",
-   "n_source": "team"
+   "n_source": "estimate"
   },
   {
    "system": "body",
    "assay": "Body scan, exercise test, strength and mobility",
    "features": 144,
-   "n": 29,
+   "n": 30,
    "days": [
     0,
     56
    ],
    "evidence": "paper",
-   "n_source": "team"
+   "n_source": "estimate"
   },
   {
    "system": "cognition",
@@ -182,45 +182,45 @@
     56
    ],
    "evidence": "paper",
-   "n_source": "team"
+   "n_source": "estimate"
   },
   {
    "system": "mood",
    "assay": "Anxiety, depression, sleep and wellbeing scales",
    "features": 4,
-   "n": 16,
+   "n": 30,
    "days": [
     0,
     56
    ],
    "evidence": "paper",
-   "n_source": "team"
+   "n_source": "estimate"
   },
   {
    "system": "appearance",
    "assay": "Daily face, eye, tongue, wrist and voice scan",
    "features": 14648,
-   "n": 31,
+   "n": 30,
    "days": {
     "every": 1,
     "for": 56,
     "from": 0
    },
    "evidence": "paper",
-   "n_source": "team"
+   "n_source": "estimate"
   },
   {
    "system": "daily",
    "assay": "Daily questions in the app",
    "features": 6,
-   "n": 28,
+   "n": 30,
    "days": {
     "every": 1,
     "for": 56,
     "from": 0
    },
    "evidence": "paper",
-   "n_source": "team"
+   "n_source": "estimate"
   },
   {
    "system": "exposure",

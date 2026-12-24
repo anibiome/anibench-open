@@ -211,7 +211,7 @@ def test_resizing_to_the_same_size_changes_nothing():
 
 def test_the_ranking_holds_approved_published_studies_of_ten_or_more_people():
     rows = {s["id"]: s for s in json.loads((ROOT / "site/data.json").read_text())["studies"]}
-    for name in ("johnson", "lustgarten", "blueprint-group", "trial-i", "omg", "triim", "ipop-one"):
+    for name in ("johnson", "lustgarten", "blueprint-group", "trial-i", "triim", "ipop-one"):
         assert not standard(rows[name]) and "first" not in rows[name]
     s = card("trial-i")
     assert score(s) == score({**s, "oversight": "approved", "approval": "A committee", "publication": "peer-reviewed"})

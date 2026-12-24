@@ -28,7 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     r = sub.add_parser("rank", help="rank the study catalogue")
     r.add_argument("--bench", choices=["observe", "intervene", "whole", "person_depth"], default="observe", help="person_depth: how much of one participant is read")
     r.add_argument("--all", action="store_true", help="include planned and stress-test studies")
-    r.add_argument("--biohacking", action="store_true", help="also show studies without ethics approval, without a paper or with very few people")
+    r.add_argument("--biohacking", action="store_true", help="also show self-experiments, exploratory pilots, unpublished studies, or very small studies")
     r.add_argument("--min-people", type=int, default=0, help="hide smaller studies")
     r.add_argument("--publication", choices=list(PUBLICATION), action="append", help="show only these; repeat for more than one")
     for name, text in [("score", "score a study card (file or catalogue id)"), ("improve", "find the changes that add most"), ("validate", "check a study card")]:
@@ -53,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
             place += standard(s)
             why = [s["status"]]
             if begun(s):
-                why += ["no ethics approval confirmed"] * (s["oversight"] != "approved") + ["no paper"] * (s["publication"] == "none")
+                why += ["self-run / pilot"] * (s["oversight"] != "approved") + ["no paper"] * (s["publication"] == "none")
                 why += [f"under {MIN_PEOPLE} people"] * (s["n"] < MIN_PEOPLE)
             print(f"{place if standard(s) else '':>3}  {pct(x[a.bench]):>5}  {s['name']}  (n={s['n']:,}, {', '.join(why)})")
         return 0

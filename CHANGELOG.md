@@ -2,11 +2,11 @@
 
 ## 3.4.0, 22 December 2026
 
-- Each of the 16 body systems is weighted by its Shannon bit-depth `log2(reference_features)` (zero tuned parameters, derived directly from `reference.json`), and each cross-system pair by the product of its two weights.
+- Each of the 16 body systems is weighted by its parameter-free Shannon bit-depth `log2(reference_features)` (derived directly from `reference.json` with no fitted parameters in the weights themselves, introduced after a phone-only app exploit broke flat weights; three separate trial/timing settings remain explicit judgements), and each cross-system pair by the product of its two weights.
 - Closes the phone-only exploit on every bench: an 8-week 10,000-person phone-only app now scores well below the leading real studies on Observe, Intervene, and Whole Human (and even a 1-year daily phone app stays well below UK Biobank).
 - Eliminates planner conflict-of-interest: top recommendations across the 47 ranked trials are now whole-genome sequencing, monthly longitudinal schedules, methylation, factorial+personalised designs, and RNA-seq (`0` of `47` trials default to ANI's phone scan).
 - Static traits (genome) count once in Depth per person (`k = 1`) and no longer inflate repeated-visit depth (`3+`, `6+`, `10+` days), so repeated depth cleanly reflects dynamic longitudinal coverage (`S3WP` at 3+, `iPOP` at 6+ and 10+).
-- Held-out real-data validation (`calibration/validate.py`) removes arbitrary layer-order bias by averaging over random system subsets across 60 disjoint 50/50 person splits, and adds a matched-cost cross-system linkage/visit benchmark where AniBench tracks empirical recovery with `ρ = 1.00` (`5.2×` empirical recovery gain) while the trivial formula is completely blind (`ρ = 0.00`).
+- Within-dataset split-half validation (`calibration/validate.py`, on the same two datasets that supply the `τ` constants) removes arbitrary layer-order bias by averaging over random system subsets across 60 disjoint 50/50 person splits, and adds a matched-cost cross-system linkage/visit benchmark (`n = 5` designs) where AniBench tracks empirical recovery with `ρ = 1.00` (`5.2×` empirical recovery gain) while the simple baseline is completely blind (`ρ = 0.00`); overall rank correlations match the simple baseline (`0.96` vs. `0.95` on iPOP; `0.77` vs. `0.80` on plasma exchange, `0.96` on randomised trials).
 
 ## 3.3.0a1, 22 December 2026
 
@@ -43,8 +43,8 @@
 - Correlations give up two observations, after our own stress test showed that two people could outscore a trial.
 - One statistical model reads every trial design. It replaces separate rules, one of which let a trial score lower for being randomised.
 - The main score is the average over four effect sizes. Each size can still be viewed alone.
-- ELITE, GEEF, Oh My Gut! and TRIAL I checked against inventories of measured data. Missing sources found for eleven other studies, and wrong counts corrected.
-- The ranking holds studies with ethics approval. A switch adds biohacking and internal pilots, without a place.
+- ELITE, GEEF and eleven other study cards checked against published sources, and wrong counts corrected.
+- The ranking holds committee-reviewed published studies of at least 10 people. A switch adds self-experiments, exploratory pilots and very small studies, without a place.
 - New slider: what a study would teach us with more people, or with a comparison group. Also `anibench score johnson --people 1000 --compare half`.
 - The planner shows the best changes in a row, and whether they strengthen each other.
 - Bryan Johnson, the Blueprint group study and Michael Lustgarten added. ELITE cites its preprint.

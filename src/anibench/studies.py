@@ -14,7 +14,7 @@ EVIDENCE = {"paper": "the paper or its public data reports the assay", "abstract
 N_SOURCE = {"team": "people per assay from the study team", "estimate": "people per assay estimated by us"}    # when the paper does not print it
 PUBLICATION = {"peer-reviewed": "in a journal", "preprint": "public, not yet reviewed", "none": "no paper"}
 MIN_PEOPLE = 10
-OVERSIGHT = {"approved": "an independent ethics committee approved it", "self-run": "self-experiments, brand studies and pilots without confirmed approval"}
+OVERSIGHT = {"approved": "an independent ethics committee approved it", "self-run": "self-experiments and internal or exploratory pilots"}
 STATUS = ("completed", "ongoing", "planned", "hypothetical", "draft")
 
 

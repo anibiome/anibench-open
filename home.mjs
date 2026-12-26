@@ -1,4 +1,4 @@
-import { data } from "./evidence.mjs";
+const data = await fetch("data.json").then(r => r.json());
 import { score } from "./engine.mjs";
 import { standard, ahead } from "./studies.mjs";
 import { improve, resize } from "./plan.mjs";

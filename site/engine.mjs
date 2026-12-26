@@ -18,8 +18,9 @@ export const reliability = (icc, visits) => visits ? visits * icc / (1 + (visits
 export function visitDays(layer) {
   const d = layer.days ?? [0];
   if (!Array.isArray(d)) {
-    const n = Math.min(4000, Math.trunc(d.for / d.every));
-    return Array.from({ length: n + 1 }, (_, i) => (d.from ?? 0) + i * d.every);
+    const ratio = d.for / d.every, n = Math.trunc(ratio + 2 ** (Math.floor(Math.log2(ratio)) - 52));
+    if (n > 100000) throw new RangeError("Schedule exceeds 100,001 visits");
+    return [...new Set(Array.from({ length: n + 1 }, (_, i) => (d.from ?? 0) + i * d.every))];
   }
   return [...new Set(d)].sort((a, b) => a - b);
 }
@@ -68,8 +69,12 @@ export function steps(days, low, high) {
 }
 // Visits before treatment, and visits at or after `horizon` days in each period.
 export function samples(days, periods, horizon = 1) {
-  const d = wholeDays(days), before = d.filter(x => x <= 0).length;
-  return [before, Math.floor(d.filter(x => x >= horizon).length / periods)];
+  const before = new Set(), after = new Set();
+  for (const x of days) {
+    if (x <= 0) before.add(Math.floor(x));
+    if (x >= horizon) after.add(Math.ceil(x));
+  }
+  return [before.size, Math.floor(after.size / periods)];
 }
 export function precision(icc, before, after, crossover) {
   if (!after) return Infinity;
@@ -143,7 +148,7 @@ function measured(design, only, n, people) {
   if (design.crossover) return design.arms.map(a => Math.min(n, a.n));    // everyone in the crossover passes through every period
   if (!only?.length) return design.arms.map(a => a.n * (n / people));
   const had = design.arms.map((a, i) => only.includes(i + 1) ? a.n : 0), sum = had.reduce((t, x) => t + x, 0);
-  return had.map(x => x ? n * x / sum : 0);
+  return had.map(x => x ? Math.min(x, n * x / sum) : 0);
 }
 
 // `drift` is the typical size of what would have happened anyway, in units of tau.
@@ -181,7 +186,7 @@ const average = xs => {
 export const systemWeight = s => capacity(s);
 const pairWeightSum = list => { let t = 0; for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) t += systemWeight(list[i]) * systemWeight(list[j]); return t; };
 
-// How many questions each family holds: one for each system, or one for each pair of systems. Every question counts the same.
+// How many questions each family holds: one for each system, or one for each pair of systems. Within each family we weight by capacity.
 export function questions(ref) {
   const all = ref.systems.length, moving = ref.systems.filter(s => s.changes).length, responding = ref.systems.filter(s => s.responds ?? s.changes).length, pairs = n => n * (n - 1) / 2;
   return { within: all, between: pairs(all), change: pairs(moving), response: responding, together: pairs(responding), personal: responding };
@@ -243,7 +248,7 @@ function scoreLevel(study, ref, constants, level, have, links, sharedN) {
     if (s.changes && t.changes) for (const g of ref.lags) {
       const tol = Math.min(30, Math.max(0.5, 0.25 * g.from));
       let extra = 0;
-      for (const e of episodes) if (e.systems.includes(s.id) && e.systems.includes(t.id)) extra += e.n * steps([...e.days].sort((x, y) => x - y), g.from, g.to);
+      for (const e of episodes) if (e.systems.includes(s.id) && e.systems.includes(t.id)) extra += e.n * steps(visitDays(e), g.from, g.to) * calendar(e).quality;
       const v = top(both.map(({ a, b, n, q, quality }) => q * credit(spare(shared((n * steps(pairedDays(a.days, b.days, tol), g.from, g.to) + extra) * quality, n, linkSpread)), tau.change)));
       out.lags[g.id] += pw * v / wMovingPairs; cell.change += v / ref.lags.length;
     }

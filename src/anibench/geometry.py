@@ -35,11 +35,13 @@ def capacity(system, count=None):
 
 def dimensions(system, layer, panel, known_share):
     cap = capacity(system)
+    if "eigenvalues" in layer and not any(layer["eigenvalues"]):
+        return 0.0
     if layer.get("kind") == "questionnaire" or system["id"] == "mood" or INSTRUMENT.search(str(layer.get("assay", ""))):
         return 1.0
-    if "eigenvalues" in layer:
-        return min(cap, effective_dimension(layer["eigenvalues"]))
     f = len({v.strip().lower() for v in layer["analytes"]}) if "analytes" in layer else layer["features"]
+    if "eigenvalues" in layer:
+        return min(cap, f, effective_dimension(layer["eigenvalues"]))
     return min(capacity(system, f), cap * known_share(f, system["reference_features"], panel))
 
 

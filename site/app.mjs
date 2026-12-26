@@ -5,18 +5,18 @@ import { ahead, begun, check, fromCsv, standard, MIN_PEOPLE } from "./studies.mj
 
 const $ = q => document.querySelector(q);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const pc = (x, d = x > 0 && x < .00995 ? 2 : 1) => x == null ? "n/a" : (100 * x).toFixed(d);      // small scores need a second decimal
+const pc = (x, d = 2) => x == null ? "n/a" : (100 * x).toFixed(d);      // small scores need a second decimal
 const num = n => n == null ? "?" : Number(n).toLocaleString("en-US");
 const data = await fetch("data.json").then(r => r.json());
-import { editUnits, indicators, proposals } from "./calculator.mjs";
+import { editUnits, indicators, proposals, planPath } from "./calculator.mjs";
 const { reference: ref, constants: con, studies } = data;
-const byId = Object.fromEntries(studies.map(s => [s.id, s])), mine = [], everyone = () => [...mine, ...studies], sys = Object.fromEntries(ref.systems.map(s => [s.id, s]));
+const byId = Object.assign(Object.create(null), Object.fromEntries(studies.map(s => [s.id, s]))), mine = [], everyone = () => [...mine, ...studies], sys = Object.fromEntries(ref.systems.map(s => [s.id, s]));
 const FAMILY = { within: "Within systems", between: "Between systems", change: "Change over time", response: "Average response", together: "Response together", personal: "Who responds" };
 const ASKED = questions(ref), total = list => list.reduce((s, k) => s + ASKED[k], 0);
 // What a score is made of: the points each family adds. They sum to the Observe and the Intervene score.
 function parts(f, trial) {
   const rows = [OBSERVE, ...(trial ? [INTERVENE] : [])].flatMap(list => list.map(k => ({ k, act: list === INTERVENE, v: ASKED[k] * f[k] / total(list), of: total(list) }))), max = Math.max(...rows.map(r => r.v)) || 1;
-  return rows.map(({ k, act, v, of }) => `<dt data-tip="${ASKED[k]} of the ${of} questions on this bench. This study removes ${pc(f[k])}% of what we do not know about them.">${FAMILY[k]}</dt><dd class="t${act ? " act" : ""}"><i style="width:${(100 * v / max).toFixed(1)}%"></i></dd><dd class="v">${pc(v)}</dd>`).join("");
+  return rows.map(({ k, act, v, of }) => `<dt data-tip="${ASKED[k]} of the ${of} questions on this bench. Estimated reduction in uncertainty for this family is ${pc(f[k])}%.">${FAMILY[k]}</dt><dd class="t${act ? " act" : ""}"><i style="width:${(100 * v / max).toFixed(1)}%"></i></dd><dd class="v">${pc(v)}</dd>`).join("");
 }
 const GRADE = { paper: "in the paper", abstract: "in the abstract", web: "public statement", team: "from the study team", estimate: "our estimate" };
 const group = (label, list, id) => list.length ? `<optgroup label="${label}">${[...list].sort((a, b) => a.name.localeCompare(b.name)).map(s => `<option value="${esc(s.id)}"${s.id === id ? " selected" : ""}>${esc(s.name)}</option>`).join("")}</optgroup>` : "";
@@ -41,7 +41,7 @@ function map(study, labels = false) {
   let r = "";
   ref.systems.forEach((a, i) => ref.systems.forEach((b, j) => {
     let v, kind, t;
-    if (i === j) { v = x.cells[a.id] ?? 0; kind = "self"; t = v ? `${a.name}: ${pc(v)}% of what there is to learn within this system` : `${a.name}: not measured`; }
+    if (i === j) { v = x.cells[a.id] ?? 0; kind = "self"; t = v ? `${a.name}: ${pc(v)}% within-system credit` : `${a.name}: zero within-system credit`; }
     else {
       const c = x.cells[i < j ? `${a.id}~${b.id}` : `${b.id}~${a.id}`], over = j > i;
       v = c ? (over ? c.change : c.between) : 0; kind = "on";
@@ -58,7 +58,7 @@ function drawDuel() {
   $("#duel").innerHTML = duel.map((id, k) => {
     const s = byId[id], x = s.levels[0];
     return `<div class="versus"><select data-k="${k}" aria-label="Study ${k + 1}">${lists(id)}</select><p>${esc(s.summary)}</p>
-      <dl class="nums"><div><dt>Observe</dt><dd class="big">${pc(x.observe)}</dd></div><div><dt>Intervene</dt><dd class="big ${x.intervene == null ? "na" : ""}">${x.intervene == null ? "Not a trial" : pc(x.intervene)}</dd></div><div><dt>People</dt><dd class="mid">${num(s.n)}</dd></div><div><dt data-tip="How much of one person's body the study can describe, averaged over the 16 systems">Depth per person</dt><dd class="mid">${pc(s.person_depth, 0)}%</dd></div></dl>${indicators(score(s, ref, con), s, con)}${map(s, true)}</div>`;
+      <dl class="nums"><div><dt>Observe</dt><dd class="big">${pc(x.observe)}</dd></div><div><dt>Intervene</dt><dd class="big ${x.intervene == null ? "na" : ""}">${x.intervene == null ? "Not a trial" : pc(x.intervene)}</dd></div><div><dt>People</dt><dd class="mid">${num(s.n)}</dd></div><div><dt data-tip="Width as a share of effective reference capacity across 16 systems">One-day coverage</dt><dd class="mid">${pc(s.person_depth, 0)}%</dd></div></dl>${indicators(score(s, ref, con), s, con)}${map(s, true)}</div>`;
   }).join("");
 }
 $("#duel").addEventListener("change", e => { duel[e.target.dataset.k] = e.target.value; drawDuel(); $(`#duel [data-k="${e.target.dataset.k}"]`).focus(); });
@@ -81,12 +81,12 @@ let filter = structuredClone(PRESET.standard);
 const passes = s => begun(s) && s.n >= filter.min && filter.pub.includes(s.publication) && filter.eth.includes(s.oversight), same = p => JSON.stringify(filter) === JSON.stringify(PRESET[p]);
 $("#bench").innerHTML = Object.entries(BENCH).map(([k, [n]]) => `<button type="button" data-b="${k}">${n}</button>`).join("");
 $("#level").innerHTML = `<option value="0">All: the average</option>` + ref.levels.map(l => `<option value="${l.id}">${l.id}: ${esc(l.meaning)}</option>`).join("");
-const span = s => { const d = Math.max(0, ...s.layers.flatMap(l => visitDays(l))); return d < 1 ? "" : `, over ${d < 60 ? `${num(Math.round(d))} days` : d < 700 ? `${Math.round(d / 30.4)} months` : `${Math.round(d / 365)} years`}`; };
+const span = s => { const d = s.layers.reduce((m,l) => Math.max(m, visitDays(l).at(-1)), 0); return d < 1 ? "" : `, over ${d < 60 ? `${num(Math.round(d))} days` : d < 700 ? `${Math.round(d / 30.4)} months` : `${Math.round(d / 365)} years`}`; };
 const tags = s => [mine.includes(s) && "yours", s.status === "ongoing" && "running", begun(s) && s.oversight !== "approved" && "self-run / pilot", s.publication === "preprint" && "preprint", s.publication === "none" && "no paper", s.group === "ani" && "run by ANI", s.group === "example" && "made up"].filter(Boolean).map(t => `, ${t}`).join("");
 function rowsFor(list, ranked) {
   const index = bench.endsWith("wxd"), deep = bench === "depth", at = s => index ? s[bench] ?? s.levels[0][bench] : deep ? s.depth_repeats[often] : s.levels[level][bench];
   list = list.filter(s => at(s) != null).sort((a, b) => at(b) - at(a));
-  const top = Math.max(...everyone().filter(s => s.status !== "hypothetical").flatMap(s => [at(s) ?? 0, level ? 0 : s.range?.[bench]?.[1] ?? 0])) || 1, d = top < .02 ? 2 : 1, w = v => (100 * v / top).toFixed(2) + "%";
+  const top = Math.max(...everyone().filter(s => s.status !== "hypothetical" || ahead(s)).flatMap(s => [at(s) ?? 0, level ? 0 : s.range?.[bench]?.[1] ?? 0])) || 1, d = bench === "intervene" || top < .02 ? 2 : 1, w = v => (100 * v / top).toFixed(2) + "%";
   let place = 0;
   return list.map(s => {
     const v = at(s), g = level ? null : s.range?.[bench], display = index ? v.toFixed(2) : pc(v, d);
@@ -99,7 +99,7 @@ function drawBoard() {
   for (const b of $("#bench").children) b.setAttribute("aria-pressed", b.dataset.b === bench);
   $("#often").hidden = bench !== "depth"; for (const b of $("#often").children) b.setAttribute("aria-pressed", +b.dataset.k === often);
   const list = studies.filter(passes), cohorts = bench === "depth" || bench.endsWith("wxd") ? 0 : list.filter(s => s.levels[0][bench] == null).length;
-  $("#benchnote").textContent = BENCH[bench][1] + (cohorts ? ` ${cohorts} observational cohorts are not listed.` : "") + (level || bench === "depth" || bench.endsWith("wxd") ? "" : " The thin line is the 90% range. Studies whose lines overlap are close to a tie.") + (list.some(s => !standard(s)) ? ` A place in the ranking needs independent ethics review, a public paper and at least ${MIN_PEOPLE} people. Other studies are scored the same way and shown without a place.` : "");
+  $("#benchnote").textContent = BENCH[bench][1] + (cohorts ? ` ${cohorts} observational cohorts are not listed.` : "") + (level || bench === "depth" || bench.endsWith("wxd") ? "" : " The thin line is the 90% range. Ranges summarize sensitivity to assumptions. Overlap does not establish a tie.") + (list.some(s => !standard(s)) ? ` A place in the ranking needs independent ethics review, a public paper and at least ${MIN_PEOPLE} people. Other studies are scored the same way and shown without a place.` : "");
   $("#rows").innerHTML = rowsFor([...mine, ...list], true) || "<li><p>No study matches these filters.</p></li>";
   const rows = [...$("#rows").children], extra = everything ? [] : rows.slice(FIRST).filter(r => !r.querySelector(".own"));
   for (const r of extra) r.hidden = true;                    // your own studies always show
@@ -108,14 +108,14 @@ function drawBoard() {
   for (const b of $("#preset").children) b.setAttribute("aria-pressed", same(b.dataset.p));
   for (const k of ["pub", "eth"]) for (const x of f.elements[k]) x.checked = filter[k].includes(x.value);
   $("#min").value = PEOPLE.indexOf(filter.min); $("#minout").textContent = filter.min > 1 ? `${num(filter.min)} or more` : "any number";
-  $("#min").setAttribute("aria-valuetext", $("#minout").textContent); $("#shown").textContent = `Showing ${list.length} of ${all} studies`;
+  $("#min").setAttribute("aria-valuetext", $("#minout").textContent); $("#shown").textContent = `Showing ${list.length - cohorts} of ${all} started studies${mine.length ? " · personal drafts listed separately" : ""}`;
   const changed = ["min", "pub", "eth"].filter(k => JSON.stringify(filter[k]) !== JSON.stringify(PRESET.standard[k])).length + !!level;
   $("#count").hidden = !changed; $("#count").textContent = changed;
   $("#planned").innerHTML = rowsFor(studies.filter(ahead), false);
 }
 function detail(s) {
-  const days = l => { const d = visitDays(l); return d.length > 24 ? (l.days.every === 1 ? "daily" : `every ${num(l.days.every)} days`) : d.length === 1 ? "once" : `${d.length} times`; };
-  return `<div><p>${esc(s.summary)}</p>${s.notes ? `<p class="note">${esc(s.notes)}</p>` : ""}${begun(s) && s.approval ? `<p class="note">Ethics review: ${esc(s.approval)}</p>` : ""}${s.group === "ani" ? `<p class="note">ANI runs this study and built AniBench. It follows the same rules as every other study. <a href="about.html#conflicts-of-interest">Our interests</a></p>` : ""}${s.url ? `<p><a href="${esc(s.url)}">Source</a></p>` : ""}<div class="links"><button type="button" data-start="${esc(s.id)}">Change this design</button>${mine.includes(s) ? `<button type="button" data-drop="${esc(s.id)}">Remove</button>` : ""}</div></div>
+  const days = l => { const d = visitDays(l); return d.length > 24 && !Array.isArray(l.days) ? (l.days.every === 1 ? "daily" : `every ${num(l.days.every)} days`) : d.length === 1 ? "once" : `${d.length} times`; };
+  return `<div><p>${esc(s.summary)}</p>${s.notes ? `<p class="note">${esc(s.notes)}</p>` : ""}${begun(s) && s.approval ? `<p class="note">Ethics review: ${esc(s.approval)}</p>` : ""}${s.group === "ani" ? `<p class="note">ANI runs this study and built AniBench. It follows the same rules as every other study. <a href="about.html#conflicts-of-interest">Our interests</a></p>` : ""}${s.url?.startsWith("https://") ? `<p><a href="${esc(s.url)}">Source</a></p>` : ""}<div class="links"><button type="button" data-start="${esc(s.id)}">Change this design</button>${mine.includes(s) ? `<button type="button" data-drop="${esc(s.id)}">Remove</button>` : ""}</div></div>
     <dl class="fam">${parts(s.levels[level].families, !!s.design)}</dl>
     <div class="scroll"><table><tr><th>Measured</th><th class="r">Panel</th><th class="r">People</th><th>When</th><th>Source</th></tr>${s.layers.map(l => `<tr><td>${esc(l.assay)}</td><td class="r">${num(l.features)}</td><td class="r">${num(l.n ?? s.n)}</td><td class="one">${days(l)}</td><td class="grade ${l.evidence ?? "estimate"}">${GRADE[l.evidence] ?? "our estimate"}${l.n_source ? `; people ${l.n_source === "team" ? "from the team" : "estimated"}` : ""}</td></tr>`).join("")}</table></div>`;
 }
@@ -143,11 +143,11 @@ $("#board").addEventListener("click", e => {
 
 // ---------- what if more people did it?
 const STEPS = [1, 2, 3, 5, 10, 20, 30, 50, 100, 200, 300, 500, 1000, 2000, 3000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000];
-const COMPARE = { "": ["As done", ""], half: ["With a control group", "A random half changes nothing, so the difference shows what the programme does."], switch: ["On and off", "Each person goes through every treatment and through a period without one, in random order. This is a proper N-of-1 trial, and it takes at least twice as long."] };
+const COMPARE = { "": ["As done", ""], half: ["With a control group", "A random half changes nothing, so the difference shows what the programme does."], switch: ["On and off", "Each person goes through every treatment and through a period without one, in random order. This scenario extends the schedule for each additional period."] };
 const what = { id: duel[1], n: byId[duel[1]].n, compare: "" }, spaced = b => { const l = leaders(b); return [l[0], l[Math.floor(l.length / 3)], l[Math.floor(2 * l.length / 3)]]; };   // first, and one and two thirds down
 const MARKS = { observe: spaced("observe"), intervene: spaced("intervene") };
 let grid, curve;
-const asked = () => resize(byId[what.id], what.n, what.n > 1 || what.compare === "switch" ? what.compare || null : null);
+const asked = (n = what.n) => resize(byId[what.id], n, n > 1 || what.compare === "switch" ? what.compare || null : null);
 function drawCurve(kind) {
   const W = 420, H = 190, L = 34, T = 12, B = 34, refs = MARKS[kind].filter(s => s.id !== what.id), R = Math.max(78, 14 + 6.6 * Math.max(...refs.map(s => s.short.length))), pts = curve.map(c => c[kind] ?? 0), here = pts[grid.indexOf(what.n)];
   const top = Math.max(...pts, ...refs.map(s => s.levels[0][kind])) * 1.08, X = n => L + Math.log(n) / Math.log(grid.at(-1)) * (W - L - R), Y = v => T + (1 - v / top) * (H - T - B), step = [.005, .01, .02, .05, .1, .2].find(t => top / t <= 5) ?? .25;
@@ -161,26 +161,31 @@ function drawCurve(kind) {
   return `<figure><figcaption>${BENCH[kind][0]}, % by number of people</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${BENCH[kind][0]} score against number of people. Now ${pc(here)}% at ${num(what.n)}.">${b}</svg></figure>`;
 }
 function drawWhat(fresh = true) {
-  const s = byId[what.id], alone = what.n < 2 && what.compare === "half";
+  const s = byId[what.id];
   if (fresh) {
+    $("#wlink").hidden = mine.includes(s);
+    const periods = 1 + Math.max(1, (s.design?.arms ?? []).filter(a => a.gives.length || a.adaptive).length);
+    const tooLong = s.layers.some(l => l.days && !Array.isArray(l.days) && l.days.for * periods / l.days.every >= 100001);
+    $('#wcomp [data-c="switch"]').disabled = tooLong;
+    if (tooLong && what.compare === "switch") what.compare = "";
     const least = what.compare || s.design?.crossover ? 1 : Math.max(1, s.design?.arms?.length ?? 1);    // a trial needs a person in every group
-    grid = [...new Set([...STEPS, s.n])].filter(n => n >= least).sort((a, b) => a - b);
+    grid = [...new Set([...STEPS, s.n, what.n])].filter(n => n >= least).sort((a, b) => a - b);
     if (!grid.includes(what.n)) what.n = grid.reduce((a, b) => Math.abs(b - what.n) < Math.abs(a - what.n) ? b : a);
-    curve = grid.map(n => score(resize(s, n, n > 1 || what.compare === "switch" ? what.compare || null : null), ref, con));
+    curve = grid.map(n => score(asked(n), ref, con));
     $("#wn").max = grid.length - 1;
     $("#wjump").innerHTML = [...new Set([1, 30, 50, 1000, s.n])].filter(n => n >= least).sort((a, b) => a - b).map(n => `<button type="button" data-n="${n}">${num(n)}${n === s.n && n > 1 ? " (actual)" : ""}</button>`).join("");
     for (const b of $("#wcomp").children) b.setAttribute("aria-pressed", b.dataset.c === what.compare);
   }
   const i = grid.indexOf(what.n), x = curve[i], list = leaders("observe").filter(t => t.id !== s.id).map(t => ({ t, v: t.levels[0].observe })).sort((a, b) => b.v - a.v), place = list.filter(o => o.v > x.observe).length, below = list[place];
   $("#wn").value = i; $("#wn").setAttribute("aria-valuetext", `${num(what.n)} people`); $("#wout").textContent = num(what.n);
-  $("#wnote").textContent = alone ? "One person cannot be split in two. Add people to compare." : COMPARE[what.compare][1] || (s.design && !s.design.randomised ? "Everyone does it and nobody is left to compare with." : s.design ? "The groups stay as they were." : "Nobody is assigned a treatment.");
+  $("#wnote").textContent = what.n < 2 && what.compare === "half" ? "One person cannot be split in two. Add people to compare." : COMPARE[what.compare][1] || (s.design && !s.design.randomised ? "The original groups are retained without random assignment." : s.design ? "The groups stay as they were." : "Nobody is assigned a treatment.");
   $("#wnums").innerHTML = `<dl class="trio"><div><dt>Whole Human</dt><dd class="big">${pc(x.whole)}</dd></div><div><dt>Observe</dt><dd class="big">${pc(x.observe)}</dd></div><div><dt>Intervene</dt><dd class="big ${x.intervene == null ? "na" : ""}">${x.intervene == null ? "Not a trial" : pc(x.intervene)}</dd></div></dl>`;
   const pass = id => {                                   // the exact crossing, rounded to two figures
       const want = byId[id].levels[0].observe, k = curve.findIndex(c => c.observe >= want); if (k < 1) return k ? null : grid[0];
-      let lo = grid[k - 1], hi = grid[k]; while (hi - lo > 1) { const mid = lo + hi >> 1; if (score(resize(s, mid), ref, con).observe >= want) hi = mid; else lo = mid; }
+      let lo = grid[k - 1], hi = grid[k]; while (hi - lo > 1) { const mid = lo + Math.floor((hi - lo) / 2); if (score(asked(mid), ref, con).observe >= want) hi = mid; else lo = mid; }
       const unit = 10 ** Math.max(0, Math.floor(Math.log10(hi)) - 1); return Math.ceil(hi / unit) * unit;
     }, goal = [...list].reverse().find(o => o.v > (s.levels[0].observe ?? 0))?.t.id, need = goal && pass(goal);
-  $("#wsay").textContent = `${what.n === 1 ? "One person" : `${num(what.n)} people`} studied this way would come ${place + 1} of ${list.length + 1} on Observe${below && x.observe > .0005 ? `, just above ${below.t.short}` : ""}. ` + (!goal ? "" : need ? `It takes about ${num(need)} to pass ${byId[goal].short}, the next study above the original.` : `Even a million people would not pass ${byId[goal].short}: too little is measured in each one.`) + (what.n > 1 && s.n === 1 ? " These are different people, not copies of one person. Copies would add nothing." : "");
+  $("#wsay").textContent = `${what.n === 1 ? "One person" : `${num(what.n)} people`} studied this way would come ${place + 1} of ${list.length + 1} on Observe${below && x.observe > .0005 ? `, just above ${below.t.short}` : ""}. ` + (!goal ? "" : need ? `It takes about ${num(need)} to pass ${byId[goal].short}, the next study above the original.` : `At the tested sizes this design does not pass ${byId[goal].short}: too little is measured in each one.`) + (what.n > 1 && s.n === 1 ? " These are different people, not copies of one person. Copies would add nothing." : "");
   $("#wcurves").innerHTML = drawCurve("observe") + (x.intervene == null ? "" : drawCurve("intervene"));
   $("#wmap").innerHTML = map(asked(), true);
 }
@@ -204,19 +209,21 @@ function openLink() {
 
 // ---------- planner
 const TIMES = { keep: ["As now", null], once: ["Once", [0]], twice: ["Before and after 8 weeks", [0, 56]], quarter: ["Every 3 months for a year", [0, 90, 180, 270, 365]], month: ["Monthly for a year", Array.from({ length: 13 }, (_, i) => 30 * i)], week: ["Weekly for 3 months", Array.from({ length: 13 }, (_, i) => 7 * i)] };
-const split = (n, ...g) => ({ randomised: true, arms: g.map(x => ({ n: n / g.length, gives: x.filter(v => v !== "*"), ...(x.includes("*") ? { adaptive: true } : {}) })) });
+const split = (n, ...g) => ({ randomised: true, arms: g.map(x => ({ n: Math.floor(n / g.length) + Number(g.indexOf(x) < n % g.length), gives: x.filter(v => v !== "*"), ...(x.includes("*") ? { adaptive: true } : {}) })) });
 const GROUPS = {
   keep: ["As now", null], none: ["Nobody is treated", () => undefined], single: ["Everyone gets the treatment", n => ({ randomised: false, arms: [{ n, gives: ["A"] }] })],
   two: ["Treatment or control", n => split(n, [], ["A"])], three: ["Two treatments and control", n => split(n, [], ["A"], ["B"])], combo: ["A combination or control", n => split(n, [], ["A", "B"])],
   factorial: ["Factorial: neither, each, both", n => split(n, [], ["A"], ["B"], ["A", "B"])], personal: ["Personalised care or control", n => split(n, [], ["A", "*"])], full: ["Factorial plus personalised care", n => split(n, [], ["A"], ["B"], ["A", "B"], ["A", "B", "*"])],
 };
-let own;
+let own, sizeBase;
 const BLANK = { id: "my-study", name: "My study", short: "My study", status: "draft", group: "draft", organism: "human", n: 200, url: "", summary: "",
   layers: [["proteome", 2900], ["microbiome", 1000], ["clinical", 40]].map(([system, features]) => ({ system, assay: sys[system].standard.assay, features, n: 200, days: [0, 56], evidence: "estimate" })),
   design: { randomised: true, arms: [{ n: 100, gives: ["A"] }, { n: 100, gives: [] }] } };
 function start(s, message = "") {
   own = structuredClone(s); own.from = s.name;
+  if (!own.design) delete own.design;
   for (const k of ["levels", "range", "place", "first", "person_depth", "depth_repeats", "first_any_weights", "wxd", "coordinated_wxd", "width", "depth", "coherence", "lambda2", "bridge", "calendar_reversals"]) delete own[k];
+  sizeBase = structuredClone(own);
   form(message); redraw();
 }
 function leadLayer(system) {
@@ -229,43 +236,59 @@ function form(message = "") {
   const opt = (o, v) => Object.entries(o).map(([k, [n]]) => `<option value="${k}"${k === v ? " selected" : ""}>${n}</option>`).join("");
   $("#form").innerHTML = `<p class="note" id="msg" tabindex="-1">${message || `Working from ${esc(own.from)}.`}</p>
     <label class="stack">Name<input name="name" maxlength="80" autocomplete="off" value="${esc(own.name)}"></label>
-    <div class="pair"><label>People<input name="n" type="number" min="1" step="1" value="${own.n ?? ""}"></label><label>Visits<select name="times">${opt(TIMES, "keep")}</select></label><label>Groups<select name="groups">${opt(GROUPS, "keep")}</select></label></div>
-    <fieldset><legend>Assays and distinct outputs</legend><div class="sys">${ref.systems.map(s => {
+    <div class="pair"><label>People<input name="n" type="number" min="1" step="1" value="${own.n ?? ""}"></label><label>Dynamic visits<select name="times">${opt(TIMES, "keep")}</select></label><label>Groups<select name="groups">${opt(GROUPS, "keep")}</select></label></div>
+    <p class="note" id="protocol"></p>
+    <fieldset><legend>Assays and distinct outputs</legend><p class="note">A count edits the widest panel by feature count. Identified analytes and spectra stay locked.</p><div class="sys">${ref.systems.map(s => {
       const ls = bySys[s.id] ?? [], top = leadLayer(s.id);
       const badge = ls.length > 1 ? ` <em class="multi" data-tip="${esc(ls.map(l => `${l.assay} (${num(l.features)} features, ${num(l.n ?? own.n)} people)`).join("; "))}">(${ls.length})</em>` : "";
-      return `<label><input type="checkbox" name="s" value="${s.id}"${top ? " checked" : ""}><span data-tip="${esc(s.reads)}">${esc(s.name)}${badge}</span><input type="number" min="1" name="f-${s.id}" aria-label="${esc(s.name)} features" value="${top?.features ?? s.standard.features}"${top ? "" : " disabled"}></label>`;
+      return `<div class="assay"><label><input type="checkbox" name="s" value="${s.id}"${top ? " checked" : ""}><span data-tip="${esc(s.reads)}">${esc(s.name)}${badge}</span></label><input type="number" min="1" name="f-${s.id}" aria-label="${esc(s.name)} features" value="${top?.features ?? s.standard.features}"${top?.eigenvalues || top?.analytes ? " readonly" : top ? "" : " disabled"}></div>`;
     }).join("")}</div></fieldset>
     <div class="links"><button type="button" name="keep" class="main">Add to the leaderboard</button><button type="button" name="save">Download study card</button><a class="note" href="contribute.html">Send it to the public database</a></div>`;
 }
 function scale(n) {
-  if (own.n) { own = resize(own, n); return; }
+  if (sizeBase.n) { own = { ...resize(sizeBase, n), name: own.name, short: own.short }; return; }
   own.n = n;
   for (const l of own.layers) l.n = n;
-  for (const a of own.design?.arms ?? []) a.n = n / own.design.arms.length;
+  own.design?.arms.forEach((a,i,arr) => { a.n = Math.floor(n / arr.length) + Number(i < n % arr.length); });
+  sizeBase = structuredClone(own);
 }
 $("#form").addEventListener("submit", e => e.preventDefault());
 $("#form").addEventListener("change", e => {
   const t = e.target, f = $("#form");
   if (t.name === "name") { own.name = own.short = t.value.trim() || "My study"; return; }
-  if (t.name === "n") { const n = Math.round(+t.value); if (n > 0) scale(n); }
-  if (t.name === "times" && TIMES[t.value][1]) { for (const l of own.layers) if (sys[l.system].changes && Array.isArray(l.days ?? [0])) l.days = TIMES[t.value][1]; delete own.episodes; }
-  if (t.name === "groups" && GROUPS[t.value][1]) { for (const l of own.layers) delete l.arms; own.design = GROUPS[t.value][1](own.n); if (!own.design) delete own.design; }
+  if (t.name === "n") { const n = t.valueAsNumber; if (!Number.isSafeInteger(n) || n < 1) { t.value = own.n ?? ""; return; } scale(n); }
+  if (t.name === "times" && TIMES[t.value][1]) { for (const l of own.layers) if (sys[l.system].changes) l.days = TIMES[t.value][1]; delete own.episodes; }
+  if (t.name === "groups" && GROUPS[t.value][1]) {
+    const design = GROUPS[t.value][1](own.n);
+    if (design && (!own.n || design.arms.length > own.n)) {
+      $("#msg").textContent = "Enter at least one participant per group first."; t.value = "keep"; return;
+    }
+    for (const l of own.layers) delete l.arms;
+    if (design) own.design = design; else delete own.design;
+  }
   if (t.name === "s") {
     const box = f.elements[`f-${t.value}`]; box.disabled = !t.checked;
+    if (!t.checked) {
+      box.readOnly = false;
+      for (const e of own.episodes ?? []) e.systems = e.systems.filter(id => id !== t.value);
+    }
     own.layers = own.layers.filter(l => l.system !== t.value);
     if (t.checked) own.layers.push({ system: t.value, assay: sys[t.value].standard.assay, features: +box.value, n: own.n, days: sys[t.value].changes ? mainSchedule(own) : [0], evidence: "estimate" });
   }
   if (t.name?.startsWith("f-")) {
     const l = leadLayer(t.name.slice(2));
-    if (l && +t.value > 0 && +t.value !== l.features) {
-      l.features = +t.value;
-      delete l.analytes; delete l.eigenvalues; // A changed panel requires a new spectrum.
-    }
+    if (l && !t.readOnly && Number.isSafeInteger(+t.value) && +t.value > 0) l.features = +t.value;
+    if (l) t.value = l.features;
   }
+  if (t.name !== "n") sizeBase = structuredClone(own);
+  if (t.name === "s") { form(); $("#form [name=s][value=" + t.value + "]").focus({ preventScroll: true }); }
+  if (t.name === "times" || t.name === "groups") t.value = "keep";
   redraw();
 });
 $("#form").addEventListener("click", async e => {
   if (e.target.name === "save") {
+    const errors = check(card(), ref);
+    if (errors.length) { $("#msg").textContent = errors[0]; return; }
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(card(), null, 1)], { type: "application/json" }));
     a.download = `${card().id}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -273,7 +296,7 @@ $("#form").addEventListener("click", async e => {
   if (e.target.name === "keep") {
     const s = card(), bad = check(s, ref);
     if (bad.length) { $("#msg").innerHTML = `<span class="err">${esc(bad[0])}.</span>`; return; }
-    keep(s); store(); refresh(); bench = s.design ? "intervene" : "observe"; drawBoard(); $("#board").scrollIntoView();
+    keep(s); store(); bench = s.design ? "intervene" : "observe"; refresh(); $("#board").scrollIntoView();
   }
 });
 
@@ -303,26 +326,28 @@ async function find(q, page = "") {
   } catch (x) { if (turn === searches) say(mineHtml + `<p class="err">${esc(x.message)}</p>`); }
 }
 async function openTrial(id) {
-  const s = draft(await ask(`/${id}`), ref), none = !s.layers.length;
+  if (!/^NCT\d{8}$/.test(id)) throw new Error("Invalid registry identifier.");
+  const turn = searches, s = draft(await ask(`/${id}`), ref), none = !s.layers.length;
+  if (turn !== searches) return;
   start(s, `First draft of ${esc(s.name)} (<a href="https://clinicaltrials.gov/study/${id}" target="_blank" rel="noopener">${id}</a>). The registry lists outcomes, not assays, so check every line against the paper. ${none ? "It names nothing we could match to a body system. Tick what was measured." : ""}${s.n ? "" : ' <span class="err">It gives no number of people. Enter one to get a score.</span>'}`);
   opened();
 }
-const opened = () => { say(""); $("#msg").focus({ preventScroll: true }); $("#msg").scrollIntoView({ block: "center" }); };
+const opened = () => { searches++; say(""); $("#msg").focus({ preventScroll: true }); $("#msg").scrollIntoView({ block: "center" }); };
 $("#find").addEventListener("submit", e => { e.preventDefault(); const q = $("#q").value.replace(/[^\p{L}\p{N}.' -]+/gu, " ").trim(); if (q) find(q); });    // the registry refuses other signs
 $("#found").addEventListener("click", async e => {
   const b = e.target.closest("[data-example],[data-nct]"); if (!b) return;
   if (b.dataset.example) { start(byId[b.dataset.example]); opened(); return; }
-  b.disabled = true;
+  b.disabled = true; searches++;
   try { await openTrial(b.dataset.nct); } catch (x) { b.disabled = false; b.insertAdjacentHTML("beforeend", `<span class="err">${esc(x.message)}</span>`); }
 });
 $("#file").addEventListener("change", async e => { if (e.target.files[0]) await readFile(e.target.files[0]); e.target.value = ""; });
-$("#blank").addEventListener("click", () => { start(BLANK, "This is an example. Change anything."); opened(); });
+$("#blank").addEventListener("click", () => { start({ ...BLANK, layers: [], design: undefined }, "Add your assays and groups below."); opened(); });
 $("#ask").addEventListener("click", async e => {
   const text = `Read the attached paper and describe the study as an AniBench study card. Answer with one JSON object and nothing else.
 
 Fields: "name"; "n" (people in the study); "summary" (one plain sentence); "url" (link to the paper); "layers" (one entry per assay the paper reports); "design" (only if people were assigned to something).
 Each layer: "system" (one of: ${ref.systems.map(s => s.id).join(", ")}); "assay"; "features" (distinct analytes kept after quality control, one per reported questionnaire composite); "n" (people with usable data for this assay); "days" (days from the start, day 0 and earlier count as before treatment, for example [0, 56], or {"every": 1, "for": 56} for a daily measure); "evidence" ("paper" if the paper states it, "estimate" if you had to infer any number).
-Design: {"randomised": true or false, "crossover": true only for a crossover, "arms": [{"n": people, "gives": ["names of active treatments"]}]}. Leave "gives" empty for placebo, usual care or no treatment. Two doses are two treatments. If only some arms had an assay, add "arms" to that layer with their numbers, counted from 1.
+Design: {"randomised": true or false, "crossover": true only for a crossover, "arms": [{"n": people, "gives": ["names of active treatments"]}]}. Leave "gives" empty for placebo, usual care or no treatment. Write dose after the name. Doses collapse unless dose alone distinguishes groups. If only some arms had an assay, add "arms" to that layer with their numbers, counted from 1.
 Rules: include every assay the paper reports. Never invent a number. If the paper does not give one, use your best reading and mark the layer "estimate". List what you were unsure about in "notes".`;
   try { await navigator.clipboard.writeText(text); e.target.textContent = "Copied"; setTimeout(() => { e.target.textContent = "Copy instructions"; }, 1800); }
   catch { say(`<label class="stack">Copy these instructions<textarea rows="10" readonly>${esc(text)}</textarea></label>`); }
@@ -341,27 +366,47 @@ function remove(id) {
   mine.splice(mine.findIndex(m => m.id === id), 1); delete byId[id]; store();
   duel.forEach((d, i) => { if (d === id) duel[i] = leaders(i ? "intervene" : "observe")[0].id; });
   if (what.id === id) { what.id = duel[1]; what.n = byId[what.id].n; }
-  refresh(); form();
+  refresh(); form(); redraw();
 }
 async function readFile(file) {
   try {
     if (file.size > 2e6) throw new Error("This file is larger than 2 MB. A study card is a short description, not the data itself.");
-    const text = await file.text(), s = /\.csv$/i.test(file.name) ? { ...fromCsv(text, ref), name: file.name.replace(/\.csv$/i, "") } : JSON.parse(text), bad = check({ status: "draft", id: "my-study", ...s }, ref);
+    const turn = ++searches, text = (await file.text()).replace(/^\uFEFF/, "");
+    if (turn !== searches) return;
+    const s = /\.csv$/i.test(file.name) ? { ...fromCsv(text, ref), name: file.name.replace(/\.csv$/i, "") } : JSON.parse(text), bad = check({ status: "draft", id: "my-study", ...s }, ref);
     if (bad.length) throw new Error(`${file.name}: ${bad.slice(0, 3).join("; ")}.`);
-    start({ ...BLANK, design: undefined, ...s, status: "draft", group: "draft" }, `Loaded ${esc(file.name)}: ${s.layers.length} ${s.layers.length === 1 ? "assay" : "assays"}.${s.design ? "" : " It names no treatment groups. Choose them under Groups if this is a trial."}`); opened();
+    start({ ...s, id: "my-study", short: s.name.slice(0,40), status: "draft", group: "draft", url: "" }, `Loaded ${esc(file.name)}: ${s.layers.length} ${s.layers.length === 1 ? "assay" : "assays"}.${s.design ? "" : " It names no treatment groups. Choose them under Groups if this is a trial."}`); opened();
   } catch (x) { say(`<p class="err">${esc(x instanceof SyntaxError ? `${file.name} is not a readable JSON file.` : x.message)}</p>`); }
 }
 function redraw() {
+  const arms = own.design?.arms ?? [];
+  const clinic = mainSchedule(own);
+  $("#protocol").textContent = (arms.length ? (own.design.randomised ? "Randomised" : "Nonrandomised") + " · " + arms.map(a => (a.n ?? "?") + " " + (a.gives.join(" + ") || "control")).join(" / ") : "Observational") +
+    " · " + own.layers.length + " assays · " + (own.layers.length ? (own.layers.every(l => visitDays(l).length > 24) ? "dense schedules" : clinic.join(", ") + " (main visit days)") : "no visits");
   if (!own.n) { $("#result").innerHTML = "<p>Enter the number of people to get a score.</p>"; return; }
-  const x = score(own, ref, con), next = improve(own, ref, con).filter(o => o.gain > 0), five = road(own, ref, con);
-  redraw.next = next; redraw.road = five;
+  const x = score(own, ref, con), next = improve(own, ref, con).filter(o => o.gain > 0);
+  redraw.next = next;
   $("#result").innerHTML = `<dl class="trio"><div><dt>Whole Human</dt><dd class="big">${pc(x.whole)}</dd></div><div><dt>Observe</dt><dd class="big">${pc(x.observe)}</dd></div><div><dt>Intervene</dt><dd class="big ${x.intervene == null ? "na" : ""}">${x.intervene == null ? "Not a trial" : pc(x.intervene)}</dd></div></dl>
     <dl class="fam" style="margin:0 0 1.4rem">${parts(x.families, x.intervene != null)}</dl>
     ${indicators(x, own, con)}${proposals(next)}
     <details><summary>Inspect system coverage</summary>${map(own, true)}</details>
-    ${five.path.length > 1 ? `<h3>The best ${five.path.length} changes in a row</h3><ol class="road">${five.path.map(p => `<li><span>${pc(p.score)}</span>${esc(p.change)}</li>`).join("")}</ol><p>Together they add ${pc(five.together)} points. One at a time they would add ${pc(five.alone)}. ${five.together > five.alone * 1.05 ? "The changes strengthen each other." : "The changes mostly just add up."}</p><button type="button" data-road>Apply all ${five.path.length}</button>` : ""}`;
+    `;
 }
-$("#result").addEventListener("click", e => { if (e.target.closest("[data-road]")) { const from = own.from; own = { ...redraw.road.study, from }; form(`${esc(from)}, with the best ${redraw.road.path.length} changes.`); redraw(); return; } const b = e.target.closest("[data-i]"); if (b) { const o = redraw.next[b.dataset.i]; own = o.study; form(`${esc(own.from)}, changed: ${esc(o.change.toLowerCase().replace("mri", "MRI").replace("nmr", "NMR"))}.`); redraw(); } });
+$("#result").addEventListener("click", e => {
+  if (e.target.closest("[data-plan]")) {
+    redraw.road = road(own, ref, con);
+    planPath($("#result"), redraw.road);
+    return;
+  }
+  const b = e.target.closest("[data-i]"), all = e.target.closest("[data-road]");
+  if (!b && !all) return;
+  const item = all ? redraw.road : redraw.next[b.dataset.i];
+  own = item.study;
+  sizeBase = structuredClone(own);
+  form(esc(own.from) + " · " + (all ? item.path.length + " changes applied" : esc(item.change)));
+  redraw();
+  $("#msg").focus({ preventScroll: true });
+});
 
 // ---------- model challenge
 function dots(rows, extra) {
@@ -375,11 +420,14 @@ function dots(rows, extra) {
 const val = data.validation;
 if (val && $("#validation")) {
   const { observe: o, intervene: i } = val;
-  $("#validation").innerHTML = `<figure class="valbox"><img src="figures/validation.svg" alt="Within-dataset split-half empirical recovery of small real studies against AniBench score"><figcaption><b>Historical calibration under the previous scoring version. These 60 person splits use the same datasets as the prior scales.</b> On the primary differentiating test—the n = ${o.matched_designs} matched-cost iPOP designs holding people (43), systems (6) and features constant while varying only participant linkage and visit cadence—a simple baseline is blind (ρ = 0.00), while AniBench achieves ρ = ${o.matched_between_rho.toFixed(2)} and captures a ${o.matched_linkage_gain.toFixed(1)}× empirical cross-system gain. Across all ${o.designs_tested} iPOP sub-studies, AniBench and the simple baseline show similar overall rank correlations (ρ = ${o.rho.toFixed(2)}, 90% range ${o.rho_low.toFixed(2)} to ${o.rho_high.toFixed(2)}, vs. ${o.rho_trivial.toFixed(2)}). Across ${i.designs_tested} plasma-exchange sub-trials, overall rank correlation is ${i.rho.toFixed(2)} vs. ${i.rho_trivial.toFixed(2)} for the simple baseline, and ${i.rho_rct.toFixed(2)} across randomised trials. Prospective discovery yield across independent studies remains the next falsification gate.</figcaption></figure>`;
+  $("#validation").innerHTML = `<figure class="valbox"><img src="figures/validation.svg" alt="Historical split-half recovery by design">
+    <figcaption><b>Earlier calibration, ${val.splits} splits of the same datasets used to estimate prior scales.</b>
+    For ${o.matched_designs} iPOP designs with ${o.people_tested} participants, six systems and full panels, visits and linkage varied. Between-system recovery tracked the earlier score (Spearman ρ = ${o.matched_between_rho.toFixed(2)}). The simple baseline was constant, so its ρ is undefined. The best linked design recovered ${o.matched_linkage_gain.toFixed(1)} times the unlinked design’s between-system pattern.
+    Across ${o.designs_tested} iPOP designs, ρ was ${o.rho.toFixed(2)} versus ${o.rho_trivial.toFixed(2)} for the baseline. Across ${i.designs_tested} plasma-exchange designs it was ${i.rho.toFixed(2)} versus ${i.rho_trivial.toFixed(2)}. Neither comparison validates the new coordination index.</figcaption></figure>`;
 }
 const hid = data.models.rows.filter(r => r.task === "hidden-layer"), nxt = data.models.rows.filter(r => r.task === "next-visit"), solved = hid.filter(r => r.lo > 0).length;
-$("#tasks").innerHTML = `<div><h3>Guess a hidden layer</h3><p>Hide one layer and predict it from the other five. A simple linear model beats the population average in ${solved} of 6 layers. Clinical labs are the most predictable, at +${hid[0].gain}%.</p>${dots(hid, ["wrong_person", "permuted"])}<p class="note">Dots show less error than guessing the average. Crosses are checks: the same model given another person’s data, or shuffled answers. They should fall at or below zero, and they do.</p></div>
-  <div><h3>Predict the next visit</h3><p>Beat a person’s own smoothed history. We have not: a linear model that reads the whole layer does worse in all 6. This is the open challenge.</p>${dots(nxt, [])}<p class="note">Many papers compare with the last value only. That bar is too low: smoothing a person’s own history already cuts error by ${Math.min(...nxt.map(r => Math.round(r.own_history_vs_last_value)))} to ${Math.max(...nxt.map(r => Math.round(r.own_history_vs_last_value)))}% with no biology at all.</p></div>`;
+$("#tasks").innerHTML = `<div><h3>Guess a hidden layer</h3><p>Hide one layer and predict it from the other five. Ridge regression reduced squared error against the training mean with a positive lower interval bound in ${solved} of ${hid.length} layers. Clinical labs are the most predictable, at +${hid[0].gain}%.</p>${dots(hid, ["wrong_person", "permuted"])}<p class="note">Dots show percentage error reduction. Negative values mean higher error. Crosses are checks: the same model given another person’s data, or shuffled answers. They should fall at or below zero, and they do.</p></div>
+  <div><h3>Predict the next visit</h3><p>Beat a person’s own smoothed history. The whole-layer model had higher squared error in all ${nxt.filter(r => r.gain < 0).length} layers.</p>${dots(nxt, [])}<p class="note">Relative to the last value, using the latest value and running mean of each feature cuts squared error by ${Math.min(...nxt.map(r => Math.round(r.own_history_vs_last_value)))} to ${Math.max(...nxt.map(r => Math.round(r.own_history_vs_last_value)))}% on these tasks.</p></div>`;
 
 // ---------- stress tests and constants
 const L = id => byId[id]?.levels[0], cheats = [
@@ -395,12 +443,17 @@ $("#taus").innerHTML = `<tr><th>Typical true size (τ), measured in people</th><
 
 // A design sent from the home page: #design=study,share of people,assays
 function openDesign() {
-  const [id, share, ...keys] = (location.hash.match(/^#design=(.+)$/)?.[1] ?? "").split("%2C").join(",").split(","), s = byId[id], k = keys.filter(k => k in ADDS);
+  const [id, share, ...keys] = (location.hash.match(/^#design=(.+)$/)?.[1] ?? "").split("%2C").join(",").split(","), s = byId[id], k = keys.filter(k => Object.hasOwn(ADDS, k));
   if (!s || !(+share > 0 && +share <= 1)) return false;
   start({ ...k.reduce((x, key) => add(x, key, +share), s), name: k.length ? `${s.short} with ${k.map(x => ADDS[x].name.replace(/^a /, "")).join(", ")}` : s.name }); return true;
 }
 const linked = openLink();
 function refresh() { drawDuel(); drawBoard(); $("#wstudy").innerHTML = lists(what.id) + group("The ideal study", [byId["ch-reference"]], what.id); drawWhat(); }
-editUnits($("#units"), ref, con, redraw);
+editUnits($("#units"), ref, con, () => { redraw(); drawDuel(); });
 restore(); refresh(); start(BLANK, "This is an example. Change anything.");
-if (openDesign()) $("#plan").scrollIntoView(); else if (linked) $("#whatif").scrollIntoView();
+const selected = studies.find(s => s.id === new URLSearchParams(location.search).get("study"));
+if (selected) {
+  start(selected, esc(selected.name) + (selected.status === "hypothetical" ? " · Hypothetical" : ""));
+  $("#plan").scrollIntoView();
+} else if (openDesign()) $("#plan").scrollIntoView(); else if (linked) $("#whatif").scrollIntoView();
+else if (["#plan","#whatif","#compare","#board","#stress","#models","#method"].includes(location.hash)) $(location.hash).scrollIntoView();

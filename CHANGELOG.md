@@ -2,7 +2,6 @@
 
 ## 4.0.0, 26 December 2026
 
-- Hostile-review fixes: card checks no longer crash on malformed JSON, CSV upload rejects non-numeric cells and unquoted commas, and the published coherence formula matches `B × min(1, λ₂(m − 1)/m)`.
 - Replaced column-count weights with participation ratios and bounded reference capacities. Added instrument locks and elapsed-time audits.
 - Added W × D, normalized Laplacian connectivity, longitudinal bridge strength and coordinated W × D. Recomputed all catalogue scores and ranges.
 - Added marginal USD, participant-hours and efficiency ranking in both planners.

@@ -67,8 +67,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     try:
         study = load(a.study)
-    except json.JSONDecodeError:
-        print(f"{Path(a.study).name}: not valid\n  this is not a readable JSON file", file=sys.stderr)
+    except (OSError, ValueError) as exc:
+        print(f"Cannot read study card: {exc}", file=sys.stderr)
         return 1
     problems = check(study)
     if problems:
@@ -77,10 +77,13 @@ def main(argv: list[str] | None = None) -> int:
     if a.do == "validate":
         print(f"{study['name']}: valid")
         return 0
-    if a.people is not None and a.people < 1:
-        ap.error("--people must be at least 1")
+    if a.people is not None and not 1 <= a.people <= 2**53 - 1:
+        ap.error("--people must be a positive safe integer")
     if a.people or a.compare:
         study = resize(study, a.people or study["n"], a.compare)
+        problems = check(study)
+        if problems:
+            ap.error(problems[0])
     if a.do == "improve":
         rows = improve(study, a.level)
         if a.json:

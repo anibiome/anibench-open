@@ -10,215 +10,172 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><a class="mark" href="./" aria-label="AniBench home"><svg viewBox="0 -12 4648 703" aria-hidden="true"><path d="M464 517H195L140 679H-5L252 0H412L662 679H517ZM428 407 331 112 232 407ZM1343 0V679H1212L867 202V679H736V0H867L1212 476V0ZM1622 679H1485V0H1622ZM2328 483Q2328 571 2267 625Q2206 679 2087 679H1765V0H2068Q2183 0 2240.5 48Q2298 96 2298 180Q2298 231 2270.5 268.5Q2243 306 2189 322Q2262 339 2295 379Q2328 419 2328 483ZM1902 106V280H2056Q2106 280 2133.5 256Q2161 232 2161 192Q2161 150 2132 128Q2103 106 2050 106ZM2190 477Q2190 385 2070 385H1902V573H2069Q2190 573 2190 477ZM2901 420 2900 458H2526Q2533 526 2566.5 558.5Q2600 591 2655 591Q2734 591 2759 528H2890Q2872 600 2810.5 645.5Q2749 691 2654 691Q2573 691 2514.5 657.5Q2456 624 2425 563.5Q2394 503 2394 424Q2394 343 2426.5 281Q2459 219 2517 184.5Q2575 150 2650 150Q2728 150 2784.5 183.5Q2841 217 2871 278Q2901 339 2901 420ZM2767 372Q2762 314 2731.5 282Q2701 250 2651 250Q2602 250 2570 281Q2538 312 2528 372ZM3460 353V679H3328V383Q3328 321 3301 290.5Q3274 260 3227 260Q3179 260 3149.5 292Q3120 324 3120 383V679H2988V162H3107V235Q3158 150 3270 150Q3355 150 3407.5 201.5Q3460 253 3460 353ZM3541 420Q3541 338 3574 276.5Q3607 215 3665.5 182.5Q3724 150 3799 150Q3905 150 3966.5 202.5Q4028 255 4041 344H3907Q3889 257 3798 257Q3741 257 3708 300Q3675 343 3675 419Q3675 496 3708 540Q3741 584 3799 584Q3845 584 3871 562.5Q3897 541 3907 497H4040Q4027 586 3964.5 638.5Q3902 691 3799 691Q3724 691 3665.5 658Q3607 625 3574 564Q3541 503 3541 420ZM4602 354V679H4470V380Q4470 322 4441.5 291.5Q4413 261 4368 261Q4321 261 4291.5 293Q4262 325 4262 382V679H4130V-41H4262V231Q4285 192 4322 171Q4359 150 4409 150Q4495 150 4548.5 203.5Q4602 257 4602 354Z"/></svg></a><nav aria-label="Pages"><a href="why.html">Overview</a><a href="method.html">Method</a><a href="explore.html">Studies</a><a href="explore.html#plan">Calculator</a><a href="paper.html">Paper</a><a href="https://github.com/anibiome/anibench-open">GitHub</a></nav></header>
-<main class="article" id="main">
+<main id="main" class="article">
 <h1 id="anibench-40-scoring-method">AniBench 4.0 scoring method</h1>
-<p>AniBench separates study design capacity from resource efficiency. A study card specifies which biological questions a trial or dataset can address, how well its systems are linked over time, and what marginal measurements cost.</p>
-<h2 id="width--depth-per-person-index">Width × Depth Per-Person Index</h2>
-<p>For a standardized panel, use the nonnegative eigenvalues of its correlation matrix after consolidating technical replicates. Normalize them to probabilities pᵢ = λᵢ / Σλ. An all-zero spectrum contributes zero.</p>
-<p><strong>d_eff = (Σλ)² / Σλ² = 1 / Σpᵢ² ≤ exp(−Σpᵢ ln pᵢ)</strong></p>
-<p>The right side is the spectral entropy ceiling. A single mode gives one dimension. Equally weighted orthogonal modes each contribute one. The reference capacity of system i is the participation ratio of its F-variable reference panel with off-diagonal RMS correlation ρ.</p>
-<p><strong>Cᵢ = F / [1 + (F − 1)ρ²]</strong></p>
-<p>The denominator follows from the sum of squared correlations, including F diagonal ones. Six systems use the corresponding within-system calibration estimate in <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/constants.json">constants.json</a>. Other systems use the pooled RMS 0.3543. <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/reference.json">reference.json</a> records each value. The assumptions limit the influence of redundant high-density panels.</p>
-<ul>
-<li>An assay spectrum supplies min(Cᵢ, d_eff). For a legacy card without eigenvalues, use the smaller of the panel participation ratio at its own size and Cᵢ times the coverage estimate below. These are estimates conditional on the reference correlations.</li>
-<li>Count unique analyte identifiers if supplied. A reported questionnaire composite counts once, including the 36-item VITAL frailty index. Mood is treated as one construct. Mark instruments explicitly in new cards. The legacy text rule also recognizes questionnaire, survey, frailty index, composite score, PHQ and scale descriptions.</li>
-<li>Use the best assay for each question. Copying or splitting the same instrument into rows for the same visits adds no dimensions. Consolidate technical replicates before estimating a spectrum.</li>
-</ul>
-<p>Let u be the assay dimension multiplied by the fraction of participants measured. W sums the maximum u in each system. Ordered study days are deduplicated for duration calculations. For each positive gap g in days, add min(1, g, 365/g). The sum counts transition equivalents. Multiply by q = 1/(1 + number of backward steps in the submitted sequence). Unlinked visits have q = 0. Sorting restores chronology after the audit. Duplicate timestamps add nothing. Fractional days earn fractional resolution and gaps over a year receive less weight.</p>
-<p>Let R sum the maximum u times discounted transition equivalents for each changing system. <strong>D = 1 + R/W</strong> and <strong>W × D = W + R</strong>. Both are zero for empty designs. A one-time genome contributes only to W. Reversal discounts also reduce repeated reliability, change counts and treatment precision. Explicitly unlinked panels cannot establish paired observations or intervention response.</p>
-<h2 id="cross-system-coherence-and-coordination-geometry">Cross-system coherence and coordination geometry</h2>
-<p>Each measured system is a vertex. Different cohorts and disjoint treatment arms share no edge. Within a cohort, o is the estimated joint participant count divided by total enrollment. The default is nested overlap, limited by shared arms. Sensitivity draws interpolate between chance and nested overlap. K is the time synchrony weight defined under visits and links. Match visits one to one within half a day, then compute T from the resulting midpoints using the elapsed-time rule and the smaller q. A fixed trait has T = 0.</p>
+<p>How much of a human being can a study observe as a coupled, changing system? The calculation separates breadth, repeated measurement and opportunities to study coordination. Observe and Intervene estimate how well a design can answer specified questions. The planner compares changes to that design. All scores use study descriptions. Testing biological interactions and predicting outcomes require participant data.</p>
+<h2 id="width--depth-per-person">Width × Depth per person</h2>
+<p>For a standardized panel with technical replicates consolidated, let λᵢ be its nonnegative correlation eigenvalues and pᵢ = λᵢ / Σλ. Use 0 ln 0 = 0. An all-zero spectrum contributes zero.</p>
+<p><strong>d<sub>eff</sub> = (Σλ)² / Σλ² = 1 / Σpᵢ² ≤ exp(−Σpᵢ ln pᵢ)</strong></p>
+<p>This participation ratio is bounded by spectral entropy rank. One nonzero mode gives one effective dimension. Equal nonzero modes contribute one each. For a correlation matrix of size F, the trace is F and the squared Frobenius norm is F + F(F − 1)ρ², where ρ is the root mean square (RMS) of its off-diagonal correlations. Thus the reference capacity is</p>
+<p><strong>C(F, ρ) = F / [1 + (F − 1)ρ²].</strong></p>
+<p>The identity is exact for the matrix’s own ρ. Catalogue values are assumptions. Six systems use the corresponding within-system estimates in <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/constants.json">constants.json</a>. The others use the pooled 0.3543. <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/reference.json">reference.json</a> gives the 16 reference sizes and correlations. Write Cᵢ for system i’s capacity.</p>
+<h3 id="counting-an-assay">Counting an assay</h3>
 <ol type="1">
-<li>Take the strongest edge <strong>Aᵢⱼ = max oK(1 + T)/(2 + T)</strong> over assays. The diagonal is zero.</li>
-<li>With degree matrix Dg, compute the second-smallest eigenvalue <strong>λ₂</strong> of <strong>L = I − Dg⁻¹ᐟ² A Dg⁻¹ᐟ²</strong>. The Fiedler value is zero for disconnected graphs, isolated vertices or fewer than two systems. Both engines use symmetric Jacobi rotations.</li>
-<li>Construct a longitudinal graph on changing systems with edges <strong>max oT/(1 + T)</strong>. Its weakest-link bridge B is the smallest edge in a maximum spanning tree. Without two connected changing systems spanning the full dynamic set, B is zero.</li>
-<li>For m vertices, <strong>coherence = B × min(1, λ₂(m − 1)/m)</strong>. The factor normalizes a complete uniform graph. <strong>Coordinated W × D = W × D × coherence</strong>. A one-visit design or a disconnected longitudinal design has zero coordinated index.</li>
+<li>Count distinct analytes after quality control. If supplied, trimmed, lowercased <code>analytes</code> identifiers replace the reported <code>features</code> count f. Merge aliases and technical replicates before submission.</li>
+<li>A questionnaire composite counts once. Use <code>kind: questionnaire</code>. The engine also treats mood as one construct and recognizes legacy names containing questionnaire(s), survey, frailty index, composite score, numbered PHQ or a word followed by “scale”. A nonzero instrument counts once even when its items or spectrum are supplied.</li>
+<li>For other measured spectra the credited dimension is min(Cᵢ, f, d<sub>eff</sub>). Without a spectrum, use min(C(f, ρᵢ), Cᵢ × known), with the following coverage estimate.</li>
 </ol>
-<p>This geometry describes co-sampling opportunities. Testing physiological coupling requires joint measurements. The coordinated index is separate from the information scores so a valid cross-sectional design can retain its observational credit.</p>
-<h2 id="trial-design-and-value-of-information">Trial design and value of information</h2>
-<p>For each addition, rescore all systems and interactions. Let ΔS be the change in Whole Human on a 0–1 scale. Count assay days across the participants who receive each assay. Identical rows count once. Subtract baseline resources to get incremental USD and aggregate participant-hours.</p>
-<p><strong>VOI per $1,000 = 1,000 ΔS / ΔUSD</strong></p>
-<p><strong>VOI per participant-hour = ΔS / Δhours</strong></p>
-<p>The website and CLI multiply rates by 100 for percentage points. Positive changes are ranked by the geometric mean of both rates. Zero denominators have undefined rates. Group changes with no extra panels are unpriced. Sequential planning recomputes gains and costs after each change. This greedy procedure can miss combinations that are better together.</p>
-<p>The <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/constants.json">default units</a> are illustrative USD and active minutes per participant per assay day. They exclude treatments, setup, recruitment and travel. Shared draws may cost less. Edit both inputs for local scenarios. Results are conditional on those assumptions.</p>
+<pre><code>seen  = min(1, f / F)
+known = seen + (1 − seen) × ceiling × f / (f + max(half, 0.25 × √F))</code></pre>
+<p>The six fitted curves estimate recovery of hidden features from random panels. The tuning split for the first fold is reused across folds, so some optimism is possible. Other systems use default ceiling 0.564 and half 31.5, except the genome (direct coverage only) and epigenome (RNA curve). The square-root floor is a design choice to limit extrapolation to large reference panels.</p>
+<p>Use the best assay per question. Copying a row or splitting one instrument across equivalent rows in the same system cannot increase its dimension. This rule cannot detect fabricated analytes, wrongly assigned systems or an invalid spectrum. The reference assumptions limit redundancy within each system. Width can still include correlated signals across systems.</p>
+<h3 id="calendar-and-depth">Calendar and depth</h3>
+<p>For each assay let u be credited dimension times the measured fraction n/N. <strong>W</strong> sums the largest u in each system. Count adjacent decreases r in each submitted day sequence before sorting. Its calendar factor q is 1/(1 + r), or zero for <code>linked: false</code>. The warning sums r once per system, distinct sorted schedule and reversal count. Repeating grids start at <code>from</code> (default 0) and include all steps through the stated duration.</p>
+<p>Sort and deduplicate timestamps. Each consecutive positive gap g in days contributes min(1, g, 365/g) transition equivalents. Let E be their sum. The assumed discount is linear below a day and reciprocal beyond 365 days. <strong>R</strong> sums the largest u × q × E in each changing system. The assays maximizing width and repeats can differ. The fixed genome contributes only to W.</p>
+<p><strong>D = 1 + R/W</strong> and <strong>W × D = W + R</strong> in effective dimension-visits per person. If W = 0, both are zero. A daily sensor contributes repeats only for its own dimensions. Increasing N with all fractions fixed leaves this geometry unchanged.</p>
+<p>The separate <strong>repeat coverage</strong> table reports k = 1, 3, 6 and 10. Within each system take the best u per study day, then the kth largest daily value, zero if absent. Sum and divide by total reference capacity. Exclude fixed and unlinked assays for k &gt; 1. At k = 1 this equals W / ΣCᵢ. This is a coverage estimate across days. Without participant identifiers it cannot establish that the same people returned.</p>
+<h2 id="cross-system-coordination">Cross-system coordination</h2>
+<p>Each measured human system is a vertex. A pair requires linked assays with matching cohort labels. Let a and b be their sample sizes. The estimated joint count is ab/N + z[min(a,b) − ab/N], with z = 1 by default (nested samples). When either assay specifies eligible arms, cap this count by the sum of corresponding within-arm estimates. Allocate assay counts proportionally to eligible arm sizes. Disjoint arms give zero. Let o be the resulting count divided by N.</p>
+<p>The minimum separation δ between visits gives <strong>K = exp(−δ/90)</strong> through day 365 inclusive and zero beyond. A fixed trait gives K = 1. The 90-day scale and cutoff are conventions. For an eligible edge, pair the earliest available visits within half a day and advance both, otherwise discard the earlier visit. Compute E on the resulting midpoints and multiply by the smaller q to obtain T. Set T = 0 for a fixed trait.</p>
+<ol type="1">
+<li>Set <strong>Aᵢⱼ = max[oK(1 + T)/(2 + T)]</strong> across eligible assay pairs. Missing edges and the diagonal are zero.</li>
+<li>Let G be the diagonal matrix of weighted degrees. <strong>λ₂</strong> is the second-smallest eigenvalue of <strong>I − G⁻¹ᐟ² A G⁻¹ᐟ²</strong>. Disconnected graphs, isolates and fewer than two vertices give zero. Both engines use up to 64 symmetric Jacobi sweeps, skipping rotations at absolute off-diagonal values ≤ 10⁻¹⁴ and reporting eigenvalues below 10⁻¹² as zero.</li>
+<li>On changing systems alone, use edge strengths <strong>max[oT/(1 + T)]</strong>. The bridge B is the smallest edge of a maximum spanning tree. Equivalently, it is the largest threshold at which the entire changing graph stays connected. Set B = 0 for fewer than two changing systems or no spanning tree.</li>
+<li>For m measured systems, <strong>coherence = B × min(1, λ₂(m − 1)/m)</strong>, zero for m = 0. A complete uniform graph gives normalized connectivity one. <strong>Coordinated W × D = coherence × W × D</strong>.</li>
+</ol>
+<p>A snapshot has width and zero bridge. A fixed trait can connect the first graph but cannot repair an absent longitudinal bridge. Different edges can come from different groups of people. This graph summarizes opportunities for pairwise co-sampling. It cannot show physiological coupling or guarantee a fully observed trajectory in any one person.</p>
 <h2 id="expected-information">Expected information</h2>
-<p>Take one question, for example "does this treatment move blood proteins?". Before the study, the true answer could be anything of typical size <code>tau</code>. The study measures it with information <code>m</code>, meaning one divided by the sampling variance. For a normal prior and normal noise, the share of uncertainty the study removes is</p>
-<pre><code>credit(m, tau) = m·tau² / (1 + m·tau²)</code></pre>
-<p>It is 0 with no data, one half when the noise equals the signal, and approaches 1 but never reaches it. This scalar credit enters a weighted average across the reference questions.</p>
-<p>A question about a correlation needs averages and spreads first. Those use up two observations, so correlation questions get <code>m − 2</code>. Two people alone therefore teach nothing about what goes with what.</p>
-<h2 id="six-families-of-questions">Six families of questions</h2>
-<p>There are 16 body systems, from genome to daily signals (<a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/reference.json">reference.json</a>).</p>
+<p>For a scalar normal prior with standard deviation τ and normal sampling noise of precision M, expected fractional prior variance reduction is</p>
+<p><strong>credit(M, τ) = Mτ² / (1 + Mτ²).</strong></p>
+<p>The assumed precisions for real designs are approximations. Define spare(n) = max(0, n − 2), a finite-sample convention for correlations. Write h for an assay’s dimension divided by Cᵢ. Multiply each credit by h, or the product of both shares for a pair, then take the maximum over eligible assays for that question, time and contrast. Missing questions contribute zero.</p>
+<h3 id="observe">Observe</h3>
+<p>For reliability and pricing, convert positive days by rounding up and negative days by rounding down. Day zero remains separate. Let v = 1 + q × (distinct study days − 1). For intraclass correlation c, reliability is L = vc / [1 + (v − 1)c]. Use c = 1 for the genome. The six measured stabilities span 0.064 to 0.682 and the default is 0.420.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Bench</th>
 <th>Family</th>
-<th>Question</th>
-<th>Number of questions</th>
-<th>Information <code>m</code></th>
+<th style="text-align: right;">Questions</th>
+<th>Precision M</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Observe</strong></td>
 <td>Within systems</td>
-<td>How is one system organised across people?</td>
-<td>16</td>
-<td>people × stability</td>
+<td style="text-align: right;">16</td>
+<td>spare(n) × L</td>
 </tr>
 <tr>
-<td></td>
 <td>Between systems</td>
-<td>How do two systems go together across people?</td>
-<td>120 pairs</td>
-<td>people measured on both × both stabilities</td>
+<td style="text-align: right;">120</td>
+<td>spare(oN) × Lᵢ × Lⱼ × K²</td>
 </tr>
 <tr>
-<td></td>
 <td>Change</td>
-<td>How do two systems move together inside a person?</td>
-<td>105 pairs × 6 time scales</td>
-<td>non-overlapping changes at that time scale, limited by the number of people</td>
-</tr>
-<tr>
-<td><strong>Intervene</strong></td>
-<td>Average response</td>
-<td>What does the intervention do to a system?</td>
-<td>14 × 4 contrasts × 4 follow-up times</td>
-<td>arm sizes ÷ (outcome variance + how much people differ in their response)</td>
-</tr>
-<tr>
-<td></td>
-<td>Response together</td>
-<td>Which systems respond together?</td>
-<td>91 pairs × 4 contrasts × 4 follow-up times</td>
-<td>arm sizes, same people in both, measured close in time after treatment starts</td>
-</tr>
-<tr>
-<td></td>
-<td>Who responds</td>
-<td>Can we tell from baseline who will respond?</td>
-<td>14 × 4 contrasts × 4 follow-up times</td>
-<td>arm sizes × reliability of one person's response. Needs a measurement before treatment</td>
+<td style="text-align: right;">105</td>
+<td>spare(H / [1 + τ²<sub>between,1</sub> H / (oN)])</td>
 </tr>
 </tbody>
 </table></div>
-<p>Intervene leaves out two systems. The genome does not respond, and taking the medicine or following the diet is the treatment, not a response to it.</p>
-<p><strong>Question weights.</strong> Each system carries its reference capacity Cᵢ. Assay coverage for scoring is its credited dimension divided by Cᵢ. A pair has the product of the two system weights. Within a family, we take the weighted average over all eligible systems or pairs. Then each family contributes in proportion to how many questions it contains. The <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/engine.py">Python implementation</a> and <a href="https://github.com/anibiome/anibench-open/blob/main/site/engine.mjs">browser implementation</a> use the same rules.</p>
-<ul>
-<li><strong>Observe</strong> has 241 questions: 16 about single systems, 120 about pairs of systems, and 105 about pairs that move together. The genome does not move, so it is not in the last group.</li>
-<li><strong>Intervene</strong> has 119: 14 average responses, 91 pairs that respond together, and 14 about who responds.</li>
-<li>Time scales, follow-up times and contrasts are parts of a question. We average over them inside it.</li>
-</ul>
-<p>The Observe score is <code>(16 × Within + 120 × Between + 105 × Change) / 241</code>. Intervene uses <code>(14 × Average response + 91 × Response together + 14 × Who responds) / 119</code>. Questions the study cannot ask count as 0. The website shows how many points each family adds. <strong>Whole Human</strong> is the average of the two benches.</p>
-<ul>
-<li>An observational cohort has no Intervene score. It shows as "not applicable", not as a zero, and it is not penalised for it on Observe.</li>
-<li>A trial also observes people, so it gets both.</li>
-<li>Whole Human asks for both kinds of knowledge, so a study that does one kind can reach 50% at most.</li>
-</ul>
-<p>The four contrasts are one intervention, a second one, the interaction of the two, and personalised versus fixed care. The next section says how a trial is turned into these four.</p>
-<h2 id="reading-a-trial">Reading a trial</h2>
-<p>One statistical model covers every design. Each group's average change is the sum of</p>
-<ul>
-<li>the treatments that group received,</li>
-<li>the interactions between them, up to three at a time, and</li>
-<li>what would have happened anyway: time, expectation and regression to the mean.</li>
-</ul>
-<p>Before the trial the treatments and their interactions are uncertain, with typical size <code>tau</code>. What would have happened anyway is 2.5 times as uncertain as a full-size treatment effect, also when we score smaller effects. The 2.5 is our choice. We then ask how much of the uncertainty about each treatment the group results remove. With normal distributions the answer is exact: <code>x' (X X' + noise)⁻¹ x</code>, where <code>X</code> is the table of who got what and <code>x</code> is the column for one treatment. For one treatment in one group it becomes the credit formula above, with the background as extra noise.</p>
-<p>Everything else follows, without separate rules:</p>
-<ul>
-<li><strong>Randomised groups share the same background.</strong> Comparing them removes it, so a large trial can approach full credit.</li>
-<li><strong>Without randomisation each group has its own background.</strong> Because it is 2.5 times as uncertain as a full-size effect, one question about an uncontrolled treatment cannot earn more than 14%, however many people take part. For smaller effects the limit is much lower. The sham arm we measured drifted far less than that (0.10 against a treatment effect of 0.28), but it had 7 to 10 people, so we do not lean on it.</li>
-<li><strong>Four follow-up times.</strong> Every Intervene question is asked from day 1, day 28, day 180 and day 365 after treatment starts. A two-day trial can answer only the first. An 18-month trial can answer all four.</li>
-<li><strong>Who responds needs a baseline.</strong> Without a measurement before treatment nobody can say how much a person changed.</li>
-<li><strong>Linked responses need visits close in time.</strong> Two systems earn credit for responding together only if the same people had both measured close in time after treatment started.</li>
-<li><strong>Doses of one drug are one treatment</strong>, unless the dose is all that differs between the groups. Write the dose after the name, as in "rapamycin 5 mg", or after an @ sign.</li>
-<li><strong>Things always given together are one treatment.</strong> Two drugs in one pill cannot be told apart.</li>
-<li><strong>A treatment that every group received</strong> earns nothing in a trial with several groups. It cannot be told apart from time passing, so it is part of the background.</li>
-<li><strong>A trial with K groups answers K − 1 comparisons</strong>, whatever its groups are called. One group is the reference: the untreated one, or else the one that shares least with the others, or else the largest. A question counts only if the groups can tell it apart from the others.</li>
-<li><strong>Only a design with each treatment alone and together</strong> can answer whether they interact. If green tea was only given on top of a diet, the trial compares two diets and says nothing about an interaction.</li>
-<li><strong>A token control group is worth little.</strong> One untreated person beside 10,000 treated people scores like no control group at all.</li>
-<li><strong>Splitting a trial by sex or site adds nothing.</strong> If men and women were randomised separately to the same options, the card uses the same names for both.</li>
-<li><strong>People respond differently.</strong> The average response of a few people says little about everyone, however well each one is measured. We add the measured spread between people (0.463 SD) to the noise.</li>
-<li><strong>A crossover needs a sample in every period.</strong> With two treatments and one sample after the start, nothing can be compared.</li>
-<li><strong>An assay done in some groups compares only those groups.</strong> Done in one group, it counts as a before and after reading of that group.</li>
-</ul>
-<p>"First" and "second" are the two best-answered treatments, "interaction" is the best-answered pair, and "policy" is personalised care.</p>
-<h2 id="how-much-of-a-system-does-a-panel-read">How much of a system does a panel read?</h2>
-<p>A 92-protein panel does not read 11,000 proteins, but proteins predict each other. So</p>
-<pre><code>known = seen + (1 − seen) · ceiling · f / (f + max(half, 0.25·√full))</code></pre>
-<p>where <code>seen</code> is the fraction of the system measured directly, <code>f</code> is the number of features, <code>full</code> is the size of the whole system, and <code>ceiling</code> and <code>half</code> are measured: we hide features of a layer and predict them, in people the model has not met, from random panels of growing size. The setting of the linear model is chosen on the same people, so the ceilings are slightly optimistic. The term <code>0.25·√full</code> is our choice. It keeps four methylation sites from standing for 28 million.</p>
-<p>Two systems follow a rule instead. For the genome only what is read counts, because variants say little about each other. For the epigenome we borrow the curve of gene expression, the closest assay we could measure.</p>
-<p>We first planned a logarithmic rule. A saturating curve fitted better in five of the six measured layers, so we replaced it before the freeze.</p>
-<h2 id="where-the-constants-come-from">Where the constants come from</h2>
-<p>The six prior scales are measured by <a href="https://github.com/anibiome/anibench-open/blob/main/calibration/calibrate.py">calibrate.py</a> on two public human datasets: iPOP (about 100 people followed for years, six layers) and a randomised, sham-controlled plasma-exchange trial, where each form of exchange is compared with sham. Clinical values that are calculated from others are left out, and each gut genus counts once.</p>
+<p>Change uses pairs of changing systems. The six lag bins in days are [0.5, 2), [2, 14), [14, 60), [60, 200), [200, 730) and [730, 100000). For each lower bound l, match visits as above with tolerance min(30, max(0.5, l/4)) days. Greedily take the earliest finishing non-overlapping change in the bin, allowing consecutive changes to share an endpoint. H is oN times the number of changes between matched midpoints, plus extra changes reported for both systems in <code>episodes</code> (episode count times steps times its calendar factor), all multiplied by the smaller assay q. Episode summaries supplement Change only. They do not supply assay-level schedules or prices.</p>
+<h3 id="intervene">Intervene</h3>
+<p>The genome and exposures are excluded. Each of 14 average responses, 91 joint responses and 14 baseline predictors of response is evaluated for four contrasts at horizons of 1, 28, 180 and 365 elapsed days. For each horizon, count distinct study days b at or before zero and a at or after the horizon. Test elapsed time before rounding. For a crossover divide a by the number of periods and round down. This assumes balanced follow-up across periods. Skip assays with a = 0 or q = 0.</p>
+<p>For a parallel trial the baseline-adjusted variance is</p>
+<p><strong>V = [(1 + (a − 1)c)/a − bc²/(1 + (b − 1)c)] / q</strong>, omitting the second term for b = 0.</p>
+<p>For a crossover use <strong>V = (1 − c)/(aq)</strong>. Let σ = 0.4627 be the Level 1 response spread, P = σ²/(σ² + V), and P₀ the same reliability for one baseline and one follow-up in a parallel design with q = 1.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Constant</th>
-<th>Value</th>
-<th>Meaning</th>
+<th>Family</th>
+<th>Prior</th>
+<th>Noise per person</th>
+<th>Count per group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Average response</td>
+<td>τ effect</td>
+<td>V + σ²</td>
+<td>n</td>
+</tr>
+<tr>
+<td>Response together</td>
+<td>τ together</td>
+<td>1 / [(Pᵢ/P₀ᵢ)(Pⱼ/P₀ⱼ)K²]</td>
+<td>spare(joint n)</td>
+</tr>
+<tr>
+<td>Who responds</td>
+<td>τ between</td>
+<td>1/P, requires b &gt; 0</td>
+<td>spare(n)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For joint response, use within-arm overlap, matching cohorts and K from eligible post-horizon visits alone. Skip zero K. Only arms with measurements enter the treatment model.</p>
+<h3 id="reading-a-trial">Reading a trial</h3>
+<p>Collapse equivalent arms and treatments always given together. Ignore dose suffixes after @ or recognized units unless dose is the only difference. Leave <code>gives</code> empty for inactive care. Randomised groups share background drift. Other groups have separate drift terms.</p>
+<p>The design matrix X contains estimable treatment columns and products up to order three. Start with an intercept for the rank check. Take a personal-care policy first unless universal across multiple arms. Prefer columns absent from the reference group, then consider the full set. Within each pass try main, pair and triple terms in order. Keep a column if its residual norm after projection exceeds 10⁻⁹. Prefer an untreated reference after removing shared treatments, then nonadaptive care, least overlap with others, larger size and finally sorted group order. With K distinct groups there are at most K − 1 independent comparisons. A single treated group receives limited prior-dependent before/after credit.</p>
+<p>At level j multiply drift columns by 2.5 × 2⁽ʲ⁻¹⁾. The factor 2.5 is a modelling choice. With diagonal noise matrix U containing noise per person divided by group count and τ², the variance reduction for a treatment column x is <strong>xᵀ(XXᵀ + U)⁻¹x</strong>. Use a Cholesky solve. One uncontrolled treatment in one group is bounded by 1/(1 + 2.5²) at Level 1 even with unlimited samples. The four reported contrasts are the best and second-best main effects, the best pair interaction and the policy. Triple terms are nuisance terms.</p>
+<h3 id="weights-and-levels">Weights and levels</h3>
+<p>Within each family weight each system by Cᵢ and each pair by CᵢCⱼ. Average equally over lags or over the four contrasts and four horizons as applicable. Then weight families by question count.</p>
+<ul>
+<li><strong>Observe</strong> = (16 Within + 120 Between + 105 Change) / 241.</li>
+<li><strong>Intervene</strong> = (14 Average response + 91 Response together + 14 Who responds) / 119.</li>
+<li><strong>Whole Human</strong> = (Observe + Intervene) / 2. With no assigned intervention, Intervene is inapplicable and contributes zero to Whole Human. Observe remains unchanged. Nonhuman designs score zero.</li>
+</ul>
+<p>Average scores over four levels. Level j divides the question prior by 2⁽ʲ⁻¹⁾. Heterogeneity and the absolute drift scale stay at Level 1. The Level 1 constants from <a href="https://github.com/anibiome/anibench-open/blob/main/calibration/calibrate.py">calibration</a> are RMS estimates across measured layers or layer pairs from iPOP and a plasma-exchange trial, adjusted for sampling variation.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th style="text-align: right;">Value</th>
+<th>Role</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>tau_within</code></td>
-<td>0.354</td>
-<td>true correlation of two features in one system</td>
+<td style="text-align: right;">0.3543</td>
+<td>Within-system correlation</td>
 </tr>
 <tr>
 <td><code>tau_between</code></td>
-<td>0.076</td>
-<td>true correlation across two systems, between people</td>
+<td style="text-align: right;">0.0764</td>
+<td>Between-system correlation and baseline prediction prior</td>
 </tr>
 <tr>
 <td><code>tau_change</code></td>
-<td>0.029</td>
-<td>true correlation of two systems moving inside one person</td>
+<td style="text-align: right;">0.0287</td>
+<td>Correlation of changes</td>
 </tr>
 <tr>
 <td><code>tau_effect</code></td>
-<td>0.284</td>
-<td>true treatment effect against sham, in baseline SD</td>
+<td style="text-align: right;">0.284</td>
+<td>Treatment effect in baseline standard deviations</td>
 </tr>
 <tr>
 <td><code>tau_together</code></td>
-<td>0.080</td>
-<td>true correlation of two systems' responses</td>
+<td style="text-align: right;">0.0804</td>
+<td>Correlation of responses</td>
 </tr>
 <tr>
 <td><code>tau_personal</code></td>
-<td>0.463</td>
-<td>true person-to-person spread of response, in baseline SD</td>
+<td style="text-align: right;">0.4627</td>
+<td>Person-to-person response spread in baseline standard deviations</td>
 </tr>
 </tbody>
 </table></div>
-<p>"True" means that the spread expected from chance alone was measured by shuffling, or from the standard error, and subtracted. Each value is the root mean square over the measured layers. Stability (the share of a feature's variance that belongs to the person) runs from 0.68 for immune cytokines and 0.67 for clinical labs to 0.06 for blood RNA.</p>
-<h2 id="visits-and-links">Visits and links</h2>
-<p>Samples taken on one day count as one visit. They count apart only for the question of how systems move together within a day.</p>
-<p>Two assays in the same people count as a pair if they were run close in time. The link fades as <code>exp(−days apart / 90)</code> and is gone after a year. The 90 days are our choice. The genome does not change, so it links across any gap. For Change, both assays have to be read at both visits, within a tolerance that grows with the time scale from half a day to 30 days.</p>
-<p>People differ in how their systems move together. We assume this spread is as large as the typical link between two systems across people (0.076), because we could not measure it. So one person followed every day for a year earns little on Change, and a hundred people with seven visits lose almost nothing.</p>
-<h2 id="large-and-small-effects">Large and small effects</h2>
-<p>Biology has large effects and small ones. A study of five people can find a large effect and will miss a small one. If we scored one size only, that choice would decide the ranking.</p>
-<p>So the main score is the average over four sizes: the size measured in people today, half of it, a quarter and an eighth. Each halving takes four times the information. In statistical terms this is a prior that spreads over scales, instead of betting on one. Surveys of real trials also find that effects follow a mixture of sizes, not one.</p>
-<p>The four sizes are called levels 1 to 4, and each can be viewed alone.</p>
-<h2 id="every-reported-assay-counts">Every reported assay counts</h2>
-<p>If a study reports that it ran an assay, the assay counts. We never leave one out because a detail is missing. Each card says where we read about the assay: the <em>paper</em> or its public data, the <em>abstract</em>, a public statement on the <em>web</em>, the <em>study team</em>, or our own <em>estimate</em>. When a paper reports an assay but does not print how many people have it, we use the study team's number if we have it and otherwise our own reading. The card says which. Panel sizes follow one convention where a paper gives none: 16S counts as 300 taxa, shotgun sequencing as 1,000, a methylation array as 850,000 sites. Planned studies are scored as planned and listed separately.</p>
-<p>A false card gives a false score. We link every source so that a reader can check it.</p>
-<h2 id="the-standard-ranking-and-the-filters">The standard ranking, and the filters</h2>
-<p>A place in the ranking needs three things: review by an independent ethics committee, a public paper (peer reviewed or a preprint) and at least 10 people. Self-experiments, exploratory pilots and very small studies are one click away under "Include self-run &amp; pilots". They are scored by the same formula and shown without a place. Readers can also filter by number of people, by paper and by ethics review.</p>
-<p>None of these filters changes a score. Approval protects people, but it does not change what a measurement can tell us.</p>
-<h2 id="coverage-at-repeated-visits">Coverage at repeated visits</h2>
-<p>Observe and Intervene both grow with the number of people, so a small study that reads almost everything in each person looks modest on them. Depth per person shows that side. For each of the 16 systems it takes the share of the system the study reads, times the share of its participants who had that assay, and takes the weighted average across all 16 systems using the same effective capacities. It does not depend on how many people took part. It is shown beside the benches and is not part of any other score.</p>
-<p>Wide is not the same as often. So we show the same number again for what was read on at least 3, 6 and 10 different days. The genome contributes once and adds nothing to repeated depth. A study can lead on the first and not on the others.</p>
-<h2 id="what-if-more-people-did-it">What if more people did it?</h2>
-<p>The slider takes a study and gives it a different number of people, each measured on the same schedule. It assumes they are different people. A thousand copies of one person would teach us nothing about how people differ. There are three comparisons: as the study was done, with a random half who change nothing, and with everyone going through every treatment and a period without one, in random order. Each of those periods is as long as the original study, with the same visits. A trial with several treatment groups keeps them all. Groups are always whole people. A programme of a hundred supplements counts as one treatment, so no number of people can show which part of it works.</p>
-<p><code>road</code> picks the best single change, applies it, and picks again. It compares the total with what the same changes would give one at a time. It always takes the best next step, so a different set of five could do slightly better.</p>
-<h2 id="uncertainty">Uncertainty</h2>
-<p>Each constant rests on 5 to 15 measured layers or layer pairs. We resample them. In the same runs we move every number on a card that is our estimate, down to half or up to double, and we let the number of people who had two assays fall as low as chance would give. Then we rescore every study and report the 90% range of its score and of its place. Studies whose places overlap are ties. We also redraw the family weights at random, to show which rankings depend on the choice of family weights.</p>
+<h2 id="value-of-information">Value of information</h2>
+<p>Rescore each proposed change. ΔS is the change in Whole Human on a 0–1 scale. For each system, assay name, cohort, arm set and participant count, charge each distinct study day once. Subtract baseline totals to get ΔUSD and aggregate Δhours. <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/constants.json">Editable units</a> cover assay costs and active minutes per participant-day. They exclude treatment, setup, recruitment, travel and possible shared-draw savings.</p>
+<p><strong>VOI per $1,000 = 1,000 ΔS / ΔUSD</strong> and <strong>VOI per participant-hour = ΔS / Δhours</strong>.</p>
+<p>The website and CLI text multiply by 100 for percentage points. A nonpositive denominator gives an undefined rate. Positive gains with two positive denominators come first, ordered by the geometric mean of the rates. Other changes have zero ranking efficiency. Break ties by gain then name. The sequential planner selects up to five distinct changes with gain above 0.00005, rescoring at each step. This greedy search can miss better combinations.</p>
+<p>The main schedule is the longest with at most 24 visits, defaulting to day zero. Standard additions use this schedule, except genome at baseline and daily signals and appearance daily through at least day seven. Other options include doubling enrollment, a day-28 repeat for snapshots, 13 visits 30 days apart and balanced parallel comparisons. Resizing uses whole participants with proportional allocation. The control scenario splits enrollment between active care and controls. The crossover scenario repeats positive visits for each treatment and control period.</p>
+<h2 id="catalogue-and-uncertainty">Catalogue and uncertainty</h2>
+<p>The standard ranking requires a completed or ongoing study, independent ethics approval, a paper or preprint and at least ten participants. Other cards remain available separately. Every reported assay enters the card. Evidence grades and count estimates accompany <a href="cards.html">study cards</a>.</p>
+<p>The <a href="https://github.com/anibiome/anibench-open/blob/main/scripts/build.py">build</a> uses seed 20261221. In 400 draws it resamples measured values within each prior, the default stability (upper middle of six resampled values) and a measured panel curve for the default. A zero resampled prior falls back to one quarter of its original scale. It multiplies estimated feature counts and estimated participant counts by independent log-uniform factors from 0.5 to 2, capping participants at eligible enrollment. Each study draws one uniform z for overlap. Report the sorted values at zero-based positions 20 and 380 for scores and places. These are sensitivity ranges. Overlap does not imply a statistical tie. Separately, 4,000 draws of independent exponential family weights test which study leads.</p>
 <h2 id="limits-and-provenance">Limits and provenance</h2>
-<p>Within-dataset split-half validation checks how well AniBench scores track empirical pattern recovery on held-out participants. A prospective test of whether higher design scores predict more replicated discoveries across new cohorts remains open.</p>
-<p>The model does not adjust for cluster randomization, carry-over, specimen handling, access or attrition. The published sensitivity ranges cover estimated counts and calibration uncertainty. They exclude uncertainty in the choice of systems, reference correlations and costs. <a href="cards.html">Study cards</a> document evidence and <a href="https://github.com/anibiome/anibench-open/blob/main/CHANGELOG.md">the changelog</a> records revisions.</p>
+<p>The <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/engine.py">Python</a> and <a href="https://github.com/anibiome/anibench-open/blob/main/site/engine.mjs">browser</a> engines implement the same assumptions. Earlier split-half checks used the calibration datasets and predate the current geometry. They cannot validate discovery yield across independent cohorts. Attrition, specimen handling, cluster allocation, carry-over and data access are outside the model. The sensitivity ranges exclude uncertainty in system definitions, reference correlations and unit costs.</p>
 </main>
 <footer><nav aria-label="About this website"><a href="about.html">About</a><a href="method.html">Method</a><a href="search.html">Missing a study?</a><a href="contribute.html">Contribute</a><a href="about.html#how-to-cite">Cite</a><a href="about.html#licences">Licences</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:info@ani.ai">Contact</a></nav><p>AniBench 4.0, © 2026 ANI BIOME PBC and contributors. Code Apache-2.0, data CC BY 4.0. The studies are examples and our reading of public sources. For research, not medical advice.</p></footer>
 </body>

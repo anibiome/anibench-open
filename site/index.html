@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AniBench 4.0 · Human trials for the age of superintelligence</title>
+<title>AniBench 4.0 · Coverage and coordination in human studies</title>
 <meta name="description" content="Measure how much of human biology a clinical trial or dataset captures: effective dimensions, Width × Depth per person, cross-system connectivity, and trial cost/burden.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -17,7 +17,7 @@
     <div>
       <p class="edition">AniBench 4.0 / Human studies</p>
       <h1>What can a trial measure together?</h1>
-      <p class="lead">Measure how much of each participant’s physiology a study captures, how often systems are sampled together, and what one more measurement would cost.</p>
+      <p class="lead">How well does a study capture the human body as a coupled system? See which signals add information, how they change together in each person and what another measurement would cost.</p>
       <div class="go"><a class="pill" href="#design">Calculate W × D</a><a class="pill quiet" href="explore.html">Explore studies</a></div>
     </div>
     <figure class="network"><div class="network-top"><b id="graph-study"></b><a href="#design">Change design ↓</a></div>
@@ -25,7 +25,7 @@
     </figure>
   </section>
   <aside class="principles" aria-label="Study measures">
-    <div><b>01 / Independent signals</b><strong>d<sub>eff</sub> = (Σλ)² / Σλ²</strong><p>Correlated probes share dimensions. Count a reported questionnaire score once.</p></div>
+    <div><b>01 / Effective dimensions</b><strong>d<sub>eff</sub> = (Σλ)² / Σλ²</strong><p>Correlated probes share dimensions. Count a reported questionnaire score once.</p></div>
     <div><b>02 / Per participant</b><strong>W × D = W + R</strong><p>Width plus effective dimensions observed again on linked study days.</p></div>
     <div><b>03 / Coordination</b><strong>B × min(1, λ₂(m − 1)/m)</strong><p>Fiedler connectivity across m systems, scaled by the weakest longitudinal bridge B.</p></div>
   </aside>
@@ -37,7 +37,8 @@
       <div class="controls">
         <label>Study<select id="astudy"></select></label>
         <label>Participants<input type="number" id="an" min="1" max="100000000" step="1"></label>
-        <label>Dynamic panels<select id="schedule"><option value="keep">Original design</option><option value="0">Baseline only</option><option value="0,28">Baseline and day 28</option><option value="0,90,180,270,365">Quarterly over a year</option></select></label>
+        <input type="range" id="asize" min="0" max="800" step="1" aria-label="Participants on a logarithmic scale">
+        <label>Dynamic panels<select id="schedule"><option value="custom" disabled>Edited schedules</option><option value="keep">Original schedules</option><option value="0">Baseline only</option><option value="0,28">Baseline and day 28</option><option value="0,90,180,270,365">Quarterly over a year</option></select></label>
         <div class="links"><button id="reset" type="button">Reset design</button><a href="explore.html#plan">Build your own →</a></div>
         <p id="changes" aria-live="polite"></p>
         <details id="units"></details>
@@ -48,7 +49,7 @@
   </section>
   <section id="examples">
     <p class="edition">Catalogue / Design estimates</p><h2>Study comparisons</h2>
-    <p>These design estimates use public study cards. The empirical leaderboard above uses task-specific participant records. Each addresses a different question.</p>
+    <p>These tables compare eligible designs. A high score means the study can address more of the benchmark questions. Testing biological coupling requires the measurements themselves.</p>
     <div class="tops" id="tops"></div>
     <div class="go"><a class="pill" href="explore.html#board">Explore all studies</a><a class="pill quiet" href="explore.html#compare">Compare two designs</a></div>
   </section>

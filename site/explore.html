@@ -16,7 +16,7 @@
   <section class="hero" id="top">
     <p class="edition">AniBench 4.0 / Study explorer</p><h1>Compare studies and design a trial</h1>
     <p class="lead">Compare any two studies, filter the rankings, score your own trial and see what one change would add.</p>
-    <nav class="tabs" aria-label="On this page"><a href="#board">Rankings</a><a href="#compare">Compare two</a><a href="#plan">Your trial</a><a href="#whatif">More people</a><a href="#models">Model challenge</a><a href="#stress">Try to break it</a><a href="#method">The formula</a></nav>
+    <nav class="tabs" aria-label="On this page"><a href="#board">Rankings</a><a href="#compare">Compare two</a><a href="#plan">Your trial</a><a href="#whatif">More people</a><a href="#models">Earlier model tasks</a><a href="#stress">Try to break it</a><a href="#method">The formula</a></nav>
   </section>
 <section id="board">
     <div class="head"><h2>Rankings</h2><p>These are examples, not a list of every trial. If a study reports an assay, it counts. Open a study to see everything it measured, in how many people, and where we read it.</p></div>
@@ -53,9 +53,9 @@
         <label for="q"><b>Find a trial</b><span>Our examples, and every trial on ClinicalTrials.gov</span></label>
         <span class="field"><input id="q" type="search" placeholder="rapamycin, sleep, NCT01745263" autocomplete="off" maxlength="120"><button class="main">Search</button></span>
       </form>
-      <div><p><b>Upload your design</b><span>A study card, or a <a href="template.csv" download>table with one assay per line</a></span></p><label class="pick">Choose a file<input type="file" id="file" accept=".json,.csv,application/json,text/csv"></label></div>
+      <div><p><b>Upload your design</b><span>A JSON card or a <a href="template.csv" download>CSV template</a>. See the <a href="cards.html#from-a-spreadsheet">multi-arm format</a>.</span></p><label class="pick">Choose a file<input type="file" id="file" accept=".json,.csv,application/json,text/csv"></label></div>
       <div><p><b>Only have a paper?</b><span>Copy our instructions, give them to an AI assistant with the paper, then upload the card it writes</span></p><button type="button" id="ask">Copy instructions</button></div>
-      <div><p><b>Start fresh</b><span>Fill in the form yourself</span></p><button type="button" id="blank">Blank study</button></div>
+      <div><p><b>Start fresh</b><span>Fill in the form yourself</span></p><button type="button" id="blank">Start a blank study</button></div>
     </div>
     <div id="found" aria-live="polite"></div>
     <div class="lab">
@@ -99,8 +99,8 @@
     <div class="how">
       <div>
         <p class="formula" aria-label="credit equals m tau squared over one plus m tau squared">credit = <span class="frac"><span>m τ²</span><span>1 + m τ²</span></span></p>
-        <p>Take one question, such as “does this treatment move blood proteins?”. Before the study, the true answer has a typical size <b>τ</b>. The study brings information <b>m</b>: more people, steadier measurements, tighter co-timing, longer follow-up and a fair comparison all raise it. The credit is the share of our uncertainty that the study removes.</p>
-        <p>Effective dimensionality d<sub>eff</sub> = (Σλ)² / Σλ² bounds each panel by independent signals. W × D sums effective dimensions and linked repeats. Normalized Laplacian connectivity λ₂ and the weakest bridge B scale the coordinated index. A single visit supplies no longitudinal bridge.</p>
+        <p>Take one question, such as “does this treatment move blood proteins?”. Before the study, the true answer has a typical size <b>τ</b>. The study brings information <b>m</b>: its value depends on participant overlap, measurement stability, timing and treatment allocation. The credit is the share of our uncertainty that the study removes.</p>
+        <p>Effective dimensionality d<sub>eff</sub> = (Σλ)² / Σλ² bounds each panel by effective signals. W × D sums effective dimensions and linked repeats. Normalized Laplacian connectivity λ₂ and the weakest bridge B scale the coordinated index. A single visit supplies no longitudinal bridge.</p>
         <p>VOI per $1,000 = 1,000 ΔScore / ΔUSD. VOI per participant-hour = ΔScore / Δhours. Rank changes by the geometric mean of both rates under the current unit assumptions.</p>
         <p><a href="paper.html">Read the paper</a>, or the <a href="method.html">full method</a>.</p>
       </div>
@@ -111,7 +111,7 @@
       <li>Whether the treatment worked. A clean trial with no effect keeps its full score.</li>
       <li>How well the study was run, or whether you can get the data. Self-run studies lose no points for being self-run. They are listed apart, and score low because of who was measured and what they were compared with.</li>
       <li>The list of 16 systems, their reference sizes and RMS correlation estimates are open conventions. They sit in one file, so you can change them and rerun.</li>
-      <li>Brain, cognition, mood, movement, appearance and daily signals borrow the median stability of the six layers we could measure, until someone measures theirs.</li>
+      <li>Systems without direct stability estimates, except the fixed genome, borrow the median stability of the six layers we could measure, until someone measures theirs.</li>
     </ul>
   </section>
 </main>

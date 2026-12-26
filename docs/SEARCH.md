@@ -1,6 +1,6 @@
 # How we look for studies
 
-AniBench holds examples, not every study. ClinicalTrials.gov alone lists more than 470,000 trials. So we never say that a study is the deepest or the best in the world. We say where it stands among the studies we have read, and we show here how we chose them.
+The catalogue is a selected set of examples. Scores and ranks refer to those cards. The search below describes how the set was assembled.
 
 ## Did we miss one?
 

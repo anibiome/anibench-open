@@ -6,6 +6,7 @@ import math
 import re
 
 from .engine import constants, reference, score, visit_days, whole_days
+from .geometry import calendar
 from .studies import INERT
 
 
@@ -31,15 +32,20 @@ def options(study: dict, ref: dict | None = None) -> list[tuple[str, dict]]:
 
     for s in ref["systems"]:
         if s["id"] not in have:
+            if s["id"] in ("daily", "appearance") and days[-1] >= 100001:
+                continue
             when = [0] if not s["changes"] else ({"every": 1, "for": max(7, days[-1])} if s["id"] in ("daily", "appearance") else days)
             layer = {"system": s["id"], "assay": s["standard"]["assay"], "features": s["standard"]["features"], "n": n, "days": when}
             out.append((f"Add {s['standard']['assay']}", changed(layers=study.get("layers", []) + [layer])))
     double = changed(n=2 * n)
     for x in double.get("layers", []):
         x["n"] = 2 * x.get("n", n)
+    for e in double.get("episodes", []):
+        e["n"] *= 2
     for a in double.get("design", {}).get("arms", []):
         a["n"] *= 2
-    out.append(("Double the number of people", double))
+    if 2 * n < 2**53:
+        out.append(("Double the number of people", double))
     if len(days) == 1:
         follow = changed()
         for x in follow.get("layers", []):
@@ -50,17 +56,17 @@ def options(study: dict, ref: dict | None = None) -> list[tuple[str, dict]]:
         monthly = changed()
         moving = {s["id"] for s in ref["systems"] if s["changes"]}
         for x in monthly.get("layers", []):
-            if x["system"] in moving and len(visit_days(x)) < 13:
+            if x["system"] in moving and len(visit_days(x)) < 13 and not calendar(x)[0]:
                 x["days"] = sorted(set(visit_days(x)) | {30 * i for i in range(13)})
         out.append(("Add monthly visits for a year", monthly))
     arms = study.get("design", {}).get("arms", [])
-    if not arms:
-        out.append(("Randomise half to one intervention", changed(design={"randomised": True, "arms": [{"n": n / 2, "gives": ["A"]}, {"n": n / 2, "gives": []}]})))
-    if n:
-        quarter = [{"n": n / 4, "gives": g} for g in ([], ["A"], ["B"], ["A", "B"])]
+    if not arms and n >= 2:
+        out.append(("Randomise half to one intervention", changed(design={"randomised": True, "arms": [{"n": (n + 1) // 2, "gives": ["A"]}, {"n": n // 2, "gives": []}]})))
+    if n >= 4:
+        quarter = [{"n": n // 4 + (i < n % 4), "gives": g} for i, g in enumerate(([], ["A"], ["B"], ["A", "B"]))]
         out.append(("Test two interventions in a factorial", changed(design={"randomised": True, "arms": quarter})))
-        if not any(a.get("adaptive") for a in arms):
-            fifth = [{"n": n / 5, "gives": a["gives"]} for a in quarter] + [{"n": n / 5, "gives": ["A", "B"], "adaptive": True}]
+        if n >= 5 and not any(a.get("adaptive") for a in arms):
+            fifth = [{"n": n // 5 + (i < n % 5), "gives": a["gives"]} for i, a in enumerate(quarter)] + [{"n": n // 5, "gives": ["A", "B"], "adaptive": True}]
             out.append(("Factorial plus a personalised group", changed(design={"randomised": True, "arms": fifth})))
     return out
 
@@ -69,14 +75,14 @@ def resources(study: dict, units: dict | None = None) -> tuple[float, float]:
     """Total marginal assay USD and active participant minutes, per distinct collection day."""
     units = units or constants()["assay_units"]
     usd = minutes = 0
-    seen = set()
+    seen = {}
     for x in study.get("layers", []):
-        days = tuple(whole_days(visit_days(x)))
+        days = set(whole_days(visit_days(x)))
         n = x.get("n", study["n"])
-        key = (x["system"], x.get("assay", ""), x.get("cohort", ""), tuple(sorted(x.get("arms", []))), n, days)
-        if key in seen:
-            continue
-        seen.add(key)
+        key = (x["system"], x.get("assay", ""), x.get("cohort", ""), tuple(sorted(x.get("arms", []))), n)
+        prior = seen.setdefault(key, set())
+        days -= prior
+        prior.update(days)
         unit = units[x["system"]]
         count = n * len(days)
         usd += count * unit["usd"]
@@ -156,6 +162,10 @@ def resize(study: dict, n: int, compare: str | None = None) -> dict:
     sizes = [a["n"] for a in arms]
     for a, size in zip(arms, [whole(x) for x in sizes] if design.get("crossover") else share_out(whole(sum(sizes)), sizes)):
         a["n"] = size
+    if not compare:
+        for layer in new.get("layers", []):
+            if "arms" in layer:
+                layer["n"] = min(layer["n"], sum(arms[int(i) - 1]["n"] for i in layer["arms"]))
     new["n"] = n
     if compare:
         for x in new.get("layers", []):
@@ -181,7 +191,7 @@ def group_sizes(record: dict, labels: list[str], n: int | None) -> tuple[list, b
     for period in flow.get("periods", [])[:1]:
         for m in period.get("milestones", []):
             if m.get("type") == "STARTED":
-                started = {titles.get(a["groupId"], ""): int(a["numSubjects"]) for a in m.get("achievements", []) if a.get("numSubjects", "").isdigit()}
+                started = {titles.get(a["groupId"], ""): int(a["numSubjects"]) for a in m.get("achievements", []) if str(a.get("numSubjects", "")).isascii() and str(a.get("numSubjects", "")).isdigit()}
     found = [started.get(x.strip().lower()) for x in labels]
     if n and found and None not in found and len(set(labels)) == len(labels) and sum(found) <= n:
         return found, True
@@ -205,9 +215,9 @@ def draft(record: dict, ref: dict | None = None) -> dict:
         for o in found:
             t = o.get("timeFrame", "").lower()
             for a, u in re.findall(r"(\d+(?:\.\d+)?)[ -]*(day|week|month|year)", t):
-                days.add(round(float(a) * UNIT[u], 1))
+                days.add(math.floor(float(a) * UNIT[u] * 10 + .5) / 10)
             for u, a in re.findall(r"(day|week|month|year)s? (\d+(?:\.\d+)?)", t):
-                days.add(round(float(a) * UNIT[u], 1))
+                days.add(math.floor(float(a) * UNIT[u] * 10 + .5) / 10)
         return sorted(days)
 
     layers = []

@@ -1,5 +1,6 @@
 // Study planning in JavaScript. Mirrors src/anibench/plan.py; tests/test_parity.py compares them.
 import { score, visitDays, wholeDays } from "./engine.mjs";
+import { calendar } from "./geometry.mjs";
 import { INERT } from "./studies.mjs";
 
 export function mainSchedule(study) {
@@ -10,13 +11,15 @@ export function options(study, ref) {
   const n = study.n, days = mainSchedule(study), out = [], layers = study.layers ?? [], have = new Set(layers.map(x => x.system));
   const changed = extra => { const s = { ...structuredClone(study), ...extra }; if ("design" in extra) for (const x of s.layers ?? []) delete x.arms; return s; }, last = days[days.length - 1];
   for (const s of ref.systems) if (!have.has(s.id)) {
+    if (["daily", "appearance"].includes(s.id) && last >= 100001) continue;
     const when = !s.changes ? [0] : ["daily", "appearance"].includes(s.id) ? { every: 1, for: Math.max(7, last) } : days;
     out.push([`Add ${s.standard.assay}`, changed({ layers: [...layers, { system: s.id, assay: s.standard.assay, features: s.standard.features, n, days: when }] })]);
   }
   const twice = changed({ n: 2 * n });
   for (const x of twice.layers ?? []) x.n = 2 * (x.n ?? n);
+  for (const e of twice.episodes ?? []) e.n *= 2;
   for (const a of twice.design?.arms ?? []) a.n *= 2;
-  out.push(["Double the number of people", twice]);
+  if (Number.isSafeInteger(2 * n)) out.push(["Double the number of people", twice]);
   if (days.length === 1) {
     const follow = changed({});
     for (const x of follow.layers ?? []) if (x.system !== "genome" && visitDays(x).length === 1)
@@ -25,27 +28,29 @@ export function options(study, ref) {
   }
   if (days.length < 13) {
     const monthly = changed({}), moving = new Set(ref.systems.filter(s => s.changes).map(s => s.id));
-    for (const x of monthly.layers ?? []) if (moving.has(x.system) && visitDays(x).length < 13) x.days = [...new Set([...visitDays(x), ...Array.from({ length: 13 }, (_, i) => 30 * i)])].sort((a, b) => a - b);
+    for (const x of monthly.layers ?? []) if (moving.has(x.system) && visitDays(x).length < 13 && !calendar(x).reversals) x.days = [...new Set([...visitDays(x), ...Array.from({ length: 13 }, (_, i) => 30 * i)])].sort((a, b) => a - b);
     out.push(["Add monthly visits for a year", monthly]);
   }
   const arms = study.design?.arms ?? [];
-  if (!arms.length) out.push(["Randomise half to one intervention", changed({ design: { randomised: true, arms: [{ n: n / 2, gives: ["A"] }, { n: n / 2, gives: [] }] } })]);
-  if (n) {
+  if (!arms.length && n >= 2) out.push(["Randomise half to one intervention", changed({ design: { randomised: true, arms: [{ n: Math.ceil(n / 2), gives: ["A"] }, { n: Math.floor(n / 2), gives: [] }] } })]);
+  if (n >= 4) {
+    const size = (i, k) => Math.floor(n / k) + Number(i < n % k);
     const cells = [[], ["A"], ["B"], ["A", "B"]];
-    out.push(["Test two interventions in a factorial", changed({ design: { randomised: true, arms: cells.map(g => ({ n: n / 4, gives: g })) } })]);
-    if (!arms.some(a => a.adaptive)) out.push(["Factorial plus a personalised group", changed({ design: { randomised: true, arms: [...cells.map(g => ({ n: n / 5, gives: g })), { n: n / 5, gives: ["A", "B"], adaptive: true }] } })]);
+    out.push(["Test two interventions in a factorial", changed({ design: { randomised: true, arms: cells.map((g,i) => ({ n: size(i, 4), gives: g })) } })]);
+    if (n >= 5 && !arms.some(a => a.adaptive)) out.push(["Factorial plus a personalised group", changed({ design: { randomised: true, arms: [...cells.map((g,i) => ({ n: size(i, 5), gives: g })), { n: size(4, 5), gives: ["A", "B"], adaptive: true }] } })]);
   }
   return out;
 }
 export function resources(study, units) {
   let usd = 0, minutes = 0;
-  const seen = new Set();
+  const seen = new Map();
   for (const x of study.layers ?? []) {
     const days = wholeDays(visitDays(x)), n = x.n ?? study.n;
-    const key = JSON.stringify([x.system, x.assay ?? "", x.cohort ?? "", [...(x.arms ?? [])].sort((a,b) => a-b), n, days]);
-    if (seen.has(key)) continue;
-    seen.add(key);
-    const unit = units[x.system], count = n * days.length;
+    const key = JSON.stringify([x.system, x.assay ?? "", x.cohort ?? "", [...(x.arms ?? [])].sort((a,b) => a-b), n]);
+    const prior = seen.get(key) ?? new Set(), before = prior.size;
+    for (const d of days) prior.add(d);
+    seen.set(key, prior);
+    const unit = units[x.system], count = n * (prior.size - before);
     usd += count * unit.usd; minutes += count * unit.minutes;
   }
   return [usd, minutes];
@@ -66,15 +71,15 @@ export function improve(study, ref, constants, level = null) {
 }
 const UNIT = { day: 1, week: 7, month: 30.4, year: 365 }, round1 = x => Math.round(x * 10) / 10;
 // The best change, then the next best, and so on. If together is larger than alone, the changes compound.
-export function road(study, ref, constants, steps = 5) {
-  const whole = s => score(s, ref, constants).whole, path = [];
+export function road(study, ref, constants, steps = 5, level = null) {
+  const whole = s => score(s, ref, constants, level).whole, path = [];
   let now = study;
   for (let i = 0; i < steps; i++) {
-    const best = improve(now, ref, constants).find(o => o.gain > 5e-5 && !path.some(p => p.change === o.change));
+    const best = improve(now, ref, constants, level).find(o => o.gain > 5e-5 && !path.some(p => p.change === o.change));
     if (!best || best.gain <= 5e-5) break;
     now = best.study; path.push({ change: best.change, gain: best.gain, score: best.whole });
   }
-  const single = Object.fromEntries(improve(study, ref, constants).map(o => [o.change, o.gain]));
+  const single = Object.fromEntries(improve(study, ref, constants, level).map(o => [o.change, o.gain]));
   return { path, study: now, alone: path.reduce((s, p) => s + (single[p.change] ?? 0), 0), together: whole(now) - whole(study) };
 }
 // Whole people per group, in proportion. One more person never takes anyone out of a group.
@@ -97,6 +102,8 @@ export function resize(study, n, compare = null) {
   const arms = s.design?.arms ?? [], was = arms.map(a => a.n), sum = was.reduce((t, x) => t + x, 0);
   const now = s.design?.crossover ? was.map(whole) : shareOut(whole(sum), was);
   arms.forEach((a, i) => { a.n = now[i]; });
+  if (!compare) for (const layer of s.layers ?? []) if (layer.arms)
+    layer.n = Math.min(layer.n, layer.arms.reduce((t, i) => t + arms[i-1].n, 0));
   s.n = n;
   if (compare) {                                     // keep every treatment group, and add people who change nothing
     for (const x of s.layers ?? []) delete x.arms;
@@ -105,7 +112,7 @@ export function resize(study, n, compare = null) {
     const sizes = compare === "half" ? shareOut(n, [...treated.map(a => a.n), treated.reduce((t, a) => t + a.n, 0)]) : Array(treated.length + 1).fill(n);
     s.design = { randomised: true, arms: [...treated, { gives: [] }].map((a, i) => ({ ...a, n: sizes[i] })), ...(compare === "switch" ? { crossover: true } : {}) };
     if (compare === "switch") {                      // every treatment gets its own period, as long as the study was
-      const periods = s.design.arms.length, span = Math.max(0, ...(s.layers ?? []).map(x => Math.max(...visitDays(x))));
+      const periods = s.design.arms.length, span = Math.max(0, ...(s.layers ?? []).map(x => visitDays(x).at(-1)));
       for (const x of s.layers ?? []) {
         const d = x.days ?? [0], more = Array.isArray(d) ? d.filter(v => v > 0) : [];
         x.days = Array.isArray(d) ? [...new Set([...d, ...Array.from({ length: periods }, (_, j) => more.map(v => span * j + v)).flat()])].sort((a, b) => a - b) : { ...d, for: d.for * periods };

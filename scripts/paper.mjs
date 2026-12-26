@@ -17,14 +17,15 @@ const pc = (x, d = x > 0 && x < .00995 ? 2 : 1) => x == null ? "not a trial" : (
 const ranked = studies.filter(real), planned = studies.filter(ahead), trials = ranked.filter(s => s.levels[0].intervene != null);
 const DESIGN = ["finals-example", ["fmri"]], look = (share, keys = DESIGN[1]) => compare(byId[DESIGN[0]], keys, share, ref, con);     // the worked example in the paper
 const best = {};                                             // the best single change to every ranked trial, by kind
-for (const s of trials) { const c = improve(s, ref, con)[0].change, k = c.startsWith("Add ") ? "systems" : c.startsWith("Double") ? "people" : "design"; best[k] = (best[k] ?? 0) + 1; }
+for (const s of trials) { const choice = improve(s, ref, con).find(x => x.gain > 0); if (!choice) continue; const c = choice.change, k = choice.study.layers.length > s.layers.length ? "systems" : c.startsWith("Double") ? "people" : "design"; best[k] = (best[k] ?? 0) + 1; }
 
 // {{geef.observe}}  {{geef.observe@2}}  {{geef.family.within}}  {{geef.range.observe}}  {{geef.first.observe}}  {{geef.depth}}  {{geef.n}}  {{tau_within}}
 function value(key) {
-  if (key in con && con[key].value) return con[key].value.toFixed(3);
-  if (key.startsWith("leader.")) { const [, b, k] = key.split("."), s = board(b, +k)[k - 1]; return `${s.short} (${pc(at(s, b))}%)`; }
+  if (key in con && con[key].value) return String(con[key].value);
+  if (key.startsWith("leader.")) { const [, b, k] = key.split("."), s = board(b, +k)[k - 1]; return `${s.short} (${pc(at(s, b), b === "intervene" ? 2 : 1)}%)`; }
   if (key.startsWith("top.")) return pc(at(board(key.slice(4), 1)[0], key.slice(4)));
   if (key.startsWith("place.")) { const [, id, b] = key.split("."); return String(board(b, 999).findIndex(s => s.id === id) + 1); }
+  if (key === "road.steps") return String(road(board("intervene", 1)[0], ref, con).path.length);
   if (key === "trials") return String(trials.length);
   if (key.startsWith("lookback.")) return String(best[key.slice(9)] ?? 0);
   if (key === "median.readings") return big(middle(ranked));
@@ -33,8 +34,8 @@ function value(key) {
   if (key === "estimated" || key === "assays") return String(studies.filter(real).flatMap(s => s.layers).filter(l => key === "assays" || l.evidence === "estimate" || l.n_source === "estimate").length);
   if (key.startsWith("whatif.")) { const [, id, n, b, how] = key.split("."); return pc(score(resize(byId[id], +n, how ?? null), ref, con)[b]); }   // {{whatif.johnson.1000.observe}}
   if (key.startsWith("road.")) { const [, id, what] = key.split("."); return pc(road(id === "leader" ? board("intervene", 1)[0] : byId[id], ref, con)[what]); }
-  if (key.startsWith("noscan.")) { const s = byId[key.slice(7)]; return pc(score({ ...s, layers: s.layers.filter(l => l.system !== "appearance") }, ref, con).person_depth, 0); }
-  if (key.startsWith("elite20.")) { const s = byId.elite; return pc(score({ ...s, layers: s.layers.map(l => ({ ...l, n: Math.min(20, l.n ?? 20) })) }, ref, con)[key.slice(8)], key.endsWith("depth") ? 0 : 1); }
+  if (key.startsWith("noscan.")) { const s = byId[key.slice(7)]; return pc(score({ ...s, layers: s.layers.filter(l => l.system !== "appearance") }, ref, con).person_depth, 1); }
+  if (key.startsWith("elite20.")) { const s = byId.elite; return pc(score({ ...s, layers: s.layers.map(l => ({ ...l, n: Math.min(20, l.n ?? 20) })) }, ref, con)[key.slice(8)], 1); }
   if (key.startsWith("val.")) {
     const [, kind, field] = key.split("."), v = kind === "obs" ? val.observe : val.intervene;
     return {
@@ -58,7 +59,7 @@ function value(key) {
   if (key === "studies") return String(studies.filter(s => real(s) && s.levels[0].observe != null).length);
   const [path, level = "0"] = key.split("@"), [id, what, sub] = path.split("."), s = byId[id], x = s?.levels[level];
   if (!s) throw new Error(`Unknown value ${key}`);
-  const v = what === "family" ? pc(x.families[sub]) : what === "range" ? s.range[sub].map(v => pc(v)).join(" to ") : what === "first" ? pc(s.first[sub], 0) : what === "depth" ? pc(s.person_depth, 0) : what === "repeat" ? pc(s.depth_repeats[sub], 0)
+  const v = what === "family" ? pc(x.families[sub]) : what === "range" ? s.range[sub].map(v => pc(v)).join(" to ") : what === "first" ? pc(s.first[sub], 0) : what === "depth" ? pc(s.person_depth, 1) : what === "repeat" ? pc(s.depth_repeats[sub], 0)
     : what === "n" ? s.n.toLocaleString("en-US") : pc(x[what]);
   if (v.includes("NaN")) throw new Error(`Unknown value ${key}`);
   return v;
@@ -83,11 +84,21 @@ const geometryTable = () => {
 };
 const voiTable = () => {
   const s = board("intervene", 1)[0], actions = improve(s, ref, con).filter(x => x.efficiency > 0).slice(0, 4);
-  return [`Leading intervention study · ${s.short} · marginal costs and gains in percentage points`, "",
+  return [`Leading intervention study · ${s.short} · marginal USD, participant-hours and gains in percentage points`, "",
     "| Change | USD | Hours | Δ points | Δ / $1k | Δ / hr |", "|---|---:|---:|---:|---:|---:|",
     ...actions.map(x => `| ${x.change} | ${num(x.cost_usd)} | ${x.participant_hours.toFixed(1)} | ${pc(x.gain, 4)} | ${(100*x.voi_per_1k).toPrecision(3)} | ${(100*x.voi_per_hour).toPrecision(3)} |`)].join("\n");
 };
-const fill = t => t.replace("{{table.geometry}}", geometryTable)
+function modelTable() {
+  const rows = data.models.rows, next = rows.filter(x => x.task === "next-visit");
+  const show = x => `${x.gain.toFixed(1)} [${x.lo.toFixed(1)}, ${x.hi.toFixed(1)}]`;
+  return ["| Layer | Hidden, n | Gain (%) [90% interval] | Next, n | Gain (%) [90% interval] |",
+    "|---|---:|---:|---:|---:|", ...rows.filter(x => x.task === "hidden-layer").map(x => {
+      const y = next.find(t => t.target === x.target);
+      const layer = ref.systems.find(t => t.id === x.target).name;
+      return `| ${layer} | ${x.people} | ${show(x)} | ${y.people} | ${show(y)} |`;
+    })].join("\n");
+}
+const fill = t => t.replace("{{table.models}}", modelTable).replace("{{table.geometry}}", geometryTable)
   .replace("{{table.voi}}", voiTable).replace("{{table.design}}", designTable)
   .replace("{{table.many}}", manyTable).replace("{{table.size}}", sizeTable)
   .replace(/\{\{table\.(\w+)\.(\d+)\}\}/g, (_, b, k) => table(b, +k))
@@ -100,7 +111,7 @@ const text = (x, y, t, o = "") => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}"
 {
   const top = { between: 0, change: 0 }, scored = id => score(byId[id], ref, con), S = 17, L = 172;
   for (const s of studies) if (s.status !== "hypothetical") for (const c of Object.values(scored(s.id).cells)) if (typeof c === "object") { top.between = Math.max(top.between, c.between); top.change = Math.max(top.change, c.change); }
-  const draw = (id, x0) => { const x = scored(id), s = byId[id]; let r = text(x0, 22, s.short, 'font-size="18" font-weight="500"') + text(x0, 42, `Observe ${pc(x.observe)}, Intervene ${x.intervene == null ? "not a trial" : pc(x.intervene)}`, `fill="${SOFT}"`);
+  const draw = (id, x0) => { const x = scored(id), s = byId[id]; let r = text(x0, 22, s.short, 'font-size="18" font-weight="500"') + text(x0, 42, `Observe ${pc(x.observe)}, Intervene ${x.intervene == null ? "not a trial" : pc(x.intervene, 2)}`, `fill="${SOFT}"`);
     ref.systems.forEach((a, i) => ref.systems.forEach((b, j) => { const c = x.cells[i < j ? `${a.id}~${b.id}` : `${b.id}~${a.id}`], v = i === j ? x.cells[a.id] ?? 0 : c ? (j > i ? c.change / top.change : c.between / top.between) : 0, o = v ? Math.max(.07, Math.sqrt(v)) : 0;
       r += `<rect x="${x0 + j * S}" y="${58 + i * S}" width="${S - 2}" height="${S - 2}" fill="${CELL}"/>` + (o ? `<rect x="${x0 + j * S}" y="${58 + i * S}" width="${S - 2}" height="${S - 2}" fill="${i === j ? INK : ACCENT}" opacity="${o.toFixed(2)}"/>` : ""); })); return r; };
   write("paper/figures/map.svg", svg(760, 340, "What the leading cohort and the leading trial can tell us, system by system", ref.systems.map((s, i) => text(L - 8, 58 + i * S + 12, s.name, `text-anchor="end" font-size="12" fill="${SOFT}"`)).join("") + draw(board("observe", 1)[0].id, L) + draw(board("intervene", 1)[0].id, L + 306)));
@@ -118,7 +129,7 @@ write("paper/figures/gap.svg", file(gapChart(ranked, planned)));
   const yTicks = Array.from({ length: 6 }, (_, i) => +(maxInt * i / 5).toFixed(2));
   let b = xTicks.map(v => `<line x1="${X(v / 100)}" x2="${X(v / 100)}" y1="30" y2="380" stroke="${LINE}"/>` + text(X(v / 100), 456, v, `text-anchor="middle" fill="${SOFT}"`)).join("") + yTicks.map(v => `<line x1="60" x2="${W - 30}" y1="${Y(v / 100)}" y2="${Y(v / 100)}" stroke="${v ? LINE : INK}"/>` + text(48, Y(v / 100) + 4, v, `text-anchor="end" fill="${SOFT}"`)).join("");
   b += text(60, 18, "Intervene, %", `fill="${SOFT}"`) + text(W - 30, 440, "Observe, %", `text-anchor="end" fill="${SOFT}"`) + text(60, 440, "Cohorts without an intervention", `fill="${SOFT}"`);
-  const at2 = s => { const x = s.levels[0]; return [X(x.observe), x.intervene == null ? 405 : Y(x.intervene)]; };
+  const at2 = s => { const x = s.levels[0]; return [X(x.observe), x.intervene == null ? 412 : Y(x.intervene)]; };
   for (const s of pts) {
     const [x, y] = at2(s), cohort = s.levels[0].intervene == null;
     taken.push([x - 7, y - 7, 14, 14]);
@@ -128,7 +139,7 @@ write("paper/figures/gap.svg", file(gapChart(ranked, planned)));
   for (const s of new Set([...board("observe", 5), ...board("intervene", 5)])) {
     const [x, y] = at2(s), w = 8.6 * s.short.length;
     const spot = [[16, 4], [-w / 2, -14], [-w / 2, 23], [-w - 16, 4]].find(([p, q]) =>
-      x + p > 62 && x + p + w < W - 6 && y + q < 416 && free(x + p - 7, y + q, w + 14));
+      x + p > 62 && x + p + w < W - 6 && y + q < 422 && (y + q < 375 || y + q > 394) && free(x + p - 7, y + q, w + 14));
     if (!spot) continue;
     b += text(x + spot[0], y + spot[1], s.short, 'font-size="13" font-weight="500"');
     taken.push([x + spot[0] - 4, y + spot[1] - 14, w + 8, 19]);
@@ -149,10 +160,10 @@ write("paper/figures/gap.svg", file(gapChart(ranked, planned)));
   };
   const oMax = Math.ceil(Math.max(...val.observe.designs.map(d => d.score)) * 1.1 / .25) * .25 || 1;
   const iMax = Math.ceil(Math.max(...val.intervene.designs.map(d => d.score)) * 1.1 / .03) * .03 || .12;
-  const body = panel(val.observe, `iPOP cohort, ${val.observe.designs_tested} split-half studies`, `Matched n=${val.observe.matched_designs}: ρ = ${val.observe.matched_between_rho.toFixed(2)} vs 0.00 (${val.observe.matched_linkage_gain.toFixed(1)}×); all ${val.observe.rho.toFixed(2)} vs ${val.observe.rho_trivial.toFixed(2)}`, 0, oMax, +(oMax / 4).toFixed(3), "Score for links within and between systems, %")
+  const body = panel(val.observe, `iPOP cohort, ${val.observe.designs_tested} split-half studies`, `All designs ${val.observe.rho.toFixed(2)} vs ${val.observe.rho_trivial.toFixed(2)}`, 0, oMax, +(oMax / 4).toFixed(3), "Score for links within and between systems, %")
     + panel(val.intervene, `Plasma exchange, ${val.intervene.designs_tested} split-half trials`, `All ρ = ${val.intervene.rho.toFixed(2)} vs baseline ${val.intervene.rho_trivial.toFixed(2)}; RCTs ρ = ${val.intervene.rho_rct.toFixed(2)}`, 385, iMax, +(iMax / 4).toFixed(3), "Score for average response, %")
     + text(15, 160, "Split-half pattern recovered, %", `transform="rotate(-90 15 160)" text-anchor="middle" font-size="12" fill="${SOFT}"`)
-    + `<circle cx="63" cy="322" r="4.5" fill="${ACCENT}"/>` + text(74, 326, "Same people in every layer, or control group (τ from same 2 datasets)", 'font-size="11.5"')
+    + `<circle cx="63" cy="322" r="4.5" fill="${ACCENT}"/>` + text(74, 326, "Shared participants or control group · historical scores", 'font-size="11.5"')
     + `<circle cx="485" cy="322" r="4.5" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` + text(496, 326, "Unlinked layers or no control group", 'font-size="11.5"');
   write("paper/figures/validation.svg", svg(760, 340, "Within-dataset split-half empirical recovery of small real studies against AniBench score", body));
 }
@@ -186,7 +197,10 @@ if (pandoc) {
       .replaceAll('src="../paper/figures/', 'src="figures/').replaceAll('"../site/', '"')
       .replace(/href="([^":#]+\.\w+)(#[^"]*)?"/g, (_, f, at = "") => { const file = f.split("/").pop(); return `href="${PAGES[file] ?? (existsSync(root + "site/" + file) ? file : `${REPO}/${f.replace(/^(\.\.\/)+/, "").replace(/^(?!CHANGELOG)(?=[A-Z_]+\.md$)/, "docs/")}`)}${at}"`; }).replaceAll("<table>", '<div class="scroll"><table>').replaceAll("</table>", "</table></div>");
   const page = (name, title, md, pdf) => {
-    const body = render(md).replace("</h1>", pdf ? `</h1>
+    const browse = ["cards.html","search.html"].includes(name);
+    const body = render(md)
+      .replace(/<p><img src="([^"]+)" alt="([^"]+)" \/><\/p>/g, '<figure><img src="$1" alt="$2"><figcaption>$2</figcaption></figure>')
+      .replace("</h1>", browse ? '</h1>\n<div id="catalogue"></div>\n<script type="module" src="catalogue.mjs"></script>' : pdf ? `</h1>
 <p class="get"><a href="${pdf}">Download as PDF</a></p>` : "</h1>");
     write("site/" + name, `<!doctype html>
 <html lang="en">
@@ -200,7 +214,7 @@ if (pandoc) {
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">${mark}${nav}</header>
-<main class="article" id="main">
+<main id="main" class="article">
 ${body}</main>
 ${foot}
 </body>

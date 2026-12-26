@@ -5,7 +5,7 @@ import copy
 import math
 import re
 
-from .engine import reference, score, visit_days
+from .engine import constants, reference, score, visit_days, whole_days
 from .studies import INERT
 
 
@@ -35,18 +35,24 @@ def options(study: dict, ref: dict | None = None) -> list[tuple[str, dict]]:
             layer = {"system": s["id"], "assay": s["standard"]["assay"], "features": s["standard"]["features"], "n": n, "days": when}
             out.append((f"Add {s['standard']['assay']}", changed(layers=study.get("layers", []) + [layer])))
     double = changed(n=2 * n)
-    for x in double["layers"]:
+    for x in double.get("layers", []):
         x["n"] = 2 * x.get("n", n)
     for a in double.get("design", {}).get("arms", []):
         a["n"] *= 2
     out.append(("Double the number of people", double))
+    if len(days) == 1:
+        follow = changed()
+        for x in follow.get("layers", []):
+            if x["system"] != "genome" and len(visit_days(x)) == 1:
+                x["days"] = sorted({*visit_days(x), days[0] + 28})
+        out.append(("Repeat dynamic panels together after 28 days", follow))
     if len(days) < 13:
         monthly = changed()
         moving = {s["id"] for s in ref["systems"] if s["changes"]}
-        for x in monthly["layers"]:
+        for x in monthly.get("layers", []):
             if x["system"] in moving and len(visit_days(x)) < 13:
-                x["days"] = [30 * i for i in range(13)]
-        out.append(("Measure everyone monthly for a year", monthly))
+                x["days"] = sorted(set(visit_days(x)) | {30 * i for i in range(13)})
+        out.append(("Add monthly visits for a year", monthly))
     arms = study.get("design", {}).get("arms", [])
     if not arms:
         out.append(("Randomise half to one intervention", changed(design={"randomised": True, "arms": [{"n": n / 2, "gives": ["A"]}, {"n": n / 2, "gives": []}]})))
@@ -59,14 +65,43 @@ def options(study: dict, ref: dict | None = None) -> list[tuple[str, dict]]:
     return out
 
 
-def improve(study: dict, level: int | None = None) -> list[dict]:
-    """The single changes that add most to the Whole Human score."""
+def resources(study: dict, units: dict | None = None) -> tuple[float, float]:
+    """Total marginal assay USD and active participant minutes, per distinct collection day."""
+    units = units or constants()["assay_units"]
+    usd = minutes = 0
+    seen = set()
+    for x in study.get("layers", []):
+        days = tuple(whole_days(visit_days(x)))
+        n = x.get("n", study["n"])
+        key = (x["system"], x.get("assay", ""), x.get("cohort", ""), tuple(sorted(x.get("arms", []))), n, days)
+        if key in seen:
+            continue
+        seen.add(key)
+        unit = units[x["system"]]
+        count = n * len(days)
+        usd += count * unit["usd"]
+        minutes += count * unit["minutes"]
+    return usd, minutes
+
+
+def improve(study: dict, level: int | None = None, units: dict | None = None) -> list[dict]:
+    """Rank positive, priced improvements by the geometric mean of both VOI rates."""
     now = score(study, level)
+    units = units or constants()["assay_units"]
+    base_cost, base_minutes = resources(study, units)
     rows = []
     for name, new in options(study):
         s = score(new, level)
-        rows.append({"change": name, "whole": s["whole"], "gain": s["whole"] - now["whole"], "observe": s["observe"], "intervene": s["intervene"]})
-    return sorted(rows, key=lambda r: (-r["gain"], r["change"]))
+        cost, minutes = resources(new, units)
+        cost, hours = cost - base_cost, (minutes - base_minutes) / 60
+        gain = s["whole"] - now["whole"]
+        cash = gain * 1000 / cost if cost > 0 else None
+        time = gain / hours if hours > 0 else None
+        efficiency = math.sqrt(cash * time) if gain > 0 and cash and time else 0.0
+        rows.append({"change": name, "whole": s["whole"], "gain": gain, "observe": s["observe"], "intervene": s["intervene"],
+                     "wxd": s["wxd"], "coherence": s["coherence"], "cost_usd": cost, "participant_hours": hours,
+                     "voi_per_1k": cash, "voi_per_hour": time, "efficiency": efficiency})
+    return sorted(rows, key=lambda r: (-r["efficiency"], -r["gain"], r["change"]))
 
 
 UNIT = {"day": 1, "week": 7, "month": 30.4, "year": 365}
@@ -81,7 +116,7 @@ def road(study: dict, steps: int = 5, level: int | None = None) -> dict:
     start, now, path = score(study, level)["whole"], study, []
     for _ in range(steps):
         used = {p["change"] for p in path}
-        best = next((o for o in improve(now, level) if o["change"] not in used), None)
+        best = next((o for o in improve(now, level) if o["change"] not in used and o["gain"] > 5e-5), None)
         if not best or best["gain"] <= 5e-5:
             break
         now = dict(options(now))[best["change"]]

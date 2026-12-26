@@ -1,8 +1,15 @@
 # Changelog
 
+## 4.0.0, 26 December 2026
+
+- Replaced column-count weights with participation ratios and bounded reference capacities. Added instrument locks and elapsed-time audits.
+- Added W × D, normalized Laplacian connectivity, longitudinal bridge strength and coordinated W × D. Recomputed all catalogue scores and ranges.
+- Added marginal USD, participant-hours and efficiency ranking in both planners.
+- Added the five-cohort evaluation, zero-refit transfer and supplementary trajectory results with receipt digests, paired intervals and failed gates.
+
 ## 3.4.0, 22 December 2026
 
-- Each of the 16 body systems is weighted by its parameter-free Shannon bit-depth `log2(reference_features)` (derived directly from `reference.json` with no fitted parameters in the weights themselves, introduced after a phone-only app exploit broke flat weights; three separate trial/timing settings remain explicit judgements), and each cross-system pair by the product of its two weights.
+- Introduced a logarithmic reference-size convention, superseded in 4.0.0.
 - Closes the phone-only exploit on every bench: an 8-week 10,000-person phone-only app now scores well below the leading real studies on Observe, Intervene, and Whole Human (and even a 1-year daily phone app stays well below UK Biobank).
 - Eliminates planner conflict-of-interest: top recommendations across the 47 ranked trials are now whole-genome sequencing, monthly longitudinal schedules, methylation, factorial+personalised designs, and RNA-seq (`0` of `47` trials default to ANI's phone scan).
 - Static traits (genome) count once in Depth per person (`k = 1`) and no longer inflate repeated-visit depth (`3+`, `6+`, `10+` days), so repeated depth cleanly reflects dynamic longitudinal coverage (`S3WP` at 3+, `iPOP` at 6+ and 10+).

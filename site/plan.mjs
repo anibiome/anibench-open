@@ -1,5 +1,5 @@
 // Study planning in JavaScript. Mirrors src/anibench/plan.py; tests/test_parity.py compares them.
-import { score, visitDays } from "./engine.mjs";
+import { score, visitDays, wholeDays } from "./engine.mjs";
 import { INERT } from "./studies.mjs";
 
 export function mainSchedule(study) {
@@ -17,10 +17,16 @@ export function options(study, ref) {
   for (const x of twice.layers ?? []) x.n = 2 * (x.n ?? n);
   for (const a of twice.design?.arms ?? []) a.n *= 2;
   out.push(["Double the number of people", twice]);
+  if (days.length === 1) {
+    const follow = changed({});
+    for (const x of follow.layers ?? []) if (x.system !== "genome" && visitDays(x).length === 1)
+      x.days = [...new Set([...visitDays(x), days[0] + 28])].sort((a, b) => a - b);
+    out.push(["Repeat dynamic panels together after 28 days", follow]);
+  }
   if (days.length < 13) {
     const monthly = changed({}), moving = new Set(ref.systems.filter(s => s.changes).map(s => s.id));
-    for (const x of monthly.layers ?? []) if (moving.has(x.system) && visitDays(x).length < 13) x.days = Array.from({ length: 13 }, (_, i) => 30 * i);
-    out.push(["Measure everyone monthly for a year", monthly]);
+    for (const x of monthly.layers ?? []) if (moving.has(x.system) && visitDays(x).length < 13) x.days = [...new Set([...visitDays(x), ...Array.from({ length: 13 }, (_, i) => 30 * i)])].sort((a, b) => a - b);
+    out.push(["Add monthly visits for a year", monthly]);
   }
   const arms = study.design?.arms ?? [];
   if (!arms.length) out.push(["Randomise half to one intervention", changed({ design: { randomised: true, arms: [{ n: n / 2, gives: ["A"] }, { n: n / 2, gives: [] }] } })]);
@@ -31,12 +37,32 @@ export function options(study, ref) {
   }
   return out;
 }
+export function resources(study, units) {
+  let usd = 0, minutes = 0;
+  const seen = new Set();
+  for (const x of study.layers ?? []) {
+    const days = wholeDays(visitDays(x)), n = x.n ?? study.n;
+    const key = JSON.stringify([x.system, x.assay ?? "", x.cohort ?? "", [...(x.arms ?? [])].sort((a,b) => a-b), n, days]);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const unit = units[x.system], count = n * days.length;
+    usd += count * unit.usd; minutes += count * unit.minutes;
+  }
+  return [usd, minutes];
+}
 export function improve(study, ref, constants, level = null) {
   const now = score(study, ref, constants, level);
+  const [baseCost, baseMinutes] = resources(study, constants.assay_units);
   return options(study, ref).map(([change, s]) => {
-    const x = score(s, ref, constants, level);
-    return { change, study: s, whole: x.whole, gain: x.whole - now.whole, observe: x.observe, intervene: x.intervene };
-  }).sort((a, b) => b.gain - a.gain || (a.change < b.change ? -1 : 1));
+    const x = score(s, ref, constants, level), gain = x.whole - now.whole;
+    const [usd, minutes] = resources(s, constants.assay_units);
+    const cost = usd - baseCost, hours = (minutes - baseMinutes) / 60;
+    const cash = cost > 0 ? gain * 1000 / cost : null, time = hours > 0 ? gain / hours : null;
+    const efficiency = gain > 0 && cash && time ? Math.sqrt(cash * time) : 0;
+    return { change, study: s, whole: x.whole, gain, observe: x.observe, intervene: x.intervene,
+      wxd: x.wxd, coherence: x.coherence, cost_usd: cost, participant_hours: hours,
+      voi_per_1k: cash, voi_per_hour: time, efficiency };
+  }).sort((a, b) => b.efficiency - a.efficiency || b.gain - a.gain || (a.change < b.change ? -1 : 1));
 }
 const UNIT = { day: 1, week: 7, month: 30.4, year: 365 }, round1 = x => Math.round(x * 10) / 10;
 // The best change, then the next best, and so on. If together is larger than alone, the changes compound.
@@ -44,7 +70,7 @@ export function road(study, ref, constants, steps = 5) {
   const whole = s => score(s, ref, constants).whole, path = [];
   let now = study;
   for (let i = 0; i < steps; i++) {
-    const best = improve(now, ref, constants).find(o => !path.some(p => p.change === o.change));
+    const best = improve(now, ref, constants).find(o => o.gain > 5e-5 && !path.some(p => p.change === o.change));
     if (!best || best.gain <= 5e-5) break;
     now = best.study; path.push({ change: best.change, gain: best.gain, score: best.whole });
   }

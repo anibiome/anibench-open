@@ -74,6 +74,7 @@ def main():
         x = now[s["id"]]
         row = {**s, "levels": [{k: r4(y[k]) for k in ("whole", "observe", "intervene")} | {"families": {f: r4(v) for f, v in y["families"].items()}}
                                for y in (score(ranked[s["id"]], level, ref=ref) for level in (None, 1, 2, 3, 4))],
+               **{k: r4(x[k]) for k in ("width", "depth", "wxd", "lambda2", "bridge", "coherence", "coordinated_wxd", "calendar_reversals")},
                "person_depth": r4(x["person_depth"]), "depth_repeats": {k: r4(v) for k, v in x["depth_repeats"].items()}}
         if s["id"] in draws:
             row["range"] = {b: [r4(quantile(v, .05)), r4(quantile(v, .95))] if v else None for b, v in draws[s["id"]].items()}
@@ -83,7 +84,7 @@ def main():
             row["first_any_weights"] = {b: round(weighted[b][s["id"]], 3) if s["id"] in weighted[b] else None for b in weighted}
         rows.append(row)
     data = ROOT / "src/anibench/data"
-    out = {"schema": "anibench.site.v3", "draws": DRAWS, "weight_draws": WEIGHTS, "seed": SEED, "reference": ref, "constants": raw,
+    out = {"schema": "anibench.site.v4", "draws": DRAWS, "weight_draws": WEIGHTS, "seed": SEED, "reference": ref, "constants": raw,
            "models": json.loads((data / "models.json").read_text()),
            "validation": json.loads((data / "validation.json").read_text()), "studies": rows}
     text = json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"

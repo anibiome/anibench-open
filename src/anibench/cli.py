@@ -26,7 +26,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--version", action="version", version=__version__)
     sub = ap.add_subparsers(dest="do", required=True)
     r = sub.add_parser("rank", help="rank the study catalogue")
-    r.add_argument("--bench", choices=["observe", "intervene", "whole", "person_depth"], default="observe", help="person_depth: how much of one participant is read")
+    r.add_argument("--bench", choices=["observe", "intervene", "whole", "person_depth", "wxd", "coordinated_wxd", "coherence"], default="observe", help="person_depth: how much of one participant is read")
     r.add_argument("--all", action="store_true", help="include planned and stress-test studies")
     r.add_argument("--biohacking", action="store_true", help="also show self-experiments, exploratory pilots, unpublished studies, or very small studies")
     r.add_argument("--min-people", type=int, default=0, help="hide smaller studies")
@@ -55,7 +55,8 @@ def main(argv: list[str] | None = None) -> int:
             if begun(s):
                 why += ["self-run / pilot"] * (s["oversight"] != "approved") + ["no paper"] * (s["publication"] == "none")
                 why += [f"under {MIN_PEOPLE} people"] * (s["n"] < MIN_PEOPLE)
-            print(f"{place if standard(s) else '':>3}  {pct(x[a.bench]):>5}  {s['name']}  (n={s['n']:,}, {', '.join(why)})")
+            value = f"{x[a.bench]:.2f}" if a.bench.endswith("wxd") else pct(x[a.bench])
+            print(f"{place if standard(s) else '':>3}  {value:>5}  {s['name']}  (n={s['n']:,}, {', '.join(why)})")
         return 0
     if a.do == "draft":
         if not re.fullmatch(r"NCT\d{8}", a.nct.upper()):
@@ -81,14 +82,19 @@ def main(argv: list[str] | None = None) -> int:
         if a.json:
             print(json.dumps(rows, indent=1))
         else:
+            print("ΔWhole (points)   ΔUSD      Hours   Points/$1k   Points/hour   Change")
             for x in rows[:8]:
-                print(f"{100 * x['gain']:+6.2f}  {x['change']}")
+                rate = lambda k: "—" if x[k] is None else f"{100*x[k]:.5g}"
+                print(f"{100*x['gain']:+10.4f} {x['cost_usd']:10,.0f} {x['participant_hours']:10,.2f} "
+                      f"{rate('voi_per_1k'):>12} {rate('voi_per_hour'):>13}   {x['change']}")
         return 0
     x = score(study, a.level)
     if a.json:
         print(json.dumps(x, indent=1))
         return 0
     print(f"{study['name']}\nWhole Human {pct(x['whole'])}   Observe {pct(x['observe'])}   Intervene {pct(x['intervene'])}")
+    print(f"W {x['width']:.2f}   D {x['depth']:.2f}   W × D {x['wxd']:.2f}   λ₂ {x['lambda2']:.4f}   "
+          f"Bridge {x['bridge']:.4f}   Coordination {x['coherence']:.4f}   Coordinated W × D {x['coordinated_wxd']:.2f}")
     count = questions()
     for bench in (OBSERVE, INTERVENE) if x["intervene"] is not None else (OBSERVE,):      # the points each family adds; they sum to the bench score
         for f in bench:

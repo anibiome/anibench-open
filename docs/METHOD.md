@@ -1,14 +1,133 @@
-# Method
+# AniBench 4.0 scoring method
 
-**First fixed on 21 December 2026, before any study was scored with it, and changed many times since.** Every change is listed at the end, with what it did to the scores.
+AniBench separates design capacity, resource efficiency and empirical prediction. A study card specifies which questions the design can address. Held-out outcomes test a model separately. ANIPedia supplies external evidence for interpreting candidate mechanisms in a human-body world model.
 
-## The question
+## Width × Depth Per-Person Index
 
-> If you ran this study perfectly, how much of what we do not know about human biology could it tell us?
+For a standardized panel, use the nonnegative eigenvalues of its correlation matrix after consolidating technical replicates. Normalize them to probabilities pᵢ = λᵢ / Σλ. An all-zero spectrum contributes zero.
 
-AniBench scores what a study is *able* to teach. It does not score whether the treatment worked. A clean trial with a null result keeps its full score.
+**d_eff = (Σλ)² / Σλ² = 1 / Σpᵢ² ≤ exp(−Σpᵢ ln pᵢ)**
 
-## One formula
+The right side is the spectral entropy ceiling. A single mode gives one dimension. Equally weighted orthogonal modes each contribute one. The reference capacity of system i is the participation ratio of its F-variable reference panel with off-diagonal RMS correlation ρ.
+
+**Cᵢ = F / [1 + (F − 1)ρ²]**
+
+The denominator follows from the sum of squared correlations, including F diagonal ones. Six systems use the corresponding within-system calibration estimate in [constants.json](../src/anibench/data/constants.json). Other systems use the pooled RMS 0.3543. [reference.json](../src/anibench/data/reference.json) records each value. The assumptions limit the influence of redundant high-density panels.
+
+- An assay spectrum supplies min(Cᵢ, d_eff). For a legacy card without eigenvalues, use the smaller of the panel participation ratio at its own size and Cᵢ times the coverage estimate below. These are estimates conditional on the reference correlations.
+- Count unique analyte identifiers if supplied. A reported questionnaire composite counts once, including the 36-item VITAL frailty index. Mood is treated as one construct. Mark instruments explicitly in new cards. The legacy text rule also recognizes questionnaire, survey, frailty index, composite score, PHQ and scale descriptions.
+- Use the best assay for each question. Copying or splitting the same instrument into rows for the same visits adds no dimensions. Consolidate technical replicates before estimating a spectrum.
+
+Let u be the assay dimension multiplied by the fraction of participants measured. W sums the maximum u in each system. Ordered study days are deduplicated for duration calculations. For each positive gap g in days, add min(1, g, 365/g). The sum counts transition equivalents. Multiply by q = 1/(1 + number of backward steps in the submitted sequence). Unlinked visits have q = 0. Sorting restores chronology after the audit. Duplicate timestamps add nothing. Fractional days earn fractional resolution and gaps over a year receive less weight.
+
+Let R sum the maximum u times discounted transition equivalents for each changing system. **D = 1 + R/W** and **W × D = W + R**. Both are zero for empty designs. A one-time genome contributes only to W. Reversal discounts also reduce repeated reliability, change counts and treatment precision. Explicitly unlinked panels cannot establish paired observations or intervention response.
+
+## Cross-system coherence and coordination geometry
+
+Each measured system is a vertex. Different cohorts and disjoint treatment arms share no edge. Within a cohort, o is the estimated joint participant count divided by total enrollment. The default is nested overlap, limited by shared arms. Sensitivity draws interpolate between chance and nested overlap. K is the time synchrony weight defined under visits and links. Match visits one to one within half a day, then compute T from the resulting midpoints using the elapsed-time rule and the smaller q. A fixed trait has T = 0.
+
+1. Take the strongest edge **Aᵢⱼ = max oK(1 + T)/(2 + T)** over assays. The diagonal is zero.
+2. With degree matrix Dg, compute the second-smallest eigenvalue **λ₂** of **L = I − Dg⁻¹ᐟ² A Dg⁻¹ᐟ²**. The Fiedler value is zero for disconnected graphs, isolated vertices or fewer than two systems. Both engines use symmetric Jacobi rotations.
+3. Construct a longitudinal graph on changing systems with edges **max oT/(1 + T)**. Its weakest-link bridge B is the smallest edge in a maximum spanning tree. Without two connected changing systems spanning the full dynamic set, B is zero.
+4. For m vertices, **coherence = B × min(1, λ₂(m − 1)/m)**. The factor normalizes a complete uniform graph. **Coordinated W × D = W × D × coherence**. A one-visit design or a disconnected longitudinal design has zero coordinated index.
+
+This geometry describes co-sampling opportunities. Testing physiological coupling requires joint measurements. The coordinated index is separate from the information scores so a valid cross-sectional design can retain its observational credit.
+
+## Trial design and value of information
+
+For each addition, rescore all systems and interactions. Let ΔS be the change in Whole Human on a 0–1 scale. Count assay days across the participants who receive each assay. Identical rows count once. Subtract baseline resources to get incremental USD and aggregate participant-hours.
+
+**VOI per $1,000 = 1,000 ΔS / ΔUSD**
+
+**VOI per participant-hour = ΔS / Δhours**
+
+The website and CLI multiply rates by 100 for percentage points. Positive changes are ranked by the geometric mean of both rates. Zero denominators have undefined rates. Group changes with no extra panels are unpriced. Sequential planning recomputes gains and costs after each change. This greedy procedure can miss combinations that are better together.
+
+The [default units](../src/anibench/data/constants.json) are illustrative USD and active minutes per participant per assay day. They exclude treatments, setup, recruitment and travel. Shared draws may cost less. Edit both inputs for local scenarios. Results are conditional on those assumptions.
+
+<!-- results -->
+
+## 5-Cohort Empirical Leaderboard + External Replication
+
+**330.41 W × D per person** is the arithmetic mean of five primary indices. Each cohort contributes once. Blood masking and GEEF shift are secondary tests. **All five tracks fail** the strict gate.
+
+Five independent human cohorts used 5-fold person-disjoint cross-validation and 2,000 paired person-bootstrap draws for 95% intervals. Each case must beat every applicable comparator. The lower bound for equal-person baseline loss minus candidate loss must exceed zero. The gate uses MSE for regression and Brier loss for flare prediction.
+
+The empirical index uses mean distinct observed inputs per person (W) and eligible rows per person (D). Sample sizes refer to each task. A row can represent a transition. The planning calculator estimates effective dimensions and linked visits from study cards.
+
+| Track and task | People / rows | W × D | Held-out candidate | Gate |
+|---|---:|---:|---|---|
+| NHANES · full | 12,117 / 12,117 | 16.45 | MSE 0.01953, R² 0.6353 | **FAIL** |
+| NHANES · blood only | 12,117 / 12,117 | 14.45 | MSE 0.02324, R² 0.5659 | **FAIL** |
+| Stanford iPOP · next IL-6 | 84 / 800 | 1473.36 | MSE 0.05251, R² 0.3332 | **FAIL** |
+| HMP2 / iHMP IBD · flare | 96 / 529 | 45.23 | AUROC 0.8499, AUPRC 0.5800, Brier 0.0788, ECE 0.0262 | **FAIL** |
+| GSE130588 · week 4 | 43 / 43 | 20.00 | MSE 0.69925 | **FAIL** |
+| GEEF Olink · state | 97 / 97 | 96.99 | MSE 0.08498, R² 0.2333 | **FAIL** |
+| GEEF Olink · shift | 92 / 92 | 107.99 | MSE 0.09597, R² 0.2191 | **FAIL** |
+
+HMP2 captured **75.0%** of flare events (54/72) with 133 tests on a 25% budget. The outcome was next fecal calprotectin above 250. The paired loss intervals include zero against ExtraTrees, logistic and single.
+
+### Zero-refit external replication
+
+The Dynamic Composite Factory froze parameters in NHANES Cycle I (n = 6,220) before testing a blind Cycle J (n = 5,897). Person overlap was zero. Only the full NHANES panel passed in this unaligned transfer analysis. The required-comparator gate across transfers **failed**.
+
+| Destination and panel | People / rows | Factory R² | Best Single R² | Flat Ridge R² | Gate |
+|---|---:|---:|---:|---:|---|
+| NHANES J · full | 5,897 / 5,897 | +0.5225 | +0.4556 | +0.4962 | **PASS** |
+| NHANES J · routine blood | 5,897 / 5,897 | +0.4295 | +0.4554 | +0.3828 | **FAIL** |
+| NHANES J · random 20% mask | 5,897 / 5,897 | +0.0129 | +0.0796 | +0.0499 | **FAIL** |
+| iPOP baseline · full | 104 / 104 | -0.2792 | -0.1449 | -0.1983 | **FAIL** |
+| iPOP baseline · random 20% mask | 104 / 104 | -0.2976 | -0.1932 | -0.2217 | **FAIL** |
+| iPOP longitudinal · full | 104 / 948 | -0.1747 | -0.0172 | -0.1173 | **FAIL** |
+| iPOP longitudinal · random 20% mask | 104 / 948 | -0.3231 | -0.1970 | -0.2224 | **FAIL** |
+
+**Full panel R² +0.5225** (95% CI [+0.4972, +0.5450]). WHO Intrinsic Capacity proxy +0.2121 (ΔR² +0.3104 [+0.2851, +0.3356]) · Best Single Clock +0.4556 (ΔR² +0.0669 [+0.0568, +0.0780]) · Flat RidgeCV +0.4962 (ΔR² +0.0263 [+0.0059, +0.0557]) · No-Axes +0.4579 (ΔR² +0.0646 [+0.0499, +0.0816]) · Fold-Mean -0.1042 (ΔR² +0.6267 [+0.5742, +0.6763]).
+
+Routine blood exceeded the WHO proxy (+0.2120) and flat ridge but fell behind the best single clock. All models had negative R² at Stanford. Fold-Mean scored -0.1374 at baseline and -0.2281 longitudinally. Four unavailable inputs and laboratory distribution shifts motivate assay-anchored controls. The first eligible row defines transfer baseline. These transfer rows lack visit dates.
+
+### Comparator and calendar audit
+
+The anti-self-grading protocol requires at least five baselines per case. These include one_line, fold_mean, single, RidgeCV (logistic for flare) and ExtraTrees. Temporal tasks add carry_forward when defined. Masking hides non-blood inputs at test time and adds refitted blood_ridge and blood_trees. Point estimates below pool held-out rows.
+
+**NHANES full.** ExtraTrees MSE 0.01887, R² 0.6477 · fold_mean MSE 0.05356, R² -0.0002 · one_line MSE 0.03614, R² 0.3251 · RidgeCV MSE 0.02111, R² 0.6057 · single MSE 0.03627, R² 0.3227. The paired gate failed against ExtraTrees.
+
+**NHANES blood only.** blood_ridge MSE 0.02558, R² 0.5223 · blood_trees MSE 0.02148, R² 0.5988 · ExtraTrees MSE 0.02428, R² 0.5466 · fold_mean MSE 0.05356, R² -0.0002 · one_line MSE 0.03614, R² 0.3251 · RidgeCV MSE 0.02801, R² 0.4769 · single MSE 0.03627, R² 0.3227. The paired gate failed against blood_trees.
+
+**Stanford iPOP next IL-6.** carry_forward MSE 0.04862, R² 0.3825 · ExtraTrees MSE 0.05167, R² 0.3438 · fold_mean MSE 0.08053, R² -0.0227 · one_line MSE 0.03995, R² 0.4926 · personal_mean MSE 0.04106, R² 0.4786 · RidgeCV MSE 0.05516, R² 0.2995 · single MSE 0.04196, R² 0.4671. The paired gate failed against carry_forward, ExtraTrees, one_line, personal_mean, RidgeCV, single.
+
+**HMP2 / iHMP IBD flare.** carry_forward AUROC 0.7534, AUPRC 0.3749, Brier 0.1229, ECE 0.1229 · ExtraTrees AUROC 0.8536, AUPRC 0.5351, Brier 0.0857, ECE 0.0313 · logistic AUROC 0.8315, AUPRC 0.4857, Brier 0.0932, ECE 0.0376 · fold_mean AUROC 0.4333, AUPRC 0.1191, Brier 0.1180, ECE 0.0000 · one_line AUROC 0.8497, AUPRC 0.4925, Brier 0.1201, ECE 0.1399 · personal_mean AUROC 0.8417, AUPRC 0.5663, Brier 0.1229, ECE 0.1630 · single AUROC 0.7141, AUPRC 0.3718, Brier 0.0894, ECE 0.0017. The paired gate failed against ExtraTrees, logistic, single.
+
+**GSE130588 week 4.** carry_forward MSE 1.14184 · ExtraTrees MSE 0.74884 · fold_mean MSE 1.09151 · one_line MSE 2.42971 · RidgeCV MSE 0.71409 · single MSE 0.84578. The paired gate failed against RidgeCV.
+
+**GEEF Olink state.** ExtraTrees MSE 0.06827, R² 0.3841 · fold_mean MSE 0.11838, R² -0.0680 · one_line MSE 0.07707, R² 0.3047 · RidgeCV MSE 0.07234, R² 0.3473 · single MSE 0.08095, R² 0.2697. The paired gate failed against ExtraTrees, fold_mean, one_line, RidgeCV, single.
+
+**GEEF Olink shift.** carry_forward MSE 0.13481, R² -0.0970 · ExtraTrees MSE 0.10107, R² 0.1776 · fold_mean MSE 0.12531, R² -0.0196 · one_line MSE 0.08516, R² 0.3071 · RidgeCV MSE 0.09784, R² 0.2039 · single MSE 0.09951, R² 0.1903. The paired gate failed against carry_forward, ExtraTrees, fold_mean, one_line, RidgeCV, single.
+
+**Calendar check.** Numeric visit ordering produced 60 chronological reversals among 695 dated three-panel visits. The iPOP task used actual study days across 891 dated visits, with strictly past inputs for 800 transitions (W = 154.70, D = 9.52). HMP2 contributed 529 transitions (D = 5.51).
+
+**Endpoint checks.** NHANES predicts a log albumin, HbA1c and RDW composite. GSE130588 tests 20 paired changes against 595 withheld probe changes in dupilumab-treated atopic dermatitis. The reduction in loss relative to RidgeCV was 0.01484 with 95% CI [-0.01112, 0.03846]. GEEF estimates mean protein abundance and its shift. Simpler models winning in this small sample illustrates the risk of overfitting.
+
+**GSE11903 · Etanercept psoriasis trajectory · FAIL.** The separate M0 gate covered 15 people and 44 rows. Week-12 MSE was 0.0469 against RidgeCV 0.0558 and carry_forward 0.1749175. Across weeks the candidate scored 0.0643 against RidgeCV 0.0497 and carry_forward 0.0903. Median person R² was negative and both paired lower bounds were nonpositive.
+
+Precision note. Earlier summaries gave blood_trees R² 0.5989 and GEEF state R² 0.2334 after intermediate rounding, and truncated the psoriasis comparator to 0.174. Tables round directly from the receipts.
+
+### SHA-256 provenance
+
+anibench_v4_receipt.json<br>
+`75661ab68a8f407704417731e8af2ba5abfab07fa444d385eedfb2ae786f952c`
+
+external_replication_receipt.json<br>
+`e8a5b956b752ca356a598cd7d5115c80f6bca4bd142431c174bd81341c431fec`
+
+sanofi_3808_3809_receipt.json<br>
+`2a7ff85ef5993eea9b97ae6c4cf8bf254771405604b5ee716a8cbaca7a5b8686`
+
+Frozen parameter hash<br>
+`b6b5315840a6a050c95283cc7d963dfbfe746e620787e3ae404dd4506eaeccde`
+
+<!-- end -->
+
+## Expected information
 
 Take one question, for example "does this treatment move blood proteins?". Before the study, the true answer could be anything of typical size `tau`. The study measures it with information `m`, meaning one divided by the sampling variance. For a normal prior and normal noise, the share of uncertainty the study removes is
 
@@ -16,7 +135,7 @@ Take one question, for example "does this treatment move blood proteins?". Befor
 credit(m, tau) = m·tau² / (1 + m·tau²)
 ```
 
-It is 0 with no data, one half when the noise equals the signal, and approaches 1 but never reaches it. There are no bonus points, penalties or caps anywhere in the score. Small studies score low because `m` is small, not because a rule says so.
+It is 0 with no data, one half when the noise equals the signal, and approaches 1 but never reaches it. This scalar credit enters a weighted average across the reference questions.
 
 A question about a correlation needs averages and spreads first. Those use up two observations, so correlation questions get `m − 2`. Two people alone therefore teach nothing about what goes with what.
 
@@ -35,7 +154,7 @@ There are 16 body systems, from genome to daily signals ([reference.json](../src
 
 Intervene leaves out two systems. The genome does not respond, and taking the medicine or following the diet is the treatment, not a response to it.
 
-**How questions are weighted in 3.4.** Each system has weight `log₂(reference_features)`. A pair has the product of the two system weights. Within a family, we take the weighted average over all eligible systems or pairs. Then each family contributes in proportion to how many questions it contains. The [Python implementation](../src/anibench/engine.py) and [browser implementation](../site/engine.mjs) use the same rules.
+**Question weights.** Each system carries its reference capacity Cᵢ. Assay coverage for scoring is its credited dimension divided by Cᵢ. A pair has the product of the two system weights. Within a family, we take the weighted average over all eligible systems or pairs. Then each family contributes in proportion to how many questions it contains. The [Python implementation](../src/anibench/engine.py) and [browser implementation](../site/engine.mjs) use the same rules.
 
 - **Observe** has 241 questions: 16 about single systems, 120 about pairs of systems, and 105 about pairs that move together. The genome does not move, so it is not in the last group.
 - **Intervene** has 119: 14 average responses, 91 pairs that respond together, and 14 about who responds.
@@ -95,7 +214,7 @@ We first planned a logarithmic rule. A saturating curve fitted better in five of
 
 ## Where the constants come from
 
-All are measured by [calibrate.py](../calibration/calibrate.py) on two public human datasets: iPOP (about 100 people followed for years, six layers) and a randomised, sham-controlled plasma-exchange trial, where each form of exchange is compared with sham. Clinical values that are calculated from others are left out, and each gut genus counts once.
+The six prior scales are measured by [calibrate.py](../calibration/calibrate.py) on two public human datasets: iPOP (about 100 people followed for years, six layers) and a randomised, sham-controlled plasma-exchange trial, where each form of exchange is compared with sham. Clinical values that are calculated from others are left out, and each gut genus counts once.
 
 | Constant | Value | Meaning |
 |---|---|---|
@@ -136,9 +255,9 @@ A place in the ranking needs three things: review by an independent ethics commi
 
 None of these filters changes a score. Approval protects people, but it does not change what a measurement can tell us.
 
-## Depth per person
+## Coverage at repeated visits
 
-Observe and Intervene both grow with the number of people, so a small study that reads almost everything in each person looks modest on them. Depth per person shows that side. For each of the 16 systems it takes the share of the system the study reads, times the share of its participants who had that assay, and takes the weighted average across all 16 systems using the same resolution weights. It does not depend on how many people took part. It is shown beside the benches and is not part of any other score.
+Observe and Intervene both grow with the number of people, so a small study that reads almost everything in each person looks modest on them. Depth per person shows that side. For each of the 16 systems it takes the share of the system the study reads, times the share of its participants who had that assay, and takes the weighted average across all 16 systems using the same effective capacities. It does not depend on how many people took part. It is shown beside the benches and is not part of any other score.
 
 Wide is not the same as often. So we show the same number again for what was read on at least 3, 6 and 10 different days. The genome contributes once and adds nothing to repeated depth. A study can lead on the first and not on the others.
 
@@ -152,96 +271,8 @@ The slider takes a study and gives it a different number of people, each measure
 
 Each constant rests on 5 to 15 measured layers or layer pairs. We resample them. In the same runs we move every number on a card that is our estimate, down to half or up to double, and we let the number of people who had two assays fall as low as chance would give. Then we rescore every study and report the 90% range of its score and of its place. Studies whose places overlap are ties. We also redraw the family weights at random, to show which rankings depend on the choice of family weights.
 
-## What this does not tell you
+## Limits and provenance
 
-- On large effects alone (level 1), very small and very deep studies do well. Five people with every system fully read reach 3.2 on Observe, above iPOP's 2.7. Averaged over all four sizes they reach 1.1 against 1.3.
-- The four effect sizes and their equal weights are a choice. The sizes were fixed before any scoring. Averaging them was decided afterwards, when we had already seen rankings. We do not know the true mixture for every system.
-- The model also learns a little from the change inside a treated group, so it matters which group was untreated. Calling the untreated group a treatment gained nothing in our tests with two or three groups, or with equal groups. With four groups that differ up to four times in size it gained up to about 8%, and about 30% in extreme cases, such as 5 untreated people and thousands of treated ones. In a trial with two groups, naming the smaller one lowers the score a little. Cards that list a placebo as a treatment are refused.
-- The Intervene constants come from one trial of plasma exchange in 42 people, and one of its five layers showed no effect beyond chance. Constants from a drug or diet trial would move the scores.
-- Clusters are not modelled. Two villages of 1,000 people score like 2,000 people randomised one by one, which is far too high. The same goes for blinding, carry-over, tissue against blood, and sick against healthy people: none of them changes a score.
-- Twenty markers in each of 16 systems, once, in 5,000 people would score 2.5 on Observe. Our panels were that redundant. Such a study would see broad patterns and miss specific ones.
-- How a questionnaire is counted matters. VITAL asked 25,000 people 36 questions and reports them as one frailty index. We count the index as one feature. Counting 36 would lift its Intervene score from 0.59 to 0.94.
-- DASH-Sodium also compared three salt levels within each person. The engine reads only the comparison of the two diets, so its score is too low.
-- **What the validation tests.** The [within-dataset split-half checks](../src/anibench/data/validation.json) compare design scores with empirical recovery in people held aside from each split, using the same two datasets (iPOP and plasma exchange) that supplied the `τ` constants. On the `n = 5` matched-cost iPOP designs varying only participant linkage and visit cadence (holding people, systems and features fixed), AniBench achieved `ρ = 1.00` (5.2× cross-system recovery gain) while a simple `systems × log(N) × √features` baseline was blind (`ρ = 0.00`). Across all sub-designs, overall rank correlations for AniBench versus the simple baseline were `0.96` vs. `0.95` on iPOP, and `0.77` vs. `0.80` on plasma exchange (`0.96` for AniBench within the 14 randomised trials). It remains open whether higher scores predict more replicated discoveries in independent studies.
-- Papers rarely say how many people had two layers at once. We assume the smaller group had both. That is an upper bound, and it favours cohorts whose layers come from separate papers. If the overlap were only what chance gives, no study would lose more than 0.8 points on Observe or 0.06 on Intervene. The published ranges include this doubt.
-- Links are harder to learn than single systems. They need about 20 times as much information, because their true size is smaller. The middle study reads 9 of the 16 systems, so it can see at most 36 of the 120 pairs. That is why 81% of its Observe score still comes from single systems, and 78% of the middle trial's Intervene score from average effects. In the leading cohort 66% of the score comes from links. Changes over time add 1% or less in most studies.
-- Our hypothetical eight-week phone-only trial with 10,000 people scores 1.44 on Whole Human, compared with 4.17 for UK Biobank. A phone can cover some systems in depth while providing no molecular measurements. Inspect the system map alongside the total. ANI makes a phone scan.
-- Three settings of the trial and timing rules are our choices: the size of the background (2.5), the 90 days and the four follow-up times. We tried a background of 1 and 4, 30 and 270 days, and a single follow-up time. The same five studies led each bench every time, though their order on Intervene can change.
-- Some numbers of people per assay are not printed in the paper (including for ELITE and several large cohorts). Where absent, cards use estimates from the published cohort size and mark them as estimates, which widens their uncertainty ranges.
-- iPOP supplies most of the constants and is also one of the ranked studies.
-- It scores the design, not the execution, data quality, sample handling or access.
-- The sixteen systems, their reference sizes, the four contrasts and resolution weights are conventions. They are in the open files so that you can change them.
-- Constants come from blood, stool and nose samples. Brain, cognition, mood, movement, appearance and daily signals borrow the median of the measured layers until someone measures them.
-- Panels are calibrated inside one platform, which makes neighbouring features look a little more predictable than they are.
-- Diversity and number of sites are listed, not scored, because we have no measured constant for them.
+Calibration uses the same iPOP resource that contributes one of the model tasks. Earlier split-half results in the validation file describe the previous scoring version. The five-cohort evaluation measures prediction and transfer. A prospective test of whether higher design scores predict more replicated discoveries remains open.
 
-## Changes since 21 December
-
-1. **Sourced facts only (same day, after the first scoring).** The first run ranked estimates and sourced facts alike. One cohort then reached 11% without a single checked fact. The formula did not change. The rule lowered ANI's own ELITE study from 11.1 to 3.7 on Observe.
-2. **Two observations per correlation (same day).** Our own stress test caught this. Two people with everything measured scored 7.6 on Observe, above a trial of 146. A simulation showed that a correlation from two people removes 7% of the uncertainty where the formula claimed 22%. We now subtract two observations from every correlation question. The two-person study fell to 0.3. Among ranked studies the largest move was 0.6 points, for the iPOP study of a single person. No other moved by more than 0.3.
-3. **One model for every trial (same day).** Bruno Balen asked why ELITE, with drugs in both groups, scored below GEEF. Part of the answer was our mistake. With every layer counted, ELITE scored 1.5 on Intervene as the randomised trial it is, and 2.0 if we ignored its randomisation. Randomising must not lower a score. The old rule gave no credit for what both groups received. The separate rules for each kind of design are now one model, described under "Reading a trial", and checked against simulations.
-4. **Average over effect sizes (same day).** The headline used to be level 1, the size measured today. It favoured very small, deep studies, which our stress test had already shown. It is now the average over all four levels. This lowers every score, and small studies most: iPOP from 9.7 to 5.6 on Observe, and ELITE from 12.5 to 5.5.
-5. **Better sources (same day).** Study cards were checked against published protocols and preprints. ELITE gained RNA, tongue microbiome and other layers that had no source before, and its protein panel and methylation site counts were corrected. GEEF rose to 144 and 133 people for its two molecular layers, from 138 and 82.
-
-6. **Sources for other studies (same day).** Checking only our own studies would have been unfair, so we searched for the missing sources of twelve others. On Observe, TwinsUK rose from 2.6 to 10.9, MESA from 0 to 9.0, BLSA from 1.8 to 9.5, UK Biobank from 12.7 to 16.7 and CALERIE 2 from 1.9 to 5.4. We also found our own errors. HPP fell from 9.1 to 7.5, because we had marked panel sizes as sourced that its abstract does not give. MoTrPAC measured proteins in 44 people, not 175. In the plasma-exchange trial we had counted a label column as a person, and a third visit that most of the public files do not contain. The constants were not affected.
-
-7. **Adversarial audit (same day).** An internal audit tested the first version for edge cases. It found that the ClinicalTrials.gov import split people evenly between groups even when the results give the numbers, and gave every system the latest visit of any outcome. Both are fixed. A study without any sourced layer is now shown as waiting for sources instead of scoring zero. A phone-only trial of 10,000 people joined the stress tests.
-
-8. **Oversight filters and the ELITE preprint (same day).** Bruno Balen asked for committee-reviewed published studies only by default, with a separate toggle for self-run studies and exploratory pilots. We verified oversight records for every ranked study. ELITE now cites its public preprint, with protein panels matching the preprint (1,034 and 120 proteins instead of 938 and 123, which moved no score by 0.1). The planner now offers cohorts the same trial designs it offers trials.
-9. **No credit for what every group received (same day).** An audit showed that writing "water" next to both groups of a trial raised its Intervene score, in our test from 0.25 to 0.47. In a trial with several groups, a treatment that everyone got is now part of the background and earns nothing. This reverses a part of change 3. ELITE was the only study on the board that gained from the old rule. It fell from 1.86 to 1.80 on Intervene, so DO-HEALTH, at 1.84, now comes first.
-10. **Two assays of one system (22 December 2026).** An audit found a made-up trial that lost points when people were added. We used to pick one assay per system and use it for every question. In a large trial, a wide panel taken once could push out a smaller panel taken four times, and Intervene fell to zero. Each question is now answered by the best assay for it, so an extra assay can never lower a score. No study on the board changed. The same audit also found that the slider's comparisons merged the groups of a trial with several treatments into one, and could split a person in two. Both are fixed.
-11. **No favourites, in either direction (22 December 2026).** Bruno Balen said that the page favoured ANI's trials and that stronger trials were missing. He was right. GEEF and ELITE were the fixed reference lines on the charts, ANI's planned trial opened the planner, and Bryan Johnson opened the slider. The page now picks its examples by rank, and a test fails if the code names a study. Our first attempt at a fix was wrong: it left out every assay whose number of people was not printed, and ELITE, then ranked first for depth per person in the catalogue, fell to almost zero. A study should not lose an assay that it ran. Now every reported assay counts for every study, which replaces change 1. Independent ethics review, a public paper and 10 people decide who gets a place. Depth per person has its own ranking.
-12. **More outside trials, and a check of our own cards (22 December 2026).** We wrote down 24 studies by other teams before scoring any of them. The rule was: published human studies known for measuring several body systems in the same people, or for a strong design. All but one are in. For Look AHEAD we found no published study of proteins, which was the reason to list it. Several new studies came in above ours: DIRECT-PLUS and COSMOS now lead Intervene, and GEEF went from third to tenth there. We also checked older cards against their papers and corrected DO-HEALTH, PREDICT 1, CALERIE 2, PEARL, hPOP, HPP, TwinsUK, MESA, All of Us, BLSA, MoTrPAC, SHARP, the semaglutide study and GEEF. The formula did not change.
-13. **Values per person (22 December 2026).** The home page and the paper now show how many values a study reads from one person: features times visits, weighted by the share of people who had the assay, without the genome. It is there to explain the goal of a million times more data per person. It does not enter any score, because many values repeat each other.
-14. **A made-up trial as the worked example (22 December 2026).** The design example on the website and in the paper is a hypothetical one-year trial that follows the public rules of the XPRIZE Healthspan finals. It is marked as made up, scored on paper and never ranked. Panel sizes that the rules do not give are our assumptions.
-15. **One comparison fewer than groups (22 December 2026).** An audit of the engine and the cards found five problems. All five were real. (a) Trials that gave a second treatment only on top of the first earned credit for an interaction they cannot see. (b) Giving the control group a name raised a two-group trial from 1.63 to 2.77 on Intervene. Trials without an untreated group gained from this, and our own ELITE most of all. (c) An assay done in one group was spread over all groups. (d) STEP 2 merged two doses into one treatment, and INTERVAL compared men with women. We found the same dose error in PEARL. (e) The notes of nine cards said that an assay was left out although it was counted. The rule is now the usual one: K groups answer K − 1 comparisons. DIRECT-PLUS went from 3.5 to 3.0 and still leads. ELITE went from 1.8 to 0.9, from fourth to ninth. This reverses the rest of change 3: with 31 people, one uncontrolled group would score 1.1, because it asks an easier question of twice as many people.
-16. **Control groups that are too small (22 December 2026).** A follow-up audit of change 15 found four more problems. All four were real. (a) One untreated person beside 10,000 treated people beat a trial of 250 against 250. We had let "what would have happened anyway" shrink together with the treatment effect. It now keeps its full size. We had listed this as a limit and should have fixed it. (b) When an assay was done in one of two equal groups, the score depended on the alphabetical order of the treatment names. Each assay is now read as a trial of the groups that had it. (c) Splitting one trial into men and women raised its score by 45%. The field for separate randomisation is gone, and INTERVAL now names its donation gaps by how much shorter they are. (d) The checks missed names such as "oral placebo", and let a card put more people into an arm than it has. A fifth remark, on the number of people with proteins in STEP 2, did not hold: the paper reports 595 with samples at both visits, across its groups. The order of the first four on Intervene is unchanged. DIRECT-PLUS went from 3.0 to 2.8, PREDICT 1 from 1.2 to 0.7, INTERVAL from 1.0 to 1.1. ELITE stays at 0.9 and moved from ninth to eighth, because PREDICT 1 fell.
-17. **Any registered trial, and a place for the rest (22 December 2026).** The website searches ClinicalTrials.gov and drafts a card from the record. Terms of use, privacy, licences, conflicts of interest and the way to become a co-author are written down. No score changed.
-
-18. **An attack on our own benchmark, and many more studies (22 December 2026).** Bruno Balen asked whether a study with years of multi-omics is deeper than ELITE, and said that anyone else could ask the same. So we ran an adversarial stress-test audit, and we looked for the studies an expert would name.
-
-    *Rules.* (a) One person who measured everything daily and switched a treatment on and off beat every trial. How much people differ in their response, and in how their systems move together, is now part of the noise. That person fell from 2.99 to 0.25 on Intervene. (b) Samples taken on one day are one visit. (c) A crossover needs a sample in every period. (d) Two doses of a drug are one treatment, unless the dose is all that differs. (e) A few genetic variants no longer count as a genome. (f) Taking the treatment is not a response to it, so "exposure" left Intervene, which now covers 14 systems. (g) Two assays more than a year apart are not a pair. (h) Personal care that every group gets is not a comparison. (i) The ranges now include doubt about our own readings of the papers.
-
-    *Effect on the studies already ranked.* The largest falls were 1.9 points on Observe (TwinsUK) and 0.9 on Intervene (PREDIMED metabolomics). HPP went from 18.1 to 16.4 and iPOP from 5.6 to 4.8 on Observe. DIRECT-PLUS went from 2.8 to 1.9 and ELITE from 0.9 to 0.7 on Intervene.
-
-    *Depth.* A single depth ranking hid how often measurements were repeated. Depth is now shown for one reading and for at least 3, 6 and 10. In that earlier version ELITE led on one reading. iPOP and S3WP read far more of the body again and again.
-
-    *Cards.* The third round of studies was written down before scoring. How we chose them is on the [search page](SEARCH.md). We also completed older cards. UK Biobank gained its body scans, retinal photographs and antibodies, iPOP its lipids and smartwatches, and COSMOS, DO-HEALTH, VITAL, PREDIMED, STEP 1 and STEP 2 are now scored as whole trials instead of parts of them. The protein panel for the brain in ELITE was filed under immune system and is now split by the maker's own list. These cards changed the leaders: UK Biobank passed HPP on Observe, and the WHI hormone trials, VITAL and the Diabetes Prevention Program passed DIRECT-PLUS on Intervene.
-
-19. **An audit of the constants, the engine and the cards (22 December 2026).** A systematic audit reviewed everything after change 18 and released the result as version 3.1. What we kept:
-
-    *Constants.* (a) The microbiome is now measured on 45 gut genera. The old table held phyla, classes and genera at once, which made it look far too predictable. (b) Fifteen clinical values that are calculated from others were removed, which leaves 32. (c) The three forms of plasma exchange are each compared with sham. Before, they were pooled.
-
-    *Engine.* (a) A handful of markers earns little in a very large system. (b) The link between two assays fades with the time between them. Before, it was complete for a year and then stopped. (c) Two assays with different schedules are matched the same way in both directions. (d) Who responds needs a baseline, and linked responses need visits close in time. (e) Intervene is asked at four follow-up times, so the length of a trial counts. (f) The background without a control group is 2.5 times a full-size effect. Before, small uncontrolled trials could beat randomised ones.
-
-    *Cards.* The two WHI hormone trials were randomised separately and now have a card each. Telomere length moved from epigenome to clinical.
-
-20. **What we took back from version 3.1 (22 December 2026).** We checked version 3.1 the same day and changed four things.
-
-    *A square root on every family score.* It lifted all totals, but it paid most for the first weak answer in a family. A made-up trial with only a phone and 10,000 people scored 19.7 on Whole Human, above every real study (UK Biobank had 17.7). Five safety tests had been loosened to let it pass. The root is gone and the tests are strict again. A score is once more the average share of uncertainty removed.
-
-    *Nine assays had been dropped* from 500FG, VITAL and the WHI trials. They are back, because every reported assay counts. A test now fails if a card loses an assay.
-
-    *The check against real data* compared small studies with a truth that contained the same people. It now uses people the study has not seen, stands next to a trivial formula, and says what it cannot show.
-
-    *The size of a treatment effect.* Cutting negative values to zero for each form of exchange pushed the average up. We now average first. `tau_effect` went from 0.305 to 0.284.
-
-    *Effect.* After this change UK Biobank (19.2), HPP (15.6) and Framingham (15.5) led Observe, and VITAL (2.2), COSMOS (2.1), DPP (2.0) and DIRECT-PLUS (2.0) led Intervene. ELITE was 30th of 73 on Observe (4.8) and 22nd of 47 on Intervene (0.4), and first on depth per person at one visit.
-
-21. **Every question counts the same (22 December 2026).** The body works as one system, but our score did not say so. We gave the three families of a bench the same weight. So the 16 questions about single systems weighed as much as all 120 questions about pairs, and one link counted 7.5 times less than one system. In the middle study 97% of Observe came from single systems. The earlier audit was right to raise this, though the square root (change 20) was the wrong repair.
-
-    *How we chose.* We wrote down eight conditions first. The rule must stay a plain average, follow from one sentence, make links count, keep the phone-only trial below 90% of the best real study, pass every strict test, agree with the check on real people, give a similar order when its settings change, and not lean on change over time, which we could not measure well. Then we compared six alternatives, with ANI's own studies hidden. Counting every question the same met all eight and has nothing to tune.
-
-    *Effect.* The order hardly moved (rank correlation 1.00 on Observe and 0.99 on Intervene), and the same five studies lead each bench. Totals fell by half or more, because links are harder and few studies are built to see them: UK Biobank from 19.2 to 8.7, HPP from 15.6 to 6.7. DIRECT-PLUS (0.90), VITAL (0.84), DPP (0.82) and COSMOS (0.78) lead Intervene, too close to call. All of Us rose from 11th to 6th on Observe. ELITE went from 30th to 31st on Observe (1.2), from 22nd to 18th on Intervene (0.20) and from 34th to 35th on Whole Human. The phone-only trial went from fourth place to level with second on Whole Human.
-
-    *What we tried and left out.* Counting each time scale as a question of its own would let a phone-only trial beat every study. Weights set by how hard each family is depend on an imagined reference study, and the order of the trials changed with it. Leaving change over time out, or giving it half its weight, does not change who leads.
-
-22. **Biological-resolution weighting `log₂(Fᵢ)` and dynamic repeated depth (22 December 2026).** Version 3.3 fixed link dominance, but equal flat weights across all 16 systems left two open flaws: (a) an 8-week phone-only app of 10,000 people with zero blood tests beat every real clinical trial on Intervene (`1.44` vs `0.90`, `+59%`), and a 1-year phone-only app beat UK Biobank by `+71%` on Whole Human (`7.39` vs `4.33`); and (b) the planner recommended ANI's own phone scan as the #1 upgrade for 22 of 47 ranked trials. In addition, counting the static genome at `k ≥ 3` visits let single-visit genomic cohorts tie longitudinal studies at 10+ visits.
-
-    *Rules.* (a) Each body system `i` now carries its parameter-free Shannon bit-depth weight `wᵢ = log₂(reference_features)` (derived directly from `reference.json` with zero tuned parameters of its own; the three trial/timing settings—2.5× background prior, 90-day decay and four follow-up horizons—remain explicit methodological judgements), and each pair `(i, j)` carries weight `wᵢ · wⱼ`. This was introduced specifically after the phone-only app exploit broke equal weights. (b) In `Depth per person`, static traits (genome) count once (`k = 1`) and do not inflate repeated dynamic readings (`k = 3, 6, 10`). (c) `calibration/validate.py` removes arbitrary layer-order bias by averaging across random system subsets over 60 disjoint 50/50 person splits (on the same two datasets that supply the `τ` constants), and adds a matched-cost cross-system linkage/visit benchmark (`n = 5` designs) alongside the overall sweep and simple baseline.
-
-    *Effect.* The phone-only app (`ch-phone`) fell from `1.44` to `0.66` on Intervene (`0.55×` DIRECT-PLUS) and from `3.44` to `1.44` on Whole Human (`0.35×` UK Biobank); even a 1-year full phone-only app stays well below UK Biobank (`0.54×` Observe, `0.71×` Whole Human). The strict phone-only test now enforces `< 0.9×` on Observe, Intervene and Whole Human alike. Zero of the 47 ranked trials now receive the phone scan as their top planner recommendation (whole genome, monthly visits, methylation, factorial+personalised designs and RNA-seq lead instead). On Observe, UK Biobank (`8.34`), Framingham (`6.35`), MESA (`5.29`), HPP (`4.27`) and TEDDY (`4.26`) lead. On Intervene, DIRECT-PLUS (`1.21`) and COSMOS (`0.97`) lead cleanly ahead of DO-HEALTH (`0.65`), VITAL (`0.59`) and DPP (`0.53`). On repeated dynamic depth, S3WP (`24.3%`) leads at 3+ visits and iPOP (`23.6%` at 6+, `12.6%` at 10+) leads at 6+ and 10+ visits. Within-dataset split-half validation achieves `ρ = 1.00` vs. `0.00` for the simple baseline (`5.2×` recovery gain) on the `n = 5` matched linkage/visit designs, and overall `ρ = 0.96` vs. `0.95` on iPOP and `ρ = 0.77` vs. `0.80` on plasma exchange (`0.96` on randomised trials).
-
-23. **Public card cleanup (23 December 2026).** Removed internal per-assay inventory counts from `studies/elite.json` so the card relies strictly on the published preprint cohort completion count (30 of 31 randomised participants, marked as estimates, widening its uncertainty range), removed unreleased internal study cards, and aligned validation and parameter-free wording across the paper, explainer and website. The scoring formula did not change.
-
-Changes 3 and 5 raised ELITE, a study run by the people who built this benchmark. Changes 4, 9, 15, 18, 21 and 22 lowered its raw scores. The rules in every change apply identically to every study.
+The model does not adjust for cluster randomization, carry-over, specimen handling, access or attrition. The published sensitivity ranges cover estimated counts and calibration uncertainty. They exclude uncertainty in the choice of systems, reference correlations and costs. [Study cards](STUDY_CARDS.md) document evidence and [the changelog](../CHANGELOG.md) records revisions.

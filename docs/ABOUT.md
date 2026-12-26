@@ -1,4 +1,4 @@
-# About AniBench
+# About AniBench 4.0
 
 AniBench is an open benchmark for human trials. It asks how much of human biology a study can teach us, so that teams can learn from past trials and design better ones.
 
@@ -8,18 +8,18 @@ Bruno Balen started and maintains AniBench at ANI BIOME PBC, a public benefit co
 
 ## Conflicts of interest
 
-A high score would be useful to us. What a reader should know:
+ANI has a financial and scientific interest in the evaluation.
 
 - ANI pays for this work, runs some of the studies in the ranking, including ELITE and GEEF, and is a finalist in XPRIZE Healthspan.
 - ANI makes AgeBiotics, which were given in both of those trials.
-- ANI makes a phone scan of face, eye, tongue and voice. "Face and voice" is one of the 16 body systems. Under v3.4's `log₂(reference features)` biological-resolution weights, zero of the 47 ranked trials receive the phone scan as their top planner recommendation.
-- Bruno Balen and Nika Pintar are named inventors on patents and applications for multispectral measurement, the trial platform and AgeBiotics.
+- ANI makes a phone scan of face, eye, tongue and voice. "Face and voice" is one of the 16 body systems. The planning assumptions for this system are editable alongside the other assay costs.
+- Bruno Balen and Nika Pintar are named inventors on patent applications for multispectral measurement, the trial platform and AgeBiotics.
 - Some co-authors of ELITE and scientific advisers to ANI also lead external cohorts represented in the catalogue (including iPOP and hPOP, which also supply observational calibration constants). No external advisers have reviewed or approved this draft.
 
-What we do about it:
+The following safeguards apply.
 
 - ANI studies pass through the same code and the same rules as all others.
-- No code may name a study or a sponsor. A test checks this.
+- Scoring and planning rules are independent of study names and sponsors. A test checks this.
 - The method was first fixed on 21 December 2026, before any study was scored, and has changed many times since. Every change is listed with its effect, also when it moved an ANI study.
 - We show ELITE without our phone scan, and under a conservative sensitivity check assuming 20 participants per layer, in the paper.
 - Contributors say which studies they work on, and do not decide alone on changes that affect them.
@@ -34,7 +34,7 @@ Is a number wrong, or is an assay missing? Send the study, what the card should 
 
 ## How to cite
 
-> Balen B. AniBench: human trials for the age of superintelligence. Draft, version 3.4, December 2026.
+> Balen B. AniBench 4.0. Measuring coverage and coordination in human studies. Draft, version 4.0.0, December 2026.
 
 Please cite the original study too when you quote its score, and give the version, because scores change when the method does.
 

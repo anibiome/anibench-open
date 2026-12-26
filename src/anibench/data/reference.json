@@ -1,6 +1,6 @@
 {
- "schema": "anibench.reference.v3",
- "note": "The reference is a finite list of questions. A system's reference_features is the count at which we call the system fully read. These are conventions, chosen from the widest assay in routine human use, and they are the only judgement calls in the score. Change them and rerun.",
+ "schema": "anibench.reference.v4",
+ "note": "Reference panels define coverage. RMS correlations for the participation ratio come from tau_within.measured (immune uses cytokines, microbiome uses gut, transcriptome uses rna). The other systems borrow the pooled RMS. These are design assumptions.",
  "systems": [
   {
    "id": "genome",
@@ -16,7 +16,8 @@
    "registry": {
     "terms": "whole genome|genotyp|exome|gwas",
     "features": 500000
-   }
+   },
+   "rms_correlation": 0.3543
   },
   {
    "id": "epigenome",
@@ -32,7 +33,8 @@
    "registry": {
     "terms": "methylation|epigenetic|biological age",
     "features": 850000
-   }
+   },
+   "rms_correlation": 0.3543
   },
   {
    "id": "transcriptome",
@@ -48,7 +50,8 @@
    "registry": {
     "terms": "rna-seq|transcriptom|gene expression",
     "features": 20000
-   }
+   },
+   "rms_correlation": 0.6525
   },
   {
    "id": "proteome",
@@ -64,7 +67,8 @@
    "registry": {
     "terms": "proteom|olink|somascan",
     "features": 500
-   }
+   },
+   "rms_correlation": 0.2059
   },
   {
    "id": "metabolome",
@@ -80,7 +84,8 @@
    "registry": {
     "terms": "metabolom|lipidom",
     "features": 250
-   }
+   },
+   "rms_correlation": 0.1924
   },
   {
    "id": "glycome",
@@ -96,7 +101,8 @@
    "registry": {
     "terms": "glycan|glycom",
     "features": 24
-   }
+   },
+   "rms_correlation": 0.3543
   },
   {
    "id": "microbiome",
@@ -112,7 +118,8 @@
    "registry": {
     "terms": "microbiom|microbiota|16s|metagenom",
     "features": 300
-   }
+   },
+   "rms_correlation": 0.2281
   },
   {
    "id": "immune",
@@ -128,7 +135,8 @@
    "registry": {
     "terms": "cytokine|interleukin|immune|t cell|flow cytometry|crp|tnf|inflammat",
     "features": 10
-   }
+   },
+   "rms_correlation": 0.4075
   },
   {
    "id": "clinical",
@@ -144,7 +152,8 @@
    "registry": {
     "terms": "glucose|insulin|cholesterol|lipid|blood pressure|hba1c|triglycer|creatinine|hormone",
     "features": 10
-   }
+   },
+   "rms_correlation": 0.1731
   },
   {
    "id": "body",
@@ -160,7 +169,8 @@
    "registry": {
     "terms": "grip|gait|walk|strength|vo2|dxa|dexa|body composition|weight|lean mass|fat mass",
     "features": 3
-   }
+   },
+   "rms_correlation": 0.3543
   },
   {
    "id": "brain",
@@ -176,7 +186,8 @@
    "registry": {
     "terms": "mri of the brain|brain mri|fmri|eeg|cortical",
     "features": 100
-   }
+   },
+   "rms_correlation": 0.3543
   },
   {
    "id": "cognition",
@@ -192,7 +203,8 @@
    "registry": {
     "terms": "cognit|memory|reaction time|attention|executive",
     "features": 3
-   }
+   },
+   "rms_correlation": 0.3543
   },
   {
    "id": "mood",
@@ -208,7 +220,8 @@
    "registry": {
     "terms": "depress|anxiety|mood|quality of life|well-being|wellbeing|stress|sleep quality",
     "features": 3
-   }
+   },
+   "rms_correlation": 0.3543
   },
   {
    "id": "appearance",
@@ -224,7 +237,8 @@
    "registry": {
     "terms": "facial|skin|voice",
     "features": 10
-   }
+   },
+   "rms_correlation": 0.3543
   },
   {
    "id": "daily",
@@ -240,7 +254,8 @@
    "registry": {
     "terms": "wearable|actigraph|acceleromet|continuous glucose|step count|fitbit",
     "features": 10
-   }
+   },
+   "rms_correlation": 0.3543
   },
   {
    "id": "exposure",
@@ -257,7 +272,8 @@
     "terms": "adherence|dietary intake|food diary|drug level|pharmacokinetic",
     "features": 5
    },
-   "responds": false
+   "responds": false,
+   "rms_correlation": 0.3543
   }
  ],
  "lags": [

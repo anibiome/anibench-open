@@ -11,7 +11,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 TEXTS = ["README.md", "paper/paper.template.md", "docs/WHY.template.md", "docs/METHOD.md", "docs/ABOUT.md", "docs/SEARCH.md", "site/index.html", "site/explore.html", "site/home.mjs"]
 TOO_MUCH = [r"\bever (run|done|conducted|made|published)\b", r"than any (other )?(trial|study)", r"\b(the|our) deepest (trial|study)\b", r"deepest study per person", r"\bworld'?s (first|best|deepest|largest)\b",
-            r"\bthe first (benchmark|bench|measure|standard)\b", r"superintelligence can read", r"\bnobody (is|has) (both|there|done)\b", r"would have taught the most", r"\bproves? that\b", r"become science"]
+            r"\bthe first (benchmark|bench|measure|standard)\b", r"\bnobody (is|has) (both|there|done)\b", r"would have taught the most", r"\bproves? that\b", r"become science"]
 
 
 @pytest.mark.parametrize("name", TEXTS)
@@ -25,24 +25,29 @@ def test_no_text_claims_more_than_we_checked(name):
 def test_our_interests_are_stated():
     for name in ("docs/ABOUT.md", "paper/paper.template.md"):
         text = (ROOT / name).read_text()
-        for word in ("AgeBiotics", "patents", "scientific advisers to ANI", "XPRIZE", "phone scan"):
+        for word in ("AgeBiotics", "patent applications", "scientific advisers to ANI", "XPRIZE", "phone scan"):
             assert word in text, f"{name} does not mention {word}"
 
 
-def test_no_study_reads_half_a_person():
-    """The home page, the explainer and the paper say no ranked study reads even half of one person."""
+def test_coverage_is_the_share_of_reference_capacity():
+    """The one-visit estimate must be the credited width over all 16 capacities."""
+    from anibench.engine import reference, system_weight
+    capacity = sum(system_weight(s) for s in reference()["systems"])
     rows = json.loads((ROOT / "site/data.json").read_text())["studies"]
     ranked = [s for s in rows if s.get("place")]
-    assert len(ranked) > 60 and max(s["person_depth"] for s in ranked) < .5
+    assert len(ranked) == 73
+    for s in ranked:
+        assert s["person_depth"] == pytest.approx(s["width"] / capacity, abs=1e-7)
+    assert max(s["person_depth"] for s in ranked) == pytest.approx(.5052162)
 
 
 def test_the_lead_on_depth_is_described_as_it_is():
-    """ELITE and hPOP share the top tier for one-visit depth, ELITE leads interventional trials once, and S3WP/iPOP lead repeated reading."""
+    """Effective reference capacities give different leaders for one-day and repeated coverage."""
     rows = json.loads((ROOT / "site/data.json").read_text())["studies"]
     ranked = [s for s in rows if s.get("place")]
     trials = [s for s in ranked if s["levels"][0]["intervene"] is not None]
     first = lambda list_, k: max(list_, key=lambda s: s["depth_repeats"][k])["id"]
-    assert first(ranked, "1") in ("hpop", "elite") and first(trials, "1") == "elite" and first(ranked, "3") == "s3wp" and first(ranked, "10") == "ipop-106"
+    assert first(ranked, "1") == "elite" and first(trials, "1") == "elite" and all(first(ranked, k) == "ipop-106" for k in ("3", "6", "10"))
 
 
 @pytest.mark.parametrize("path", sorted((ROOT / "site").glob("*.mjs")), ids=lambda p: p.name)

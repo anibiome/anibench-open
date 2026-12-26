@@ -1,6 +1,7 @@
 // Build everything that quotes a number: the README table, the paper, its figures and the web version.
 //   node scripts/paper.mjs           write
 //   node scripts/paper.mjs --check   fail if a committed file is out of date
+import { results } from "./results.mjs";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { questions, score, credit, spare, OBSERVE, INTERVENE } from "../site/engine.mjs";
@@ -27,7 +28,7 @@ function value(key) {
   if (key.startsWith("place.")) { const [, id, b] = key.split("."); return String(board(b, 999).findIndex(s => s.id === id) + 1); }
   if (key === "trials") return String(trials.length);
   if (key.startsWith("lookback.")) return String(best[key.slice(9)] ?? 0);
-  if (key === "median.readings") return big(middle(ranked)); if (key === "median.million") return big(middle(ranked) * 1e6);
+  if (key === "median.readings") return big(middle(ranked));
   if (key === "median.n") return num(Math.round(median(ranked.map(s => s.n)))); if (key === "median.depth") return pc(median(ranked.map(s => s.person_depth)), 0);
   if (key.startsWith("design.")) { const { before: a, after: z } = look(1); if (key === "design.times") return (look(1, Object.keys(ADDS)).after.whole / a.whole).toFixed(1); return key === "design.up" ? pc(z.whole / a.whole - 1, 0) : String(z[key.slice(7)] - a[key.slice(7)]); }
   if (key === "estimated" || key === "assays") return String(studies.filter(real).flatMap(s => s.layers).filter(l => key === "assays" || l.evidence === "estimate" || l.n_source === "estimate").length);
@@ -71,11 +72,32 @@ const designTable = () => { const all = look(1), some = look(.25), full = look(1
   return ["| | By the rules | A quarter scanned | Everyone scanned | All additions |\n|---|---:|---:|---:|---:|", row("Whole Human", x => pc(x.whole)), row("Observe", x => pc(x.observe)), row("Intervene", x => pc(x.intervene)), row("Depth per person", x => pc(x.person_depth)), row("Pairs of systems read together", x => x.pairs), row("Groups of three", x => x.triples)].join("\n"); };
 const manyTable = () => ["| People | Comparison | Observe | Intervene | Whole Human |\n|---:|---|---:|---:|---:|", ...[[1, null, "none"], [50, "half", "half are controls"], [1000, null, "none"], [1000, "half", "half are controls"]].map(([n, how, t]) => { const x = score(resize(byId.johnson, n, how), ref, con); return `| ${num(n)} | ${t} | ${pc(x.observe)} | ${pc(x.intervene)} | **${pc(x.whole)}** |`; })].join("\n");
 const sizeTable = () => { const plain = byId[DESIGN[0]], full = Object.keys(ADDS).reduce((s, k) => add(s, k, 1), plain); return ["| People | By the rules | With all additions |\n|---:|---:|---:|", ...[30, 100, 300, 1000, 10000].map(n => `| ${num(n)} | ${pc(score(resize(plain, n), ref, con).whole)} | ${pc(score(resize(full, n), ref, con).whole)} |`)].join("\n"); };
-const fill = t => t.replace("{{table.design}}", designTable).replace("{{table.many}}", manyTable).replace("{{table.size}}", sizeTable).replace(/\{\{table\.(\w+)\.(\d+)\}\}/g, (_, b, k) => table(b, +k)).replace(/\{\{([^}]+)\}\}/g, (_, k) => value(k.trim()));
+const empirical = results(val.empirical_v4);
+const geometryTable = () => {
+  const leaders = ["observe", "intervene", "person_depth"].map(key => board(key, 1)[0]);
+  leaders.push([...ranked].sort((a, b) => b.wxd - a.wxd)[0]);
+  const rows = [...new Set(leaders)].map(s => [
+    s.short, s.width.toFixed(2), s.depth.toFixed(2), s.wxd.toFixed(2),
+    s.lambda2.toFixed(3), s.bridge.toFixed(3), s.coordinated_wxd.toFixed(2),
+  ]);
+  return ["| Study | W | D | W × D | λ₂ | Bridge | Coordinated W × D |",
+    "|---|---:|---:|---:|---:|---:|---:|", ...rows.map(r => "| " + r.join(" | ") + " |")].join("\n");
+};
+const voiTable = () => {
+  const s = board("intervene", 1)[0], actions = improve(s, ref, con).filter(x => x.efficiency > 0).slice(0, 4);
+  return [`Leading intervention study · ${s.short} · marginal costs and gains in percentage points`, "",
+    "| Change | USD | Hours | Δ points | Δ / $1k | Δ / hr |", "|---|---:|---:|---:|---:|---:|",
+    ...actions.map(x => `| ${x.change} | ${num(x.cost_usd)} | ${x.participant_hours.toFixed(1)} | ${pc(x.gain, 4)} | ${(100*x.voi_per_1k).toPrecision(3)} | ${(100*x.voi_per_hour).toPrecision(3)} |`)].join("\n");
+};
+const fill = t => t.replace("{{empirical_v4}}", () => empirical).replace("{{table.geometry}}", geometryTable)
+  .replace("{{table.voi}}", voiTable).replace("{{table.design}}", designTable)
+  .replace("{{table.many}}", manyTable).replace("{{table.size}}", sizeTable)
+  .replace(/\{\{table\.(\w+)\.(\d+)\}\}/g, (_, b, k) => table(b, +k))
+  .replace(/\{\{([^}]+)\}\}/g, (_, k) => value(k.trim()));
 
 // ---------- figures (light only, so they print)
-const INK = "#0b0b0c", SOFT = "#5c5c5c", LINE = "#e2e2e2", CELL = "#ececec", ACCENT = "#ff9500", esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const svg = (w, h, title, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="${INK}"><title>${title}</title><rect width="${w}" height="${h}" fill="#fff"/>${body}</svg>\n`;
+const INK = "#12293b", SOFT = "#4b6170", LINE = "#d6e0e2", CELL = "#e4ebec", ACCENT = "#087d74", esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const svg = (w, h, title, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="${INK}"><title>AniBench 4.0 · ${title}</title><rect width="${w}" height="${h}" fill="#fff"/>${body}</svg>\n`;
 const text = (x, y, t, o = "") => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" ${o}>${esc(t)}</text>`;
 {
   const top = { between: 0, change: 0 }, scored = id => score(byId[id], ref, con), S = 17, L = 172;
@@ -99,11 +121,20 @@ write("paper/figures/gap.svg", file(gapChart(ranked, planned)));
   let b = xTicks.map(v => `<line x1="${X(v / 100)}" x2="${X(v / 100)}" y1="30" y2="380" stroke="${LINE}"/>` + text(X(v / 100), 456, v, `text-anchor="middle" fill="${SOFT}"`)).join("") + yTicks.map(v => `<line x1="60" x2="${W - 30}" y1="${Y(v / 100)}" y2="${Y(v / 100)}" stroke="${v ? LINE : INK}"/>` + text(48, Y(v / 100) + 4, v, `text-anchor="end" fill="${SOFT}"`)).join("");
   b += text(60, 18, "Intervene, %", `fill="${SOFT}"`) + text(W - 30, 440, "Observe, %", `text-anchor="end" fill="${SOFT}"`) + text(60, 440, "Cohorts without an intervention", `fill="${SOFT}"`);
   const at2 = s => { const x = s.levels[0]; return [X(x.observe), x.intervene == null ? 405 : Y(x.intervene)]; };
-  for (const s of pts) { const [x, y] = at2(s); taken.push([x - 6, y - 6, 12, 12]); }
-  for (const s of pts) { const [x, y] = at2(s), c = s.levels[0].intervene == null, w = 6.6 * s.short.length;
-    b += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${c ? "#fff" : s.group === "ani" ? ACCENT : INK}" stroke="${c ? INK : "#fff"}" stroke-width="2"/>`;
-    const spot = [[9, 4], [-w / 2, -10], [-w / 2, 20], [-w - 9, 4]].find(([p, q]) => x + p > 62 && free(x + p - 6, y + q, w + 12));    // a name is left out where it would cover another study
-    if (spot) { b += text(x + spot[0], y + spot[1], s.short, 'font-size="12"'); taken.push([x + spot[0] - 2, y + spot[1] - 11, w + 6, 13]); } }
+  for (const s of pts) {
+    const [x, y] = at2(s), cohort = s.levels[0].intervene == null;
+    taken.push([x - 7, y - 7, 14, 14]);
+    b += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${cohort ? "#fff" : ACCENT}" stroke="${cohort ? INK : "#fff"}" stroke-width="2"><title>${esc(s.short)}</title></circle>`;
+  }
+  // Label the leaders where space permits, retaining every point in dense regions.
+  for (const s of new Set([...board("observe", 5), ...board("intervene", 5)])) {
+    const [x, y] = at2(s), w = 8.6 * s.short.length;
+    const spot = [[16, 4], [-w / 2, -14], [-w / 2, 23], [-w - 16, 4]].find(([p, q]) =>
+      x + p > 62 && x + p + w < W - 6 && y + q < 416 && free(x + p - 7, y + q, w + 14));
+    if (!spot) continue;
+    b += text(x + spot[0], y + spot[1], s.short, 'font-size="13" font-weight="500"');
+    taken.push([x + spot[0] - 4, y + spot[1] - 14, w + 8, 19]);
+  }
   write("paper/figures/benches.svg", svg(W, H, "Observe and Intervene scores of all ranked studies", b));
 }
 {
@@ -142,25 +173,46 @@ write("paper/figures/gap.svg", file(gapChart(ranked, planned)));
 
 // ---------- text
 const REPO = "https://github.com/anibiome/anibench-open/blob/main";
-const readme = read("README.md"); write("README.md", readme.replace(/(<!-- board:(\w+) -->\n)[\s\S]*?(\n<!-- end -->)/g, (_, a, b, c) => a + "\n" + table(b, 5) + "\n" + c));
+const inject = (text, content) => {
+  const tag = /<!-- results -->[\s\S]*?<!-- end -->/;
+  if (!tag.test(text)) throw new Error("Missing publication markers");
+  return text.replace(tag, () => "<!-- results -->\n\n" + content + "\n\n<!-- end -->");
+};
+const method = inject(read("docs/METHOD.md"), empirical);
+write("docs/METHOD.md", method);
+const readme = inject(read("README.md"), empirical); write("README.md", readme.replace(/(<!-- board:(\w+) -->\n)[\s\S]*?(\n<!-- end -->)/g, (_, a, b, c) => a + "\n" + table(b, 5) + "\n" + c));
 const paper = fill(read("paper/paper.template.md")); write("paper/paper.md", paper);
 const why = fill(read("docs/WHY.template.md")); write("docs/WHY.md", why);
 const PAGES = { "METHOD.md": "method.html", "STUDY_CARDS.md": "cards.html", "CONTRIBUTING.md": "contribute.html", "TERMS.md": "terms.html", "PRIVACY.md": "privacy.html", "ABOUT.md": "about.html", "SEARCH.md": "search.html", "WHY.md": "why.html", "paper.md": "paper.html" };
 const TITLES = { "METHOD.md": "the method", "STUDY_CARDS.md": "study cards", "CONTRIBUTING.md": "contribute", "TERMS.md": "terms of use", "PRIVACY.md": "privacy", "ABOUT.md": "about", "SEARCH.md": "how we look for studies" };
 let pandoc = true; try { execFileSync("pandoc", ["--version"], { stdio: "ignore" }); } catch { pandoc = false; }
-if (pandoc && !check) {
+if (!pandoc && !check) throw new Error("Pandoc is required to rebuild the site");
+if (pandoc) {
   const home = read("site/index.html"), mark = home.match(/<a class="mark"[\s\S]*?<\/a>/)[0], nav = home.match(/<nav aria-label="Pages">[\s\S]*?<\/nav>/)[0], foot = home.match(/<footer[\s\S]*?<\/footer>/)[0];
   execFileSync("mkdir", ["-p", root + "site/figures"]);
-  const page = (name, title, md, pdf) => {
-    const body = execFileSync("pandoc", ["-f", "gfm", "-t", "html5", "--wrap=none"], { input: md, encoding: "utf8" }).replaceAll('src="../paper/figures/', 'src="figures/').replaceAll('"../site/', '"')
-      .replace(/href="([^":#]+\.\w+)(#[^"]*)?"/g, (_, f, at = "") => { const file = f.split("/").pop(); return `href="${PAGES[file] ?? (existsSync(root + "site/" + file) ? file : `${REPO}/${f.replace(/^(\.\.\/)+/, "").replace(/^(?=[A-Z_]+\.md$)/, "docs/")}`)}${at}"`; }).replaceAll("<table>", '<div class="scroll"><table>').replaceAll("</table>", "</table></div>").replace("</h1>", pdf ? `</h1>\n<p class="get"><a href="${pdf}">Download as PDF</a></p>` : "</h1>");
-    writeFileSync(root + "site/" + name, `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${title}</title>\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="stylesheet" href="style.css">\n</head>\n<body>\n<header class="bar">${mark}${nav}</header>\n<main class="article">\n${body}</main>\n${foot}\n</body>\n</html>\n`);
+  const render = md => execFileSync("pandoc", ["-f", "gfm", "-t", "html5", "--wrap=none"], { input: md, encoding: "utf8" })
+      .replace(/href="\.\.\/site\/(\w+\.mjs)"/g, `href="${REPO}/site/$1"`)
+      .replaceAll('src="../paper/figures/', 'src="figures/').replaceAll('"../site/', '"')
+      .replace(/href="([^":#]+\.\w+)(#[^"]*)?"/g, (_, f, at = "") => { const file = f.split("/").pop(); return `href="${PAGES[file] ?? (existsSync(root + "site/" + file) ? file : `${REPO}/${f.replace(/^(\.\.\/)+/, "").replace(/^(?!CHANGELOG)(?=[A-Z_]+\.md$)/, "docs/")}`)}${at}"`; }).replaceAll("<table>", '<div class="scroll"><table>').replaceAll("</table>", "</table></div>");
+  const publication = render(empirical)
+    .replace(/<h3 id="sha-256-provenance">/, '<div class="provenance"><h3 id="sha-256-provenance">')
+    .replace(/<strong>(PASS|FAIL)<\/strong>/g, '<strong class="badge $1">$1</strong>') + "</div>";
+  const block = compact => {
+    const body = compact ? publication.replace(/<h3 id="comparator-and-calendar-audit">[^<]*<\/h3>([\s\S]*?)(?=<div class="provenance">)/, '<details class="audit"><summary>Comparator and calendar audit</summary>$1</details>') : publication;
+    return '<section class="evidence" id="empirical">' + body + '</section>';
   };
-  for (const [file, name] of Object.entries(PAGES)) if (!["paper.md", "WHY.md"].includes(file)) page(name, `AniBench: ${TITLES[file]}`, read((file === "CONTRIBUTING.md" ? "" : "docs/") + file));
+  for (const file of ["site/index.html", "site/explore.html"]) write(file, inject(read(file), block(true)));
+  const page = (name, title, md, pdf) => {
+    const hasResults = md.includes(empirical);
+    const body = render(md.replace(empirical, '<div id="results-placeholder"></div>'))
+      .replace('<div id="results-placeholder"></div>', () => block(false)).replace("</h1>", pdf ? `</h1>\n<p class="get"><a href="${pdf}">Download as PDF</a></p>` : "</h1>");
+    write("site/" + name, `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>AniBench 4.0 · ${title}</title>\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="stylesheet" href="style.css">\n</head>\n<body>\n<header class="bar">${mark}${nav}</header>\n<main class="article">\n${body}</main>\n${foot}\n${hasResults ? '<script type="module" src="evidence.mjs"></script>' : ""}\n</body>\n</html>\n`);
+  };
+  for (const [file, name] of Object.entries(PAGES)) if (!["paper.md", "WHY.md"].includes(file)) page(name, TITLES[file], file === "METHOD.md" ? method : read((file === "CONTRIBUTING.md" ? "" : "docs/") + file));
 
-  page("paper.html", "AniBench: the paper", paper, "anibench.pdf");
-  page("why.html", "AniBench in two minutes", why, "anibench-explainer.pdf");
-  for (const f of ["map", "benches", "simulation", "readings", "gap", "validation"]) writeFileSync(`${root}site/figures/${f}.svg`, read(`paper/figures/${f}.svg`));
+  page("paper.html", "Research paper", paper, "anibench.pdf");
+  page("why.html", "Two-minute overview", why, "anibench-explainer.pdf");
+  for (const f of ["map", "benches", "simulation", "readings", "gap", "validation"]) write(`site/figures/${f}.svg`, read(`paper/figures/${f}.svg`));
 }
 if (stale.length) { console.error(`Out of date: ${stale.join(", ")}. Run node scripts/paper.mjs`); process.exit(1); }
 console.log(check ? "paper and README are current" : "wrote README table, paper, figures and web version");

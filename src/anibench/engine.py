@@ -1,22 +1,4 @@
-"""The AniBench study engine (v3.4).
-
-One idea: for a question whose true answer has typical size ``tau`` and a study that supplies
-information ``m`` (inverse sampling variance), the fraction of prior uncertainty removed is
-
-    credit(m, tau) = m * tau**2 / (1 + m * tau**2)
-
-Each body system carries its Shannon bit-depth weight ``w_i = log2(reference_features)`` (derived
-strictly from ``reference.json`` with no fitted parameters of its own; three separate trial/timing
-settings remain explicit methodological judgements), and each pair ``(i, j)`` carries weight
-``w_i * w_j``. Across each bench, every question counts the same, so cross-system links
-carry the score while keeping scores strictly linear in expected Bayesian variance reduction.
-
-Six families of questions, two benches:
-    Observe    within systems, between systems, change over time
-    Intervene  average response, response together, who responds
-
-docs/METHOD.md derives every line. site/engine.mjs is the same engine in JavaScript.
-"""
+"""AniBench 4.0. Expected uncertainty reduction, effective width and graph geometry."""
 from __future__ import annotations
 
 import itertools
@@ -25,6 +7,8 @@ import math
 import re
 from functools import lru_cache
 from importlib.resources import files
+
+from .geometry import calendar, capacity, dimensions, elapsed, geometry
 
 OBSERVE = ("within", "between", "change")
 INTERVENE = ("response", "together", "personal")
@@ -58,8 +42,7 @@ def flat_constants(raw: dict | None = None) -> dict:
 
 
 def system_weight(system: dict) -> float:
-    """Parameter-free Shannon bit-depth weight log2(reference_features) for one body system."""
-    return math.log2(system["reference_features"])
+    return capacity(system)
 
 
 def questions(ref: dict | None = None) -> dict:
@@ -360,6 +343,8 @@ def kth(xs: list[dict], k: int, people: float) -> float:
         return max(x["q"] * x["n"] / people for x in xs) if k == 1 else 0.0
     best: dict[int, float] = {}
     for x in xs:
+        if k > 1 and not x["quality"]:
+            continue
         for d in _whole_days_cached(x["dkey"]):
             best[d] = max(best.get(d, 0.0), x["q"] * x["n"] / people)
     return sorted(best.values(), reverse=True)[k - 1] if len(best) >= k else 0.0
@@ -371,23 +356,38 @@ def average(xs: list):
     return xs[0] if xs[0] is None or isinstance(xs[0], str) else sum(xs) / len(xs)
 
 
+@lru_cache(maxsize=16384)
+def _paired_time(ka, kb):
+    return elapsed(tuple(paired_days(_visit_days_cached(ka), _visit_days_cached(kb), 0.5)))
+
+
+def _links(study, have, nested):
+    people, design, links = study["n"], study.get("design"), {}
+    for (s, xs), (t, ys) in itertools.combinations(have, 2):
+        both = []
+        for a, b in itertools.product(xs, ys):
+            quality = min(a["quality"], b["quality"])
+            if a["cohort"] != b["cohort"] or not quality:
+                continue
+            fixed = a["fixed"] or b["fixed"]
+            kw = _sync_weight_cached(a["dkey"], b["dkey"], fixed)
+            n = had_both(a["n"], b["n"], people, nested)
+            if design and (a["layer"].get("arms") or b["layer"].get("arms")):
+                left, right = (measured(design, x["layer"], x["n"], people) for x in (a, b))
+                n = min(n, sum(had_both(p, r, g["n"], nested) for p, r, g in zip(left, right, design["arms"]) if g["n"]))
+            if kw and n:
+                time = 0 if fixed else quality * _paired_time(a["dkey"], b["dkey"])
+                both.append(dict(a=a, b=b, n=n, q=a["q"] * b["q"], kw=kw, time=time, quality=quality))
+        links[s["id"] + "~" + t["id"]] = both
+    return links
+
+
 def score(study: dict, level: int | None = None, const: dict | None = None, ref: dict | None = None) -> dict:
-    """Score one study card. Returns shares of uncertainty removed, in [0, 1].
-
-    Real effects come in many sizes, so the main score averages over four of them. Pass a level from 1 to 4 for one size.
-    """
+    """Score a card at one effect size or average four levels. Geometry is level independent."""
     ref, const = ref or reference(), const or flat_constants()
-    if level is None:
-        return average([score(study, x["id"], const, ref) for x in ref["levels"]])
-    shrink = 2 ** (level - 1)
-    tau = {k[4:]: v / shrink for k, v in const.items() if k.startswith("tau_")}
-    systems = ref["systems"]
-    empty = {"observe": 0.0, "intervene": None, "whole": 0.0, "families": {f: 0.0 for f in OBSERVE + INTERVENE},
-             "systems": {s["id"]: 0.0 for s in systems}, "contrasts": {}, "lags": {g["id"]: 0.0 for g in ref["lags"]},
-             "person_depth": 0.0, "depth_repeats": {str(k): 0.0 for k in REPEATS}}
     if study.get("organism", "human") != "human":
-        return empty
-
+        study = {"n": 0, "layers": []}
+    systems = ref["systems"]
     people, nested = study["n"], const.get("overlap", 1.0)
     rows: dict[str, list[dict]] = {}
     for layer in study.get("layers", []):            # each question is answered by the best assay for it, so a
@@ -395,12 +395,26 @@ def score(study: dict, level: int | None = None, const: dict | None = None, ref:
         dkey = _days_key(layer)
         n, days = min(people, layer.get("n", people)), _visit_days_cached(dkey)
         icc = 1.0 if not s["changes"] else const["stability"].get(s["id"], const["stability"]["default"])
-        if n > 0:
+        dim = dimensions(s, layer, const["panel"].get(s["id"], const["panel"]["default"]), known_share)
+        reversals, quality = calendar(layer)
+        if n > 0 and dim > 0 and days:
             rows.setdefault(s["id"], []).append({
-                "layer": layer, "q": known_share(layer["features"], s["reference_features"], const["panel"].get(s["id"], const["panel"]["default"])),
+                "layer": layer, "q": dim / capacity(s), "dim": dim, "reversals": reversals, "quality": quality,
                 "n": n, "dkey": dkey, "days": days, "cohort": layer.get("cohort", ""), "icc": icc,
-                "rel": reliability(icc, len(_whole_days_cached(dkey))), "fixed": not s["changes"]})
+                "rel": reliability(icc, 1 + (len(_whole_days_cached(dkey)) - 1) * quality), "fixed": not s["changes"]})
     have = [(s, rows[s["id"]]) for s in systems if s["id"] in rows]
+    rows = {s["id"]: xs for s, xs in have}
+    links = _links(study, have, nested)
+    def at(k):
+        return _level(study, k, const, ref, have, links, people, nested)
+    result = at(level) if level is not None else average([at(x["id"]) for x in ref["levels"]])
+    return result | geometry(rows, links, people)
+
+
+def _level(study, level, const, ref, have, links, people, nested):
+    shrink = 2 ** (level - 1)
+    tau = {k[4:]: v / shrink for k, v in const.items() if k.startswith("tau_")}
+    systems = ref["systems"]
     read = {s["id"]: max(xs, key=lambda x: (x["q"] * credit(x["n"], tau["within"]), len(x["days"])))["q"] for s, xs in have}
     w = {s["id"]: system_weight(s) for s in systems}
     w_all = sum(w[s["id"]] for s in systems)
@@ -409,27 +423,30 @@ def score(study: dict, level: int | None = None, const: dict | None = None, ref:
     w_moving_pairs = sum(w[a["id"]] * w[b["id"]] for a, b in itertools.combinations(moving_sys, 2))
     episodes = study.get("episodes", [])
 
-    within = sum(w[s["id"]] * max(x["q"] * credit(spare(x["n"]) * x["rel"], tau["within"]) for x in xs) for s, xs in have) / w_all
+    cells = {s["id"]: max(x["q"] * credit(spare(x["n"]) * x["rel"], tau["within"]) for x in xs) for s, xs in have}
+    within = sum(w[name] * v for name, v in cells.items()) / w_all
     between = 0.0
     lags = {g["id"]: 0.0 for g in ref["lags"]}
     for (s, xs), (t, ys) in itertools.combinations(have, 2):
         pw = w[s["id"]] * w[t["id"]]
-        both = []
-        for a in xs:
-            for b in ys:
-                if a["cohort"] != b["cohort"]:
-                    continue
-                kw = _sync_weight_cached(a["dkey"], b["dkey"], a["fixed"] or b["fixed"])
-                if kw > 0:
-                    both.append((a, b, had_both(a["n"], b["n"], people, nested), a["q"] * b["q"], kw))
-        between += pw * max((q * credit(spare(n) * a["rel"] * b["rel"] * kw * kw, tau["between"]) for a, b, n, q, kw in both), default=0.0)
+        both = links[s["id"] + "~" + t["id"]]
+        if not both:
+            continue
+        cell = cells[s["id"] + "~" + t["id"]] = {"change": 0.0}
+        cell["between"] = max((x["q"] * credit(spare(x["n"]) * x["a"]["rel"] * x["b"]["rel"] * x["kw"] ** 2, tau["between"]) for x in both), default=0.0)
+        between += pw * cell["between"]
         if s["changes"] and t["changes"]:
             for g in ref["lags"]:
                 tol = min(30.0, max(0.5, 0.25 * g["from"]))
                 extra = sum(e["n"] * steps(sorted(e["days"]), g["from"], g["to"]) for e in episodes
                             if s["id"] in e["systems"] and t["id"] in e["systems"])
-                lags[g["id"]] += pw * max((q * credit(spare(shared(n * _lag_steps_cached(a["dkey"], b["dkey"], tol, g["from"], g["to"]) + extra, n, const["tau_between"])), tau["change"])
-                                           for a, b, n, q, _ in both), default=0.0)
+                def change(x):
+                    count = _lag_steps_cached(x["a"]["dkey"], x["b"]["dkey"], tol, g["from"], g["to"])
+                    m = shared((x["n"] * count + extra) * x["quality"], x["n"], const["tau_between"])
+                    return x["q"] * credit(spare(m), tau["change"])
+                v = max(map(change, both))
+                cell["change"] += v / len(lags)
+                lags[g["id"]] += pw * v
     lags = {k: v / w_moving_pairs for k, v in lags.items()}
     fam = {"within": within, "between": between / w_pairs, "change": sum(lags.values()) / len(lags)}
 
@@ -451,7 +468,9 @@ def score(study: dict, level: int | None = None, const: dict | None = None, ref:
                     items = []
                     for x in xs:
                         b, a = _samples_cached(x["dkey"], len(design["arms"]) if swap else 1, h)
-                        v = precision(x["icc"], b, a, swap)
+                        if not x["quality"]:
+                            continue
+                        v = precision(x["icc"], b, a, swap) / x["quality"]
                         if v < math.inf:
                             own = varies / (varies + v)
                             own11 = varies / (varies + precision(x["icc"], 1, 1, False))
@@ -495,7 +514,7 @@ def score(study: dict, level: int | None = None, const: dict | None = None, ref:
     intervene = per_question(fam, INTERVENE, ref) if trial else None
     return {"observe": observe, "intervene": intervene, "whole": (observe + (intervene or 0)) / 2, "families": fam,
             "systems": {s["id"]: read.get(s["id"], 0.0) for s in systems},
-            "contrasts": table, "lags": lags, "person_depth": repeats["1"], "depth_repeats": repeats}
+            "cells": cells, "contrasts": table, "lags": lags, "person_depth": repeats["1"], "depth_repeats": repeats}
 
 
 def draw_constants(rng, raw: dict | None = None) -> dict:

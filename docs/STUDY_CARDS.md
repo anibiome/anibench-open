@@ -27,7 +27,11 @@ A card says what a study measured, in whom, when, and who got which treatment. T
 |---|---|
 | `status` | `completed`, `ongoing`, `planned` or `hypothetical`. A running study whose assays are only known from its protocol is `planned` until it reports them |
 | `system` | one of the 16 ids in [reference.json](../src/anibench/data/reference.json) |
-| `features` | what the assay reports, after quality control if the paper says so |
+| `features` | Distinct outputs after quality control. Count one reported composite once. Merge technical replicates |
+| `kind` | Use `questionnaire` for a reported questionnaire instrument. Reformatting its items cannot increase credit |
+| `analytes` | Optional array of stable, distinct output names. Repeated names count once |
+| `eigenvalues` | Optional nonnegative spectrum of the deduplicated correlation matrix. Takes priority over counts. Supply its provenance in `source` |
+| `linked` | Set to `false` when repeat visits lack participant linkage. Use elapsed days in acquisition order so calendar reversals can be audited |
 | `n` in a layer | people with usable data, not people enrolled |
 | `days` | days from the start of treatment, or a repeating schedule. Day 0 and earlier count as before treatment. Samples on one day are one visit. Put a late scan on its real day: two assays more than a year apart are not read together. A crossover needs a sample in every period |
 | `cohort` | only when panels were run on different people. Layers with different labels are never linked |

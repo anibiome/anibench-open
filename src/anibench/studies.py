@@ -75,10 +75,20 @@ def check(s: dict) -> list[str]:
             out.append(f"{at}: 'features' must be above 0")
         if not good(x.get("n", s["n"])) or not 0 <= x.get("n", s["n"]) <= s["n"]:
             out.append(f"{at}: 'n' must lie between 0 and the study's {s['n']}")
+        if "eigenvalues" in x:
+            v = x["eigenvalues"]
+            if not isinstance(v, list) or not v or not all(good(k) and k >= 0 for k in v):
+                out.append(f"{at}: eigenvalues must be a non-empty list of non-negative numbers")
+        if "analytes" in x:
+            v = x["analytes"]
+            if not isinstance(v, list) or not v or not all(isinstance(k, str) and k.strip() for k in v):
+                out.append(f"{at}: analytes must be a non-empty list of identifiers")
+        if "linked" in x and type(x["linked"]) is not bool:
+            out.append(f"{at}: linked must be true or false")
         d = x.get("days", [0])
-        if isinstance(d, dict) and not (good(d.get("every")) and d["every"] > 0 and good(d.get("for")) and d["for"] >= 0):
+        if isinstance(d, dict) and not (good(d.get("every")) and d["every"] > 0 and good(d.get("for")) and d["for"] >= 0 and good(d.get("from", 0))):
             out.append(f"{at}: a repeating schedule needs 'every' and 'for'")
-        if isinstance(d, list) and not (d and all(good(v) for v in d)):
+        if not isinstance(d, dict) and not (isinstance(d, list) and d and all(good(v) for v in d)):
             out.append(f"{at}: 'days' must be a list of numbers")
         if x.get("evidence", "estimate") not in EVIDENCE:
             out.append(f"{at}: evidence must be one of {', '.join(EVIDENCE)}")

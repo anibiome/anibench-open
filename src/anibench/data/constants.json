@@ -1,7 +1,7 @@
 {
- "schema": "anibench.constants.v3",
+ "schema": "anibench.constants.v4",
  "seed": 20261221,
- "rule": "Each value is the root mean square over the measured layers. Intervals resample those layers.",
+ "rule": "The tau values are root mean squares over measured layers. Intervals resample those layers.",
  "tau_within": {
   "value": 0.3543,
   "measured": {
@@ -223,6 +223,73 @@
    "256": 0.418,
    "512": 0.437,
    "1024": 0.44
+  }
+ },
+ "assay_units_note": "Illustrative planning assumptions per participant per assay day, in USD and active participant minutes. Replace with local costs and times. Excludes treatment, recruitment, setup and travel. Shared procedures are not bundled.",
+ "assay_units": {
+  "genome": {
+   "usd": 600,
+   "minutes": 12
+  },
+  "epigenome": {
+   "usd": 265,
+   "minutes": 12
+  },
+  "transcriptome": {
+   "usd": 235,
+   "minutes": 12
+  },
+  "proteome": {
+   "usd": 420,
+   "minutes": 12
+  },
+  "metabolome": {
+   "usd": 85,
+   "minutes": 10
+  },
+  "glycome": {
+   "usd": 105,
+   "minutes": 10
+  },
+  "microbiome": {
+   "usd": 150,
+   "minutes": 15
+  },
+  "immune": {
+   "usd": 135,
+   "minutes": 12
+  },
+  "clinical": {
+   "usd": 32,
+   "minutes": 8
+  },
+  "body": {
+   "usd": 45,
+   "minutes": 20
+  },
+  "brain": {
+   "usd": 550,
+   "minutes": 60
+  },
+  "cognition": {
+   "usd": 12,
+   "minutes": 20
+  },
+  "mood": {
+   "usd": 4,
+   "minutes": 6
+  },
+  "appearance": {
+   "usd": 3,
+   "minutes": 4
+  },
+  "daily": {
+   "usd": 2,
+   "minutes": 2
+  },
+  "exposure": {
+   "usd": 3,
+   "minutes": 5
   }
  }
 }

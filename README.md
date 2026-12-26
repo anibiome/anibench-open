@@ -4,7 +4,7 @@
 
 [Two-minute overview](https://anibiome.github.io/anibench-open/why.html) · [Scoring method](https://anibiome.github.io/anibench-open/method.html) · [Paper draft (PDF)](https://anibiome.github.io/anibench-open/anibench.pdf) · [Python engine](src/anibench/engine.py) · [Browser engine](site/engine.mjs) · [Study cards](studies/)
 
-AniBench is an open benchmark for measuring how relevant a clinical trial or human dataset is for training a whole-human biological world model: effective width and longitudinal depth per person (W × D), cross-system connectivity (λ₂), longitudinal bridge strength, and marginal trial upgrades by cost and participant time.
+AniBench measures how well a trial or dataset captures a person as a coupled, changing biological system. A large count of correlated markers can hide missing observations. The benchmark asks which distinct signals were measured, how often they were followed in the same people and whether systems were observed together.
 
 ## Study design scores
 
@@ -38,9 +38,9 @@ Scores describe measurement and intervention opportunities. They are independent
 
 <!-- end -->
 
-## Depth per person, top five
+## Repeat coverage, top five
 
-Share of effective reference capacity observed at least once, 3, 6 and 10 times. The number of people does not matter here. A wide study and a dense one are both deep, in different ways.
+Share of effective reference capacity observed at least once, 3, 6 and 10 times. The once column is W divided by total reference capacity. Later columns use the kth highest daily coverage in each system. Depth D separately measures elapsed transitions.
 
 <!-- board:person_depth -->
 
@@ -85,12 +85,12 @@ To open the website on your machine, run `make site` and go to `http://localhost
 
 ## How it works
 
-For panel eigenvalues λ, **d_eff = (Σλ)² / Σλ²**. Where spectra are unavailable, documented RMS correlations bound the reference capacity and panel coverage. Width sums the best effective coverage per system. Depth counts linked repeats in actual elapsed time. **W × D** gives effective dimension-visits per person. Fiedler connectivity λ₂ and the weakest longitudinal bridge discount the coordinated index. The planner recomputes both benches for each change and reports **1,000 ΔScore / ΔUSD** and **ΔScore / Δparticipant-hours**. Unit prices and minutes are editable assumptions.
+Count each questionnaire composite once and merge duplicate analytes. For nonzero panel spectra, **d<sub>eff</sub> = (Σλ)² / Σλ²**. Where spectra are unavailable, documented RMS correlations bound the reference capacity and panel coverage. Width sums the best effective coverage per system. Depth counts linked repeats in elapsed time, discounted by 1/(1 + calendar reversals). **W × D** gives effective dimension-visits per person. With m measured systems, normalized Laplacian connectivity λ₂ and weakest longitudinal bridge B give **coordinated W × D = W × D × B × min(1, λ₂(m − 1)/m)**, zero for an empty design. The planner recomputes both benches for each change and reports **1,000 ΔWhole / ΔUSD** and **ΔWhole / Δparticipant-hours**. Whole Human averages Observe and Intervene, with zero intervention contribution for observational designs. Displayed rates use percentage points. Unit prices and minutes are editable assumptions.
 
 - [Method](docs/METHOD.md): every rule, and every change since we froze it
 - [Explainer](docs/WHY.md): the whole idea in two minutes
 - [Paper](paper/paper.md): why we built it, what we found and what could be wrong
-- [Calibration](calibration/README.md): rebuild the constants from public data
+- [Calibration](calibration/README.md) describes the inputs used to estimate the empirical priors.
 - [Study cards](docs/STUDY_CARDS.md): how a study is written down
 - [Search](docs/SEARCH.md): how we look for studies, and how to name one we missed
 - [About](docs/ABOUT.md): who is behind it, and our conflicts of interest
@@ -112,7 +112,9 @@ tests/          simulated trials, attempts to cheat, Python against JavaScript
 
 ## Build and audit
 
-Use Python 3.11+, Node, Pandoc and Chrome (or WeasyPrint). Run `make setup`, `make build`, `make pdf`, then `make test`. The publication build reads the study cards and [split-half validation record](src/anibench/data/validation.json). It does not train models or require participant data.
+Use Python 3.11+, Node 22+, Pandoc and Chrome (or WeasyPrint). Run `make setup`, `make build`, `make pdf`, then `make test`. The publication build reads the study cards and [split-half validation record](src/anibench/data/validation.json). It does not train models or require participant data. For calibration experiments, use `--out build/calibration` in a separate run. The calibration script estimates the priors and model baselines. Its output omits the v4 planning units, so keep the distributed `src/anibench/data/constants.json` intact.
+
+Run `node tests/site-smoke.mjs` for the local HTTP and headless Chrome checks. Set `CHROME` to the browser executable when needed. The `--offline` option checks data and local targets without launching a browser.
 
 ## Status
 

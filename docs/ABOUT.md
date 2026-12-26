@@ -12,9 +12,9 @@ ANI has a financial and scientific interest in the evaluation.
 
 - ANI pays for this work, runs some of the studies in the ranking, including ELITE and GEEF, and is a finalist in XPRIZE Healthspan.
 - ANI makes AgeBiotics, which were given in both of those trials.
-- ANI makes a phone scan of face, eye, tongue and voice. "Face and voice" is one of the 16 body systems. The planning assumptions for this system are editable alongside the other assay costs.
+- ANI makes a phone scan of face, eye, tongue and voice. "Face, voice and appearance" is one of the 16 body systems. The planning assumptions for this system are editable alongside the other assay costs.
 - Bruno Balen and Nika Pintar are named inventors on patent applications for multispectral measurement, the trial platform and AgeBiotics.
-- Some co-authors of ELITE and scientific advisers to ANI also lead external cohorts represented in the catalogue (including iPOP and hPOP, which also supply observational calibration constants). No external advisers have reviewed or approved this draft.
+- Some co-authors of ELITE and scientific advisers to ANI also lead external cohorts represented in the catalogue (including iPOP and hPOP). The observational calibration uses iPOP. No external advisers have reviewed or approved this draft.
 
 The following safeguards apply.
 

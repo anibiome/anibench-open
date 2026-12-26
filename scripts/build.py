@@ -28,8 +28,13 @@ def shaken(s, rng):
     """The card with its guesses moved: a number we estimated could be half or double,
     and fewer people may have had two assays than the smaller group."""
     move = lambda x: x * 2 ** rng.uniform(-1, 1)
+    def limit(x):
+        if "arms" not in x:
+            return s["n"]
+        return sum(s["design"]["arms"][i - 1]["n"] for i in x["arms"])
+
     return {**s, "overlap": rng.random(), "layers": [{**x, **({"features": move(x["features"])} if x.get("evidence") == "estimate" else {}),
-                             **({"n": min(s["n"], move(x.get("n", s["n"])))} if x.get("evidence") == "estimate" or x.get("n_source") == "estimate" else {})} for x in s["layers"]]}
+                             **({"n": min(limit(x), move(x.get("n", s["n"])))} if x.get("evidence") == "estimate" or x.get("n_source") == "estimate" else {})} for x in s["layers"]]}
 
 
 def rescore(job):

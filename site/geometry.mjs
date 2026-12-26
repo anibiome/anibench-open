@@ -12,9 +12,10 @@ export function effectiveDimension(spectrum) {
 export const capacity = (system, f = system.reference_features) => f / (1 + (f - 1) * system.rms_correlation ** 2);
 export function dimensions(system, layer, panel, knownShare) {
   const cap = capacity(system);
+  if (layer.eigenvalues?.every(v => v === 0)) return 0;
   if (layer.kind === "questionnaire" || system.id === "mood" || instrument.test(layer.assay ?? "")) return 1;
-  if (layer.eigenvalues) return Math.min(cap, effectiveDimension(layer.eigenvalues));
   const f = layer.analytes ? new Set(layer.analytes.map(v => v.trim().toLowerCase())).size : layer.features;
+  if (layer.eigenvalues) return Math.min(cap, f, effectiveDimension(layer.eigenvalues));
   return Math.min(capacity(system, f), cap * knownShare(f, system.reference_features, panel));
 }
 

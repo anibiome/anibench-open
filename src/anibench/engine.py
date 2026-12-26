@@ -55,7 +55,7 @@ def questions(ref: dict | None = None) -> dict:
 
 
 def per_question(fam: dict, bench: tuple, ref: dict) -> float:
-    """The average over all questions of a bench. Every question counts the same, whichever family it is in."""
+    """The average over all questions of a bench. Family weights are question counts. Within families we weight by capacity."""
     count = questions(ref)
     return sum(count[f] * fam[f] for f in bench) / sum(count[f] for f in bench)
 
@@ -103,8 +103,10 @@ def _days_key(layer: dict) -> tuple:
 def _visit_days_cached(key: tuple) -> tuple[float, ...]:
     if key and key[0] == "grid":
         _, every, span, start = key
-        n = min(4000, int(span / every))
-        return tuple(start + i * every for i in range(n + 1))
+        ratio = math.nextafter(span / every, math.inf)
+        if ratio >= 100_001:
+            raise ValueError("Schedule exceeds 100,001 visits")
+        return tuple(dict.fromkeys(start + i * every for i in range(int(ratio) + 1)))
     return key
 
 
@@ -124,6 +126,8 @@ def whole_days(days: list[float]) -> list[int]:
 
 def had_both(a: float, b: float, people: float, nested: float = 1.0) -> float:
     """People with both assays. Papers rarely print it. 1: the smaller group had both. 0: only as many as chance gives."""
+    if not people:
+        return 0.0
     chance = a * b / people
     return chance + nested * (min(a, b) - chance)
 
@@ -202,14 +206,13 @@ def _lag_steps_cached(ka: tuple, kb: tuple, tol: float, low: float, high: float)
 
 @lru_cache(maxsize=8192)
 def _samples_cached(key: tuple, periods: int, horizon: int) -> tuple[int, int]:
-    d = _whole_days_cached(key)
-    return sum(x <= 0 for x in d), sum(x >= horizon for x in d) // periods
+    return samples(_visit_days_cached(key), periods, horizon)
 
 
 def samples(days: list[float], periods: int, horizon: int = 1) -> tuple[int, int]:
     """Visits before treatment, and visits at or after ``horizon`` days in each period."""
-    d = whole_days(days)
-    return sum(x <= 0 for x in d), sum(x >= horizon for x in d) // periods
+    # Test elapsed time before bucketing. Hour-one samples cannot satisfy day one.
+    return len({math.floor(x) for x in days if x <= 0}), len({math.ceil(x) for x in days if x >= horizon}) // periods
 
 
 def precision(icc: float, before: int, after: int, crossover: bool) -> float:
@@ -299,7 +302,7 @@ def measured(design: dict, layer: dict, n: float, people: float) -> tuple:
     if not only:
         return tuple(a["n"] * (n / people) for a in arms)
     had = [a["n"] if i in only else 0 for i, a in enumerate(arms, 1)]
-    return tuple(n * x / sum(had) if x else 0.0 for x in had)
+    return tuple(min(x, n * x / sum(had)) if x else 0.0 for x in had)
 
 
 def design_credit(model: dict | None, tau: float, noise: float, correlation: bool = False, drift: float = 1.0) -> dict:
@@ -438,7 +441,7 @@ def _level(study, level, const, ref, have, links, people, nested):
         if s["changes"] and t["changes"]:
             for g in ref["lags"]:
                 tol = min(30.0, max(0.5, 0.25 * g["from"]))
-                extra = sum(e["n"] * steps(sorted(e["days"]), g["from"], g["to"]) for e in episodes
+                extra = sum(e["n"] * steps(sorted(set(e["days"])), g["from"], g["to"]) * calendar(e)[1] for e in episodes
                             if s["id"] in e["systems"] and t["id"] in e["systems"])
                 def change(x):
                     count = _lag_steps_cached(x["a"]["dkey"], x["b"]["dkey"], tol, g["from"], g["to"])

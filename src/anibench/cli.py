@@ -65,7 +65,11 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(draft(json.load(f)), indent=1))
         print("Draft only. Check every line against the protocol.", file=sys.stderr)
         return 0
-    study = load(a.study)
+    try:
+        study = load(a.study)
+    except (OSError, ValueError) as exc:
+        print(f"Cannot read study card: {exc}", file=sys.stderr)
+        return 1
     problems = check(study)
     if problems:
         print(f"{Path(a.study).name}: " + "\n  ".join(["not valid", *problems]), file=sys.stderr)
@@ -73,10 +77,13 @@ def main(argv: list[str] | None = None) -> int:
     if a.do == "validate":
         print(f"{study['name']}: valid")
         return 0
-    if a.people is not None and a.people < 1:
-        ap.error("--people must be at least 1")
+    if a.people is not None and not 1 <= a.people <= 2**53 - 1:
+        ap.error("--people must be a positive safe integer")
     if a.people or a.compare:
         study = resize(study, a.people or study["n"], a.compare)
+        problems = check(study)
+        if problems:
+            ap.error(problems[0])
     if a.do == "improve":
         rows = improve(study, a.level)
         if a.json:

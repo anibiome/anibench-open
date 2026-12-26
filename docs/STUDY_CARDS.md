@@ -25,15 +25,15 @@ A card says what a study measured, in whom, when, and who got which treatment. T
 
 | Field | Rule |
 |---|---|
-| `status` | `completed`, `ongoing`, `planned` or `hypothetical`. A running study whose assays are only known from its protocol is `planned` until it reports them |
+| `status` | `completed`, `ongoing`, `planned`, `hypothetical` or `draft`. A running study whose assays are only known from its protocol is `planned` until it reports them |
 | `system` | one of the 16 ids in [reference.json](../src/anibench/data/reference.json) |
 | `features` | Distinct outputs after quality control. Count one reported composite once. Merge technical replicates |
 | `kind` | Use `questionnaire` for a reported questionnaire instrument. Reformatting its items cannot increase credit |
 | `analytes` | Optional array of stable, distinct output names. Repeated names count once |
-| `eigenvalues` | Optional nonnegative spectrum of the deduplicated correlation matrix. Takes priority over counts. Supply its provenance in `source` |
+| `eigenvalues` | Optional nonnegative spectrum of the deduplicated correlation matrix. Capped at the distinct output count and reference capacity. Supply its provenance in `source` |
 | `linked` | Set to `false` when repeat visits lack participant linkage. Use elapsed days in acquisition order so calendar reversals can be audited |
 | `n` in a layer | people with usable data, not people enrolled |
-| `days` | days from the start of treatment, or a repeating schedule. Day 0 and earlier count as before treatment. Samples on one day are one visit. Put a late scan on its real day: two assays more than a year apart are not read together. A crossover needs a sample in every period |
+| `days` | days from the start of treatment, or a repeating schedule. Day 0 and earlier count as before treatment. Positive days round up and negative days down for collection counts. Elapsed horizons and co-sampling use exact times. Supply at most 100,001 visits. Put a late scan on its real day: two assays more than a year apart are not read together. A crossover needs a sample in every period |
 | `cohort` | only when panels were run on different people. Layers with different labels are never linked |
 | `gives` | everything that arm received. Leave it empty for placebo or usual care. Write a dose after the name, as in `rapamycin 5 mg` or `sessions @ weekly`. Two doses of one drug count as one treatment, unless the dose is all that differs between the groups. If men and women were randomised separately to the same options, use the same names for both |
 | `arms` in a layer | only when some arms had the assay and others did not. The arms that had it, counted from 1 |
@@ -59,7 +59,13 @@ If the paper reports the assay but not how many people have it, add `n_source`: 
 
 ## From a spreadsheet
 
-The website can search every trial on ClinicalTrials.gov and write a first draft of its card. It also reads a CSV table with one assay per line. The columns are `system`, `assay`, `features`, `people` and `days`. Days look like `0 28 56`, `daily 56` or `weekly 12`. A [template](../site/template.csv) is included. Files you open stay in your browser.
+Open the [CSV template](../site/template.csv) in the [calculator](../site/explore.html#plan). The required columns are `system`, `features` and `people`. With no treatment arms the largest assay count sets enrollment. Use JSON if enrollment differs. Files stay in your browser.
+
+- Optional `assay` names the panel. `days` defaults to 0. Use `0 28 56`, `daily 56` or `weekly 84`. Durations are days, including baseline and any visit at the endpoint.
+- Optional `cohort`, `kind` and `linked` follow the card rules. Separate `analytes` with pipes and `eigenvalues` with spaces.
+- For parallel groups include **all four** columns `arm`, `arm_n`, `gives` and `randomised`. Write one row per arm and assay. Repeat the arm label, size and treatments consistently. Separate active treatments with pipes. Leave `gives` empty for control. Use true or false for flags.
+- The importer counts each arm once and combines identical panels across arms when the same fraction was measured. Use JSON for more complex designs. Separate arm-specific panels are scored separately.
+- Use comma, semicolon or tab delimiters. Quote fields containing the delimiter. Double a quote inside a quoted field.
 
 ## Conventions
 

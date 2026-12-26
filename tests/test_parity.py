@@ -28,7 +28,7 @@ SCRIPT = """
 import {score} from "%s/site/engine.mjs"; import {improve, draft} from "%s/site/plan.mjs";
 let t=""; for await (const c of process.stdin) t+=c; const {ref, con, cards, record}=JSON.parse(t);
 console.log(JSON.stringify({scores: cards.map(s=>[null,1,2,3,4].map(l=>score(s,ref,con,l))),
-  improve: cards.slice(0,12).map(s=>improve(s,ref,con).map(({study, ...row})=>row)), draft: draft(record,ref)}));
+  improve: cards.map(s=>improve(s,ref,con).map(({study, ...row})=>row)), draft: draft(record,ref)}));
 """
 
 
@@ -53,7 +53,7 @@ def test_javascript_matches_python():
                          input=json.dumps({"ref": reference(), "con": constants(), "cards": cards, "record": RECORD}))
     js = json.loads(run.stdout)
     close([[score(s, level) for level in (None, 1, 2, 3, 4)] for s in cards], js["scores"])
-    close([improve(s) for s in cards[:12]], js["improve"])
+    close([improve(s) for s in cards], js["improve"])
     close(draft(RECORD), js["draft"])
 
 

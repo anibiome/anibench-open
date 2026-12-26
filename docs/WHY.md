@@ -18,6 +18,4 @@ The planner reports the gain in their combined score per $1,000 and per particip
 
 ## Test a model
 
-The five-cohort evaluation asks whether a human-body world model predicts held-out people better than simple alternatives. Every primary track failed at least one comparison. A frozen model passed on the full panel of a second NHANES cycle and failed at Stanford. Comparing those results makes the limits of transfer explicit. ANIPedia provides a separate source of evidence for investigating hypotheses.
-
 ANI funds the benchmark and runs some studies in the catalogue. The same scoring rules cover all sponsors. The [paper](../paper/paper.md) gives the outcomes, confidence intervals, failures and source hashes. The [method](METHOD.md) describes the assumptions and the [disclosure](ABOUT.md) lists the interests involved.

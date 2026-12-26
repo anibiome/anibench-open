@@ -18,7 +18,6 @@ from anibench.studies import check, load
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 DATA = json.loads((SITE / "data.json").read_text())
-V4 = DATA["validation"]["empirical_v4"]
 
 
 def test_rank_invariance_and_entropy_bound():
@@ -157,41 +156,10 @@ def test_cross_language_geometry_and_overlap():
             assert js[k] == pytest.approx(py[k], abs=1e-12)
 
 
-def test_empirical_record_and_gates_are_pinned():
+
+def test_v4_schema_and_version():
     assert __version__ == "4.0.0" and DATA["schema"] == "anibench.site.v4"
-    assert hashlib.sha256(json.dumps(V4, sort_keys=True, separators=(",", ":")).encode()).hexdigest() == "1f5ab6c87a1f6c3a5232c9536829f1d1eca24e000a74f3091ba1ddfd2759f208"
-    assert V4["n_bootstrap"] == 2000 and V4["n_splits"] == len(V4["tracks"]) == 5
-    assert sum(t["index"] for t in V4["tracks"].values()) / 5 == pytest.approx(V4["aggregate_index"])
-    assert round(V4["aggregate_index"], 2) == 330.41
-    for track in V4["tracks"].values():
-        assert track["cases"][track["primary"]]["index"] == track["index"]
-        for case in track["cases"].values():
-            assert case["index"] == pytest.approx(case["width"] * case["depth"])
-            assert case["depth"] == pytest.approx(case["rows"] / case["persons"])
-            assert len(case["folds"]) == 5 and len(case["paired_bootstrap_ci"]) >= 5
-            assert sum(f["rows"] for f in case["folds"]) == case["rows"]
-            assert sum(f["test_persons"] for f in case["folds"]) == case["persons"]
-            assert all(f["train_persons"] + f["test_persons"] == case["persons"] for f in case["folds"])
-            failed = {k for k, ci in case["paired_bootstrap_ci"].items() if ci["lower_95"] <= 0}
-            assert failed == set(case["failed_against"]) and failed and case["status"] == "FAIL"
-    e = V4["external_replication"]
-    assert e["gates"]["required_comparators"] == "FAIL"
-    for name, cohort in e["cohorts"].items():
-        assert cohort["overlap_with_train"] == 0
-        for mask, row in cohort["masks"].items():
-            assert row["parameter_hash_invariant"]
-            assert (row["status"] == "PASS") == (name == "NHANES_J" and mask == "full")
-    assert V4["GSE11903"]["status"] == "FAIL" and V4["calendar_audit"]["reversals"] == 60
-
-
-def test_empirical_results_across_surfaces():
-    for path in ["README.md", "paper/paper.md", "docs/METHOD.md", "site/index.html", "site/explore.html", "site/paper.html", "site/method.html"]:
-        text = (ROOT / path).read_text()
-        for claim in ("330.41", "0.8499", "54/72", "+0.5225", "-0.2792", "0.0469", *V4["receipts"].values()):
-            assert claim in text, (path, claim)
-        if path.endswith(".html"):
-            assert text.count('class="badge FAIL"') == 13 and text.count('class="badge PASS"') == 1
-            assert text.count('id="empirical"') == 1
+    assert "empirical_v4" not in DATA["validation"]
 
 
 def test_release_vocabulary():

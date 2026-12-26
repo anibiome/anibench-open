@@ -1,7 +1,6 @@
 // Build everything that quotes a number: the README table, the paper, its figures and the web version.
 //   node scripts/paper.mjs           write
 //   node scripts/paper.mjs --check   fail if a committed file is out of date
-import { results } from "./results.mjs";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { questions, score, credit, spare, OBSERVE, INTERVENE } from "../site/engine.mjs";
@@ -72,7 +71,6 @@ const designTable = () => { const all = look(1), some = look(.25), full = look(1
   return ["| | By the rules | A quarter scanned | Everyone scanned | All additions |\n|---|---:|---:|---:|---:|", row("Whole Human", x => pc(x.whole)), row("Observe", x => pc(x.observe)), row("Intervene", x => pc(x.intervene)), row("Depth per person", x => pc(x.person_depth)), row("Pairs of systems read together", x => x.pairs), row("Groups of three", x => x.triples)].join("\n"); };
 const manyTable = () => ["| People | Comparison | Observe | Intervene | Whole Human |\n|---:|---|---:|---:|---:|", ...[[1, null, "none"], [50, "half", "half are controls"], [1000, null, "none"], [1000, "half", "half are controls"]].map(([n, how, t]) => { const x = score(resize(byId.johnson, n, how), ref, con); return `| ${num(n)} | ${t} | ${pc(x.observe)} | ${pc(x.intervene)} | **${pc(x.whole)}** |`; })].join("\n");
 const sizeTable = () => { const plain = byId[DESIGN[0]], full = Object.keys(ADDS).reduce((s, k) => add(s, k, 1), plain); return ["| People | By the rules | With all additions |\n|---:|---:|---:|", ...[30, 100, 300, 1000, 10000].map(n => `| ${num(n)} | ${pc(score(resize(plain, n), ref, con).whole)} | ${pc(score(resize(full, n), ref, con).whole)} |`)].join("\n"); };
-const empirical = results(val.empirical_v4);
 const geometryTable = () => {
   const leaders = ["observe", "intervene", "person_depth"].map(key => board(key, 1)[0]);
   leaders.push([...ranked].sort((a, b) => b.wxd - a.wxd)[0]);
@@ -89,7 +87,7 @@ const voiTable = () => {
     "| Change | USD | Hours | Δ points | Δ / $1k | Δ / hr |", "|---|---:|---:|---:|---:|---:|",
     ...actions.map(x => `| ${x.change} | ${num(x.cost_usd)} | ${x.participant_hours.toFixed(1)} | ${pc(x.gain, 4)} | ${(100*x.voi_per_1k).toPrecision(3)} | ${(100*x.voi_per_hour).toPrecision(3)} |`)].join("\n");
 };
-const fill = t => t.replace("{{empirical_v4}}", () => empirical).replace("{{table.geometry}}", geometryTable)
+const fill = t => t.replace("{{table.geometry}}", geometryTable)
   .replace("{{table.voi}}", voiTable).replace("{{table.design}}", designTable)
   .replace("{{table.many}}", manyTable).replace("{{table.size}}", sizeTable)
   .replace(/\{\{table\.(\w+)\.(\d+)\}\}/g, (_, b, k) => table(b, +k))
@@ -173,14 +171,7 @@ write("paper/figures/gap.svg", file(gapChart(ranked, planned)));
 
 // ---------- text
 const REPO = "https://github.com/anibiome/anibench-open/blob/main";
-const inject = (text, content) => {
-  const tag = /<!-- results -->[\s\S]*?<!-- end -->/;
-  if (!tag.test(text)) throw new Error("Missing publication markers");
-  return text.replace(tag, () => "<!-- results -->\n\n" + content + "\n\n<!-- end -->");
-};
-const method = inject(read("docs/METHOD.md"), empirical);
-write("docs/METHOD.md", method);
-const readme = inject(read("README.md"), empirical); write("README.md", readme.replace(/(<!-- board:(\w+) -->\n)[\s\S]*?(\n<!-- end -->)/g, (_, a, b, c) => a + "\n" + table(b, 5) + "\n" + c));
+const readme = read("README.md"); write("README.md", readme.replace(/(<!-- board:(\w+) -->\n)[\s\S]*?(\n<!-- end -->)/g, (_, a, b, c) => a + "\n" + table(b, 5) + "\n" + c));
 const paper = fill(read("paper/paper.template.md")); write("paper/paper.md", paper);
 const why = fill(read("docs/WHY.template.md")); write("docs/WHY.md", why);
 const PAGES = { "METHOD.md": "method.html", "STUDY_CARDS.md": "cards.html", "CONTRIBUTING.md": "contribute.html", "TERMS.md": "terms.html", "PRIVACY.md": "privacy.html", "ABOUT.md": "about.html", "SEARCH.md": "search.html", "WHY.md": "why.html", "paper.md": "paper.html" };
@@ -194,21 +185,28 @@ if (pandoc) {
       .replace(/href="\.\.\/site\/(\w+\.mjs)"/g, `href="${REPO}/site/$1"`)
       .replaceAll('src="../paper/figures/', 'src="figures/').replaceAll('"../site/', '"')
       .replace(/href="([^":#]+\.\w+)(#[^"]*)?"/g, (_, f, at = "") => { const file = f.split("/").pop(); return `href="${PAGES[file] ?? (existsSync(root + "site/" + file) ? file : `${REPO}/${f.replace(/^(\.\.\/)+/, "").replace(/^(?!CHANGELOG)(?=[A-Z_]+\.md$)/, "docs/")}`)}${at}"`; }).replaceAll("<table>", '<div class="scroll"><table>').replaceAll("</table>", "</table></div>");
-  const publication = render(empirical)
-    .replace(/<h3 id="sha-256-provenance">/, '<div class="provenance"><h3 id="sha-256-provenance">')
-    .replace(/<strong>(PASS|FAIL)<\/strong>/g, '<strong class="badge $1">$1</strong>') + "</div>";
-  const block = compact => {
-    const body = compact ? publication.replace(/<h3 id="comparator-and-calendar-audit">[^<]*<\/h3>([\s\S]*?)(?=<div class="provenance">)/, '<details class="audit"><summary>Comparator and calendar audit</summary>$1</details>') : publication;
-    return '<section class="evidence" id="empirical">' + body + '</section>';
-  };
-  for (const file of ["site/index.html", "site/explore.html"]) write(file, inject(read(file), block(true)));
   const page = (name, title, md, pdf) => {
-    const hasResults = md.includes(empirical);
-    const body = render(md.replace(empirical, '<div id="results-placeholder"></div>'))
-      .replace('<div id="results-placeholder"></div>', () => block(false)).replace("</h1>", pdf ? `</h1>\n<p class="get"><a href="${pdf}">Download as PDF</a></p>` : "</h1>");
-    write("site/" + name, `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>AniBench 4.0 · ${title}</title>\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="stylesheet" href="style.css">\n</head>\n<body>\n<header class="bar">${mark}${nav}</header>\n<main class="article">\n${body}</main>\n${foot}\n${hasResults ? '<script type="module" src="evidence.mjs"></script>' : ""}\n</body>\n</html>\n`);
+    const body = render(md).replace("</h1>", pdf ? `</h1>
+<p class="get"><a href="${pdf}">Download as PDF</a></p>` : "</h1>");
+    write("site/" + name, `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AniBench 4.0 · ${title}</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">${mark}${nav}</header>
+<main class="article">
+${body}</main>
+${foot}
+</body>
+</html>
+`);
   };
-  for (const [file, name] of Object.entries(PAGES)) if (!["paper.md", "WHY.md"].includes(file)) page(name, TITLES[file], file === "METHOD.md" ? method : read((file === "CONTRIBUTING.md" ? "" : "docs/") + file));
+  for (const [file, name] of Object.entries(PAGES)) if (!["paper.md", "WHY.md"].includes(file)) page(name, TITLES[file], read((file === "CONTRIBUTING.md" ? "" : "docs/") + file));
 
   page("paper.html", "Research paper", paper, "anibench.pdf");
   page("why.html", "Two-minute overview", why, "anibench-explainer.pdf");

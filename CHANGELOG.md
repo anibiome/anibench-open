@@ -5,7 +5,6 @@
 - Replaced column-count weights with participation ratios and bounded reference capacities. Added instrument locks and elapsed-time audits.
 - Added W × D, normalized Laplacian connectivity, longitudinal bridge strength and coordinated W × D. Recomputed all catalogue scores and ranges.
 - Added marginal USD, participant-hours and efficiency ranking in both planners.
-- Added the five-cohort evaluation, zero-refit transfer and supplementary trajectory results with receipt digests, paired intervals and failed gates.
 
 ## 3.4.0, 22 December 2026
 

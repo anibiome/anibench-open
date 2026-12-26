@@ -6,13 +6,13 @@ Bruno Balen · ANI Biome · 26 December 2026 · Research draft, version 4.0.0 ·
 
 A trial can sample thousands of correlated molecular features and still miss the temporal relationship between metabolism and physical function. AniBench quantifies this distinction with three complementary measurements. Effective width estimates the number of independent dimensions observed in a participant. Depth measures repeat observations linked in elapsed time. A graph measures how well the sampling design connects the systems.
 
-Across {{studies}} eligible catalogue studies, {{leader.observe.1}} led the observational benchmark and {{leader.intervene.1}} led the intervention benchmark. The planner estimates marginal information per $1,000 and per participant-hour. In a separate five-cohort prediction evaluation, no primary track cleared every comparator. A frozen model transferred between NHANES cycles on the full panel but lost to a single clock under blood restriction and failed at Stanford.
+Across {{studies}} eligible catalogue studies, {{leader.observe.1}} led the observational benchmark and {{leader.intervene.1}} led the intervention benchmark. The planner estimates marginal information per $1,000 and per participant-hour.
 
 ## Study design and the human-body world model
 
 Changes in energy supply, immune signalling and physical activity evolve on different time scales. To test a coupled dynamical model, an investigator needs to know whether two states were observable in the same person, which measurements preceded a perturbation, and what was available at prediction time. Two panels acquired in different participants supply marginal distributions. They cannot identify within-person co-movement.
 
-AniBench provides an evaluation framework for a human-body world model. An investigator can first audit a design, then freeze a forecast and test it against simpler models in held-out people. ANIPedia serves as an external evidence node for interpreting hypotheses. It contributes no observations, training labels or credit to the scores presented here.
+AniBench provides an open benchmark for evaluating how relevant a clinical trial or human dataset is for training a whole-human biological world model. An investigator can audit an existing study or plan a new one before committing budget and participant burden.
 
 ### Effective dimensionality and the per-person index
 
@@ -38,11 +38,10 @@ The intervention model distinguishes estimable treatment contrasts from shared b
 
 For each proposed change we rescore the entire design. Let ΔS be the change in Whole Human. **VOI per $1,000 = 1,000 ΔS / ΔUSD** and **VOI per participant-hour = ΔS / Δhours**. We rank positive priced gains by the geometric mean of these rates. Unit prices and active minutes are editable planning assumptions. Treatment changes without an assay increment have no efficiency estimate. The ranking is a local design comparison and excludes fixed costs, travel, intervention costs and shared collection savings.
 
-{{empirical_v4}}
 
 ## Catalogue results
 
-The catalogue includes {{studies}} ranked studies, {{trials}} of them trials. Eligibility requires an independent ethics review, a paper or preprint and at least ten people. The same scoring functions apply to self-experiments, pilots and plans, which appear outside the standard ranking. The examples form a convenience sample. The empirical evaluation above uses task-specific subsets and endpoints.
+The catalogue includes {{studies}} ranked studies, {{trials}} of them trials. Eligibility requires an independent ethics review, a paper or preprint and at least ten people. The same scoring functions apply to self-experiments, pilots and plans, which appear outside the standard ranking. The examples form a convenience sample.
 
 ### Observe
 
@@ -77,8 +76,6 @@ For each ranked trial we evaluated candidate changes under the stated cost and t
 {{table.voi}}
 
 ## Interpretation and limitations
-
-The external transfer experiment evaluates a fixed predictor on a common endpoint. The independent-cycle result and the cross-institution failure bound the generalization claim. The WHO comparator uses available proxy variables. The transfer endpoint is a laboratory composite. Prospective prediction of clinical outcomes remains an open question.
 
 Each bootstrap treats the person as the resampling unit. Multiple rows from one person do not create additional independent subjects. A smaller pooled MSE or a larger AUROC can coexist with failure under paired, equal-person loss. The trials, reconstruction tasks and forecasts have different outcomes, so we do not average model errors across tasks. The arithmetic mean of the five indices is sensitive to the large Stanford index.
 

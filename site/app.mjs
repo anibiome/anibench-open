@@ -7,7 +7,7 @@ const $ = q => document.querySelector(q);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const pc = (x, d = x > 0 && x < .00995 ? 2 : 1) => x == null ? "n/a" : (100 * x).toFixed(d);      // small scores need a second decimal
 const num = n => n == null ? "?" : Number(n).toLocaleString("en-US");
-import { data } from "./evidence.mjs";
+const data = await fetch("data.json").then(r => r.json());
 import { editUnits, indicators, proposals } from "./calculator.mjs";
 const { reference: ref, constants: con, studies } = data;
 const byId = Object.fromEntries(studies.map(s => [s.id, s])), mine = [], everyone = () => [...mine, ...studies], sys = Object.fromEntries(ref.systems.map(s => [s.id, s]));

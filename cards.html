@@ -8,9 +8,12 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar"><a class="mark" href="./" aria-label="AniBench home"><svg viewBox="0 -12 4648 703" aria-hidden="true"><path d="M464 517H195L140 679H-5L252 0H412L662 679H517ZM428 407 331 112 232 407ZM1343 0V679H1212L867 202V679H736V0H867L1212 476V0ZM1622 679H1485V0H1622ZM2328 483Q2328 571 2267 625Q2206 679 2087 679H1765V0H2068Q2183 0 2240.5 48Q2298 96 2298 180Q2298 231 2270.5 268.5Q2243 306 2189 322Q2262 339 2295 379Q2328 419 2328 483ZM1902 106V280H2056Q2106 280 2133.5 256Q2161 232 2161 192Q2161 150 2132 128Q2103 106 2050 106ZM2190 477Q2190 385 2070 385H1902V573H2069Q2190 573 2190 477ZM2901 420 2900 458H2526Q2533 526 2566.5 558.5Q2600 591 2655 591Q2734 591 2759 528H2890Q2872 600 2810.5 645.5Q2749 691 2654 691Q2573 691 2514.5 657.5Q2456 624 2425 563.5Q2394 503 2394 424Q2394 343 2426.5 281Q2459 219 2517 184.5Q2575 150 2650 150Q2728 150 2784.5 183.5Q2841 217 2871 278Q2901 339 2901 420ZM2767 372Q2762 314 2731.5 282Q2701 250 2651 250Q2602 250 2570 281Q2538 312 2528 372ZM3460 353V679H3328V383Q3328 321 3301 290.5Q3274 260 3227 260Q3179 260 3149.5 292Q3120 324 3120 383V679H2988V162H3107V235Q3158 150 3270 150Q3355 150 3407.5 201.5Q3460 253 3460 353ZM3541 420Q3541 338 3574 276.5Q3607 215 3665.5 182.5Q3724 150 3799 150Q3905 150 3966.5 202.5Q4028 255 4041 344H3907Q3889 257 3798 257Q3741 257 3708 300Q3675 343 3675 419Q3675 496 3708 540Q3741 584 3799 584Q3845 584 3871 562.5Q3897 541 3907 497H4040Q4027 586 3964.5 638.5Q3902 691 3799 691Q3724 691 3665.5 658Q3607 625 3574 564Q3541 503 3541 420ZM4602 354V679H4470V380Q4470 322 4441.5 291.5Q4413 261 4368 261Q4321 261 4291.5 293Q4262 325 4262 382V679H4130V-41H4262V231Q4285 192 4322 171Q4359 150 4409 150Q4495 150 4548.5 203.5Q4602 257 4602 354Z"/></svg></a><nav aria-label="Pages"><a href="why.html">Overview</a><a href="method.html">Method</a><a href="explore.html">Studies</a><a href="explore.html#plan">Calculator</a><a href="paper.html">Paper</a><a href="https://github.com/anibiome/anibench-open">GitHub</a></nav></header>
-<main class="article">
+<main id="main" class="article">
 <h1 id="study-cards">Study cards</h1>
+<div id="catalogue"></div>
+<script type="module" src="catalogue.mjs"></script>
 <p>A card says what a study measured, in whom, when, and who got which treatment. The score uses nothing else.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;my-trial&quot;</span><span class="fu">,</span></span>
@@ -40,7 +43,7 @@
 <tbody>
 <tr>
 <td><code>status</code></td>
-<td><code>completed</code>, <code>ongoing</code>, <code>planned</code> or <code>hypothetical</code>. A running study whose assays are only known from its protocol is <code>planned</code> until it reports them</td>
+<td><code>completed</code>, <code>ongoing</code>, <code>planned</code>, <code>hypothetical</code> or <code>draft</code>. A running study whose assays are only known from its protocol is <code>planned</code> until it reports them</td>
 </tr>
 <tr>
 <td><code>system</code></td>
@@ -60,7 +63,7 @@
 </tr>
 <tr>
 <td><code>eigenvalues</code></td>
-<td>Optional nonnegative spectrum of the deduplicated correlation matrix. Takes priority over counts. Supply its provenance in <code>source</code></td>
+<td>Optional nonnegative spectrum of the deduplicated correlation matrix. Capped at the distinct output count and reference capacity. Supply its provenance in <code>source</code></td>
 </tr>
 <tr>
 <td><code>linked</code></td>
@@ -72,7 +75,7 @@
 </tr>
 <tr>
 <td><code>days</code></td>
-<td>days from the start of treatment, or a repeating schedule. Day 0 and earlier count as before treatment. Samples on one day are one visit. Put a late scan on its real day: two assays more than a year apart are not read together. A crossover needs a sample in every period</td>
+<td>days from the start of treatment, or a repeating schedule. Day 0 and earlier count as before treatment. Positive days round up and negative days down for collection counts. Elapsed horizons and co-sampling use exact times. Supply at most 100,001 visits. Put a late scan on its real day: two assays more than a year apart are not read together. A crossover needs a sample in every period</td>
 </tr>
 <tr>
 <td><code>cohort</code></td>
@@ -142,7 +145,14 @@
 </table></div>
 <p>If the paper reports the assay but not how many people have it, add <code>n_source</code>: <code>team</code> or <code>estimate</code>. If one assay was read in a different paper from the rest of the card, add <code>source</code> with its link. Neither field changes a score.</p>
 <h2 id="from-a-spreadsheet">From a spreadsheet</h2>
-<p>The website can search every trial on ClinicalTrials.gov and write a first draft of its card. It also reads a CSV table with one assay per line. The columns are <code>system</code>, <code>assay</code>, <code>features</code>, <code>people</code> and <code>days</code>. Days look like <code>0 28 56</code>, <code>daily 56</code> or <code>weekly 12</code>. A <a href="template.csv">template</a> is included. Files you open stay in your browser.</p>
+<p>Open the <a href="template.csv">CSV template</a> in the <a href="explore.html#plan">calculator</a>. The required columns are <code>system</code>, <code>features</code> and <code>people</code>. With no treatment arms the largest assay count sets enrollment. Use JSON if enrollment differs. Files stay in your browser.</p>
+<ul>
+<li>Optional <code>assay</code> names the panel. <code>days</code> defaults to 0. Use <code>0 28 56</code>, <code>daily 56</code> or <code>weekly 84</code>. Durations are days, including baseline and any visit at the endpoint.</li>
+<li>Optional <code>cohort</code>, <code>kind</code> and <code>linked</code> follow the card rules. Separate <code>analytes</code> with pipes and <code>eigenvalues</code> with spaces.</li>
+<li>For parallel groups include <strong>all four</strong> columns <code>arm</code>, <code>arm_n</code>, <code>gives</code> and <code>randomised</code>. Write one row per arm and assay. Repeat the arm label, size and treatments consistently. Separate active treatments with pipes. Leave <code>gives</code> empty for control. Use true or false for flags.</li>
+<li>The importer counts each arm once and combines identical panels across arms when the same fraction was measured. Use JSON for more complex designs. Separate arm-specific panels are scored separately.</li>
+<li>Use comma, semicolon or tab delimiters. Quote fields containing the delimiter. Double a quote inside a quoted field.</li>
+</ul>
 <h2 id="conventions">Conventions</h2>
 <ul>
 <li>One card holds one whole study, with the people of each assay on its own line. A paper on a part of a trial adds lines to the card of that trial.</li>

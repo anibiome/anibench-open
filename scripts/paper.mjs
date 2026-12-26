@@ -198,8 +198,9 @@ if (pandoc) {
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar">${mark}${nav}</header>
-<main class="article">
+<main class="article" id="main">
 ${body}</main>
 ${foot}
 </body>

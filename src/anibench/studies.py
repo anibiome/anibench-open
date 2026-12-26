@@ -48,14 +48,17 @@ def standard(s: dict) -> bool:
 
 def check(s: dict) -> list[str]:
     """Problems with a card, in plain words. An empty list means it can be scored."""
+    if not isinstance(s, dict):
+        return ["this is not a study card"]
     out = [f"missing '{k}'" for k in ("id", "name", "status", "n", "layers") if s.get(k) is None]
     if out:
         return out
     systems = {x["id"] for x in reference()["systems"]}
     good = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+    if not isinstance(s["layers"], list):
+        return ["'layers' must be a list"]
     if not good(s["n"]) or s["n"] < 0:
-        out.append("'n' must be a number of people")
-        return out
+        return ["'n' must be a number of people"]
     if s["status"] not in STATUS:
         out.append(f"status must be one of {', '.join(STATUS)}")
     if s["status"] in ("completed", "ongoing") and not str(s.get("url", "")).startswith("https://"):
@@ -68,6 +71,9 @@ def check(s: dict) -> list[str]:
         if s.get("publication") not in PUBLICATION:
             out.append(f"publication must be one of {', '.join(PUBLICATION)}")
     for i, x in enumerate(s["layers"], 1):
+        if not isinstance(x, dict):
+            out.append(f"layer {i}: each layer must be an object")
+            continue
         at = f"layer {i} ({x.get('assay', '?')})"
         if x.get("system") not in systems:
             out.append(f"{at}: unknown system {x.get('system')!r}")
@@ -94,17 +100,29 @@ def check(s: dict) -> list[str]:
             out.append(f"{at}: evidence must be one of {', '.join(EVIDENCE)}")
         if x.get("n_source", "team") not in N_SOURCE:
             out.append(f"{at}: n_source must be one of {', '.join(N_SOURCE)}")
-    arms = s.get("design", {}).get("arms", [])
+    design = s.get("design")
+    if design is not None and not isinstance(design, dict):
+        out.append("'design' must be an object")
+        return out
+    arms = (design or {}).get("arms", [])
+    if not isinstance(arms, list):
+        out.append("'arms' must be a list")
+        return out
     for i, x in enumerate(s["layers"], 1):
-        if "arms" in x and not (isinstance(x["arms"], list) and x["arms"] and all(type(a) is int and 1 <= a <= len(arms) for a in x["arms"]) and len(set(x["arms"])) == len(x["arms"]) and not s["design"].get("crossover")):
+        if not isinstance(x, dict):
+            continue
+        arm_ns = [a.get("n") if isinstance(a, dict) else None for a in arms]
+        if "arms" in x and not (isinstance(x["arms"], list) and x["arms"] and all(type(a) is int and 1 <= a <= len(arms) for a in x["arms"]) and len(set(x["arms"])) == len(x["arms"]) and not (design or {}).get("crossover")):
             out.append(f"layer {i} ({x.get('assay', '?')}): 'arms' lists the arms that had this assay, counted from 1, each once. Not for a crossover")
-        elif "arms" in x and good(x.get("n", s["n"])) and all(good(arms[a - 1].get("n")) for a in x["arms"]) and x.get("n", s["n"]) > sum(arms[a - 1]["n"] for a in x["arms"]) * 1.02:
+        elif "arms" in x and good(x.get("n", s["n"])) and all(good(arm_ns[a - 1]) for a in x["arms"]) and x.get("n", s["n"]) > sum(arm_ns[a - 1] for a in x["arms"]) * 1.02:
             out.append(f"layer {i} ({x.get('assay', '?')}): more people had the assay than there are in its arms")
-    inert = sorted({g for a in arms for g in a.get("gives", []) if INERT.search(g)})
+    inert = sorted({g for a in arms if isinstance(a, dict) for g in (a.get("gives") or []) if isinstance(g, str) and INERT.search(g)})
     if inert:
         out.append(f"{', '.join(inert)}: leave 'gives' empty for people who got no active treatment")
-    if arms and not all(good(a.get("n")) and a["n"] >= 0 for a in arms):
+    if arms and not all(isinstance(a, dict) and good(a.get("n")) and a["n"] >= 0 for a in arms):
         out.append("every arm needs a number of people")
-    elif arms and not s["design"].get("crossover") and sum(a["n"] for a in arms) > s["n"] * 1.02:
+    elif arms and not all(isinstance(a, dict) and isinstance(a.get("gives"), list) and all(isinstance(g, str) for g in a["gives"]) for a in arms):
+        out.append("every arm needs 'gives', a list of names")
+    elif arms and not (design or {}).get("crossover") and sum(a["n"] for a in arms) > s["n"] * 1.02:
         out.append("the arms add up to more people than the study")
     return out

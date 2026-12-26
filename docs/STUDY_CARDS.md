@@ -59,7 +59,7 @@ If the paper reports the assay but not how many people have it, add `n_source`: 
 
 ## From a spreadsheet
 
-The website can search every trial on ClinicalTrials.gov and write a first draft of its card. It also reads a CSV table with one assay per line. The columns are `system`, `assay`, `features`, `people` and `days`. Days look like `0 28 56`, `daily 56` or `weekly 12`. A [template](../site/template.csv) is included. Files you open stay in your browser.
+The website can search every trial on ClinicalTrials.gov and write a first draft of its card. It also reads a CSV table with one assay per line. The columns are `system`, `assay`, `features`, `people` and `days`. `system` may be an id or the printed name; quote a name that contains a comma. Days look like `0 28 56`, `daily 56` or `weekly 84`. The number after `daily` or `weekly` is a span in days, so `weekly 84` is twelve weekly visits. A [template](../site/template.csv) is included. Files you open stay in your browser.
 
 ## Conventions
 

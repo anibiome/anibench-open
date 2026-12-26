@@ -127,7 +127,11 @@ def test_no_study_is_named_in_the_code():
 
 BAD = [{}, {"id": "a", "name": "A", "status": "draft", "n": 5, "layers": [{"system": "blood", "features": 0, "n": 9, "days": [], "evidence": "x", "n_source": "x"}]},
        {"id": "a", "name": "A", "status": "completed", "n": 5, "layers": [], "design": {"arms": [{"n": 4, "gives": []}, {"n": 4, "gives": []}]}},
-       {"id": "a", "name": "A", "status": "done", "n": 5, "layers": [{"system": "clinical", "features": 3, "days": {"every": 0, "for": 3}}]}]
+       {"id": "a", "name": "A", "status": "done", "n": 5, "layers": [{"system": "clinical", "features": 3, "days": {"every": 0, "for": 3}}]},
+       ["not", "a", "card"], {"id": "a", "name": "A", "status": "draft", "n": 5, "layers": "nope"},
+       {"id": "a", "name": "A", "status": "draft", "n": 5, "layers": [None]},
+       {"id": "a", "name": "A", "status": "draft", "n": 5, "layers": [], "design": "x"},
+       {"id": "a", "name": "A", "status": "draft", "n": 5, "layers": [], "design": {"arms": [{"n": 4}]}}]
 CSV = "system;assay;features;people;days\nproteome;\"Olink; wide\";2 900;110;0 56\ndaily;Watch;20;95;daily 56\n"
 
 
@@ -140,6 +144,7 @@ def test_the_website_checks_and_ranks_cards_like_python():
     js = json.loads(run.stdout)
     assert js["good"] == [[[], standard(s)] for s in studies()]
     assert js["bad"] == [len(check(s)) for s in BAD]
+    assert all(check(s) for s in BAD)
     assert js["csv"]["n"] == 110 and check(js["csv"]) == []
     assert [(x["system"], x["assay"], x["features"], x["days"]) for x in js["csv"]["layers"]] == [
         ("proteome", "Olink; wide", 2900, [0, 56]), ("daily", "Watch", 20, {"every": 1, "for": 56, "from": 0})]
@@ -274,6 +279,67 @@ def test_plans_have_a_public_source_and_the_made_up_trial_says_so():
             assert s["url"].startswith("https://"), s["id"]
         if s.get("group") == "example":
             assert s["status"] == "hypothetical" and "hypothetical" in s["name"] and "does not exist" in s["notes"]
+
+
+def test_published_coherence_formula_matches_the_engine():
+    """Paper, method and home page must quote the same coherence product as geometry.py."""
+    formula = "min(1, λ₂(m − 1)/m)"
+    for path in ("docs/METHOD.md", "paper/paper.template.md", "paper/paper.md", "site/method.html", "site/paper.html", "site/index.html"):
+        text = (ROOT / path).read_text()
+        assert formula in text, path
+        assert "B × λ₂ × (m − 1)/m" not in text and "λ₂ × (m − 1)/m × B" not in text, path
+
+
+def test_malformed_cards_are_rejected_without_crashing():
+    cards = [None, [], "x", {"id": "a", "name": "A", "status": "draft", "n": 5, "layers": "nope"},
+             {"id": "a", "name": "A", "status": "draft", "n": 5, "layers": [None]},
+             {"id": "a", "name": "A", "status": "draft", "n": 5, "layers": [], "design": []},
+             {"id": "a", "name": "A", "status": "draft", "n": 5, "layers": [], "design": {"arms": [None]}}]
+    for card in cards:
+        problems = check(card)
+        assert problems, card
+
+
+def test_cli_validate_rejects_unreadable_json(tmp_path):
+    from anibench.cli import main
+    bad = tmp_path / "bad.json"
+    bad.write_text("{")
+    assert main(["validate", str(bad)]) == 1
+    card = tmp_path / "list.json"
+    card.write_text("[]")
+    assert main(["validate", str(card)]) == 1
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node")
+def test_csv_upload_rejects_broken_tables_and_reads_quoted_names():
+    cases = {
+        "empty": "",
+        "header": "system,features,people,days\n",
+        "text_days": "system,features,people,days\nclinical,40,20,soon\n",
+        "missing_people": "system,features,people,days\nclinical,40,,0\n",
+        "unquoted_comma_name": "system,features,people,days\nFace, voice and appearance,10,10,0\n",
+    }
+    good = 'system,assay,features,people,days\n"Face, voice and appearance",Face scan,12,30,"0 28"\nclinical,Blood,40,30,weekly 84\n'
+    code = """import {fromCsv, check} from "%s/site/studies.mjs";
+    let t=""; for await (const c of process.stdin) t+=c; const {cases, good, ref}=JSON.parse(t);
+    const bad = Object.fromEntries(Object.entries(cases).map(([k,v]) => { try { fromCsv(v, ref); return [k, null]; } catch (e) { return [k, e.message]; } }));
+    const card = fromCsv(good, ref);
+    console.log(JSON.stringify({bad, card, problems: check(card, ref)}));
+    """ % ROOT
+    run = subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True, check=True,
+                         input=json.dumps({"cases": cases, "good": good, "ref": reference()}))
+    js = json.loads(run.stdout)
+    assert all(js["bad"].values())
+    assert js["problems"] == []
+    assert js["card"]["layers"][0]["system"] == "appearance" and js["card"]["layers"][0]["days"] == [0, 28]
+    assert js["card"]["layers"][1]["days"] == {"every": 7, "for": 84, "from": 0}
+
+
+def test_article_pages_have_a_skip_link():
+    for page in (ROOT / "site").glob("*.html"):
+        text = page.read_text()
+        if 'class="article"' in text:
+            assert 'href="#main"' in text and 'id="main"' in text, page.name
 
 
 @pytest.mark.parametrize("pdf", sorted((ROOT / "site").glob("*.pdf")), ids=lambda f: f.name)

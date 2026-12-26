@@ -65,7 +65,11 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(draft(json.load(f)), indent=1))
         print("Draft only. Check every line against the protocol.", file=sys.stderr)
         return 0
-    study = load(a.study)
+    try:
+        study = load(a.study)
+    except json.JSONDecodeError:
+        print(f"{Path(a.study).name}: not valid\n  this is not a readable JSON file", file=sys.stderr)
+        return 1
     problems = check(study)
     if problems:
         print(f"{Path(a.study).name}: " + "\n  ".join(["not valid", *problems]), file=sys.stderr)

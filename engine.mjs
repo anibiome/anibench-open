@@ -1,5 +1,7 @@
-// The AniBench study engine in JavaScript (v3.4). Same formulas as src/anibench/engine.py;
+// The AniBench study engine in JavaScript (v4.0). Same formulas as src/anibench/engine.py;
 // tests/test_parity.py checks that both give the same numbers.
+import { calendar, capacity, dimensions, elapsed, geometry } from "./geometry.mjs";
+export { effectiveDimension, fiedler, weakestBridge } from "./geometry.mjs";
 export const OBSERVE = ["within", "between", "change"], INTERVENE = ["response", "together", "personal"];
 const CONTRASTS = ["first", "second", "interaction", "policy"], PERSONAL = "*personal plan*";
 const DOSE = /\s*@.*$|\s+\d[\d.,]*\s*(mcg|µg|ug|mg|g|kg|iu|ml|units?)\b.*$/i, REPEATS = [1, 3, 6, 10];
@@ -52,7 +54,7 @@ const shared = (seen, people, spread) => people ? seen / (1 + spread * spread * 
 function kth(xs, k, people) {
   if (xs[0].fixed) return k === 1 ? Math.max(...xs.map(x => x.q * x.n / people)) : 0;
   const best = new Map();
-  for (const x of xs) for (const d of wholeDays(x.days)) best.set(d, Math.max(best.get(d) ?? 0, x.q * x.n / people));
+  for (const x of xs) if (k === 1 || x.quality) for (const d of wholeDays(x.days)) best.set(d, Math.max(best.get(d) ?? 0, x.q * x.n / people));
   return [...best.values()].sort((a, b) => b - a)[k - 1] ?? 0;
 }
 export function steps(days, low, high) {
@@ -176,7 +178,7 @@ const average = xs => {
   return Object.fromEntries(Object.keys(x).map(k => [k, average(xs.map(y => y[k]))]));
 };
 
-export const systemWeight = s => Math.log2(s.reference_features);
+export const systemWeight = s => capacity(s);
 const pairWeightSum = list => { let t = 0; for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) t += systemWeight(list[i]) * systemWeight(list[j]); return t; };
 
 // How many questions each family holds: one for each system, or one for each pair of systems. Every question counts the same.
@@ -188,34 +190,53 @@ const perQuestion = (families, bench, ref) => { const count = questions(ref); re
 
 // level null: the average over all four effect sizes. Levels 1 to 4: one size.
 export function score(study, ref, constants, level = null) {
-  if (level === null) return average(ref.levels.map(l => score(study, ref, constants, l.id)));
+  if ((study.organism ?? "human") !== "human") study = { n: 0, layers: [] };
+  const { systems } = ref;
+  const people = study.n, rows = {}, pick = (t, id) => t[id] ?? t.default;
+  const nested = constants.overlap ?? 1, group = study.design;
+  const sharedN = (a, b, n) => n ? (a * b / n) + nested * (Math.min(a, b) - a * b / n) : 0;
+  for (const layer of study.layers ?? []) {
+    const s = systems.find(x => x.id === layer.system), dim = dimensions(s, layer, pick(constants.panel, s.id), knownShare);
+    const q = dim / capacity(s), icc = s.changes ? pick(constants.stability, s.id) : 1;
+    const n = Math.min(people, layer.n ?? people), days = visitDays(layer), { reversals, quality } = calendar(layer);
+    if (n > 0 && dim > 0 && days.length) (rows[s.id] ??= []).push({ q, dim, n, days, icc, quality, reversals,
+      rel: reliability(icc, 1 + (wholeDays(days).length - 1) * quality), fixed: !s.changes, cohort: layer.cohort ?? "", arms: layer.arms });
+  }
+  const have = systems.filter(s => rows[s.id]).map(s => ({ id: s.id, w: systemWeight(s), changes: s.changes, responds: s.responds ?? s.changes, rows: rows[s.id] }));
+  const links = {};
+  have.forEach((s, i) => have.slice(i + 1).forEach(t => {
+    const both = links[s.id + "~" + t.id] = [];
+    for (const a of s.rows) for (const b of t.rows) {
+      const quality = Math.min(a.quality, b.quality);
+      if (a.cohort !== b.cohort || !quality) continue;
+      const fixed = a.fixed || b.fixed, kw = syncWeight(a.days, b.days, fixed);
+      let n = sharedN(a.n, b.n, people);
+      if (group && (a.arms || b.arms)) {
+        const [left, right] = [a, b].map(x => measured(group, x.arms, x.n, people));
+        n = Math.min(n, left.reduce((sum, p, j) => sum + sharedN(p, right[j], group.arms[j].n), 0));
+      }
+      if (kw && n) both.push({ a, b, n, q: a.q * b.q, kw, quality, time: fixed ? 0 : quality * elapsed(pairedDays(a.days, b.days, .5)) });
+    }
+  }));
+  const at = k => scoreLevel(study, ref, constants, k, have, links, sharedN);
+  return { ...(level === null ? average(ref.levels.map(l => at(l.id))) : at(level)), ...geometry(have, links, people) };
+}
+
+function scoreLevel(study, ref, constants, level, have, links, sharedN) {
   const shrink = 2 ** (level - 1), tau = {};
   for (const k in constants) if (k.startsWith("tau_")) tau[k.slice(4)] = (constants[k].value ?? constants[k]) / shrink;
   const spread = tau.personal * shrink, linkSpread = tau.between * shrink, systems = ref.systems;
   const zero = ids => Object.fromEntries(ids.map(i => [i, 0]));
   const out = { observe: 0, intervene: null, whole: 0, families: zero([...OBSERVE, ...INTERVENE]), systems: zero(systems.map(s => s.id)),
     contrasts: {}, lags: zero(ref.lags.map(g => g.id)), person_depth: 0, depth_repeats: zero(REPEATS), cells: {} };
-  if ((study.organism ?? "human") !== "human") return out;
-
-  const people = study.n, rows = {}, pick = (t, id) => t[id] ?? t.default, top = xs => xs.reduce((m, x) => Math.max(m, x), 0);
-  for (const layer of study.layers ?? []) {          // each question is answered by the best assay for it, so a
-    const s = systems.find(x => x.id === layer.system);    // repeated assay adds nothing and an extra one never hurts
-    const q = knownShare(layer.features, s.reference_features, pick(constants.panel, s.id)), icc = s.changes ? pick(constants.stability, s.id) : 1;
-    const n = Math.min(people, layer.n ?? people), days = visitDays(layer);
-    if (n > 0) (rows[s.id] ??= []).push({ q, n, days, icc, rel: reliability(icc, wholeDays(days).length), fixed: !s.changes, worth: q * credit(n, tau.within), cohort: layer.cohort ?? "", arms: layer.arms });
-  }
-  const have = systems.filter(s => rows[s.id]).map(s => ({ id: s.id, w: systemWeight(s), changes: s.changes, responds: s.responds ?? s.changes, rows: rows[s.id] }));
-  for (const s of have) out.systems[s.id] = s.rows.reduce((o, x) => x.worth > o.worth || (x.worth === o.worth && x.days.length > o.days.length) ? x : o).q;
+  const people = study.n, top = xs => xs.reduce((m, x) => Math.max(m, x), 0);
+  const worth = x => x.q * credit(x.n, tau.within);
+  for (const s of have) out.systems[s.id] = s.rows.reduce((o, x) => worth(x) > worth(o) || (worth(x) === worth(o) && x.days.length > o.days.length) ? x : o).q;
   const wAll = systems.reduce((t, s) => t + systemWeight(s), 0), wPairs = pairWeightSum(systems), wMovingPairs = pairWeightSum(systems.filter(s => s.changes));
   const families = zero([...OBSERVE, ...INTERVENE]), episodes = study.episodes ?? [];
   for (const s of have) { const v = top(s.rows.map(x => x.q * credit(spare(x.n) * x.rel, tau.within))); out.cells[s.id] = v; families.within += s.w * v / wAll; }
   have.forEach((s, i) => have.slice(i + 1).forEach(t => {
-    const pw = s.w * t.w, both = [];
-    for (const a of s.rows) for (const b of t.rows) {
-      if (a.cohort !== b.cohort) continue;
-      const kw = syncWeight(a.days, b.days, a.fixed || b.fixed);
-      if (kw > 0) both.push({ a, b, n: Math.min(a.n, b.n), q: a.q * b.q, kw });
-    }
+    const pw = s.w * t.w, both = links[s.id + "~" + t.id];
     if (!both.length) return;
     const cell = { between: top(both.map(({ a, b, n, q, kw }) => q * credit(spare(n) * a.rel * b.rel * kw * kw, tau.between))), change: 0 };
     families.between += pw * cell.between / wPairs;
@@ -223,7 +244,7 @@ export function score(study, ref, constants, level = null) {
       const tol = Math.min(30, Math.max(0.5, 0.25 * g.from));
       let extra = 0;
       for (const e of episodes) if (e.systems.includes(s.id) && e.systems.includes(t.id)) extra += e.n * steps([...e.days].sort((x, y) => x - y), g.from, g.to);
-      const v = top(both.map(({ a, b, n, q }) => q * credit(spare(shared(n * steps(pairedDays(a.days, b.days, tol), g.from, g.to) + extra, n, linkSpread)), tau.change)));
+      const v = top(both.map(({ a, b, n, q, quality }) => q * credit(spare(shared((n * steps(pairedDays(a.days, b.days, tol), g.from, g.to) + extra) * quality, n, linkSpread)), tau.change)));
       out.lags[g.id] += pw * v / wMovingPairs; cell.change += v / ref.lags.length;
     }
     out.cells[s.id + "~" + t.id] = cell;
@@ -237,7 +258,8 @@ export function score(study, ref, constants, level = null) {
   if (trial) for (const h of HORIZONS) {
     const live = have.filter(s => s.responds).map(s => ({ w: s.w, rows: s.rows.map(x => {
       const [before, after] = samples(x.days, swap ? design.arms.length : 1, h);
-      const v = precision(x.icc, before, after, swap);
+      if (!x.quality) return null;
+      const v = precision(x.icc, before, after, swap) / x.quality;
       if (!(v < Infinity)) return null;
       const postDays = x.days.filter(d => d >= h);
       const own = spread ** 2 / (spread ** 2 + v), own11 = spread ** 2 / (spread ** 2 + precision(x.icc, 1, 1, false));
@@ -256,7 +278,7 @@ export function score(study, ref, constants, level = null) {
           if (x.cohort !== y.cohort) continue;
           const kw = syncWeight(x.postDays, y.postDays, false);
           if (kw <= 0) continue;
-          const both = x.people.map((n, k) => Math.min(n, y.people[k])), relXY = x.ownRel * y.ownRel * kw * kw;
+          const both = x.people.map((n, k) => sharedN(n, y.people[k], design.arms[k].n)), relXY = x.ownRel * y.ownRel * kw * kw;
           const g = designCredit(armModel(design, both), tau.together, 1 / relXY, true, driftMult);
           for (const c of CONTRASTS) topT[c] = Math.max(topT[c], x.q * y.q * g[c]);
         }

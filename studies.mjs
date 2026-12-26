@@ -23,12 +23,17 @@ export function check(s, ref) {
     if (!PUBLICATION.includes(s.publication)) out.push(`publication must be one of ${PUBLICATION.join(", ")}`);
   }
   s.layers.forEach((x, i) => {
-    const at = `layer ${i + 1} (${x.assay ?? "?"})`, n = x.n ?? s.n, d = x.days ?? [0];
+    const at = `layer ${i + 1} (${x.assay ?? "?"})`, n = x.n ?? s.n, d = "days" in x ? x.days : [0];
     if (!systems.has(x.system)) out.push(`${at}: unknown system '${x.system}'`);
     if (!good(x.features) || x.features <= 0) out.push(`${at}: 'features' must be above 0`);
     if (!good(n) || n < 0 || n > s.n) out.push(`${at}: 'n' must lie between 0 and the study's ${s.n}`);
+    if ("eigenvalues" in x && !(Array.isArray(x.eigenvalues) && x.eigenvalues.length && x.eigenvalues.every(v => good(v) && v >= 0)))
+      out.push(`${at}: eigenvalues must be a non-empty list of non-negative numbers`);
+    if ("analytes" in x && !(Array.isArray(x.analytes) && x.analytes.length && x.analytes.every(v => typeof v === "string" && v.trim())))
+      out.push(`${at}: analytes must be a non-empty list of identifiers`);
+    if ("linked" in x && typeof x.linked !== "boolean") out.push(`${at}: linked must be true or false`);
     if (Array.isArray(d) ? !(d.length && d.every(good)) : !d || typeof d !== "object") out.push(`${at}: 'days' must be a list of numbers`);
-    else if (!Array.isArray(d) && !(good(d.every) && d.every > 0 && good(d.for) && d.for >= 0)) out.push(`${at}: a repeating schedule needs 'every' and 'for'`);
+    else if (!Array.isArray(d) && !(good(d.every) && d.every > 0 && good(d.for) && d.for >= 0 && good(d.from ?? 0))) out.push(`${at}: a repeating schedule needs 'every' and 'for'`);
     if (!EVIDENCE.includes(x.evidence ?? "estimate")) out.push(`${at}: evidence must be one of ${EVIDENCE.join(", ")}`);
     if (!N_SOURCE.includes(x.n_source ?? "team")) out.push(`${at}: n_source must be one of ${N_SOURCE.join(", ")}`);
   });

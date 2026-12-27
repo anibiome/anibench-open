@@ -34,6 +34,7 @@ console.log(JSON.stringify({scores: cards.map(s=>[null,1,2,3,4].map(l=>score(s,r
 
 def close(a, b, at=""):
     if isinstance(a, dict):
+        assert a.keys()==b.keys(), at
         for k in a:
             close(a[k], b[k], f"{at}/{k}")
     elif isinstance(a, (list, tuple)):
@@ -41,7 +42,7 @@ def close(a, b, at=""):
         for i, (x, y) in enumerate(zip(a, b)):
             close(x, y, f"{at}/{i}")
     elif isinstance(a, (int, float)) and not isinstance(a, bool):
-        assert b == pytest.approx(a, abs=1e-12), at
+        assert b == pytest.approx(a, abs=1e-12, rel=0), at
     else:
         assert a == b, at
 
@@ -67,7 +68,8 @@ def test_registry_draft_reads_a_factorial_and_never_invents_people():
 
 
 def test_site_data_is_current():
-    subprocess.run([sys.executable, str(ROOT / "scripts/build.py"), "--check"], check=True, capture_output=True)
+    # Let pytest capture worker output directly so a pool worker cannot hold an extra pipe open.
+    subprocess.run([sys.executable, str(ROOT / "scripts/build.py"), "--check"], check=True)
 
 
 def registry(split=(180, 20), titles=("Drug", "Placebo"), n=200):
@@ -285,4 +287,60 @@ def test_pdfs_hold_no_path_of_the_computer_that_made_them(pdf):
             text += zlib.decompress(part)
         except zlib.error:
             pass
-    assert b"file://" not in text and b"/Users/" not in text
+    assert not re.search(rb"file://|/(?:users|home)/", text, re.I)
+
+
+def test_canonical_plan_and_blind_scoring_parity():
+    from anibench.canonical import canonicalize
+    from anibench.plan import plan, resources
+    from anibench.reasoning import arm_contrast, equilibrium, score_track
+    from anibench.tasks import ARM, CONTROLS
+    cards=[card("ch-linked"),card("vital")]
+    cards[0]["layers"][0].update(days=[2,92],assay="βsurvey",analytes=["Hb","Hgb"," ALT "])
+    options=dict(budget_usd=10000,max_hours=200,steps=2)
+    rows=[dict(person=str(i//2),y=i%2,confidence=.2*i,forecast=i/5,baselines={"control":.5}) for i in range(6)]
+    continuous=[dict(r,forecast=[0,r["forecast"],1],baselines={"control":[0,.5,1]}) for r in rows]
+    indices=[[0,1,2],[1,2,1],[2,2,2]]
+    visits=[dict(time=i,value=x) for i,x in enumerate([-3,2,0,0])]
+    arms=[dict(person=str(i),arm="active" if i>=2 else "control",y=i,forecast={"active":[0,2,3],"control":[0,1,3]},
+               baselines={k:{"active":[0,1,2],"control":[0,1,2]} for k in CONTROLS[ARM]}) for i in range(4)]
+    script="""
+    import {canonicalize} from "./site/canonical.mjs";
+    import {score} from "./site/engine.mjs";
+    import {plan,resources} from "./site/plan.mjs";
+    import {scoreTrack,equilibrium,armContrast} from "./site/reasoning.mjs";
+    import {links} from "./site/story.mjs";
+    let b="";for await(const chunk of process.stdin) b+=chunk;
+    const {cards,ref,con,options,rows,continuous,indices,visits,arms}=JSON.parse(b);
+    console.log(JSON.stringify([cards.map(c=>[canonicalize(c),score(c,ref,con),resources(c,con.assay_units),plan(c,ref,con,options)]),
+       scoreTrack(rows,"brier",["control"],113),scoreTrack(continuous,"mse",["control"],3,indices),
+       equilibrium([-1,1],visits),armContrast(arms,113),links({...cards[0],layers:cards[0].layers.map(x=>({...x,linked:false}))}).pairs]));
+    """
+    payload=dict(cards=cards,ref=reference(),con=constants(),options=options,rows=rows,continuous=continuous,indices=indices,visits=visits,arms=arms)
+    js=json.loads(subprocess.check_output(["node","--input-type=module","-e",script],cwd=ROOT,text=True,input=json.dumps(payload)))
+    expected=[[[canonicalize(c),score(c),resources(c),plan(c,**options)] for c in cards],
+              score_track(rows,"brier",["control"],113),score_track(continuous,"mse",["control"],3,indices),
+              equilibrium([-1,1],visits),arm_contrast(arms,113),0]
+    close(expected,js)
+
+
+def test_all_challenge_tracks_after_reveal():
+    from test_reasoning import exercise
+
+    from anibench.reasoning import freeze, grade, protocol
+    from anibench.tasks import FAMILIES, verify_lock
+
+    inputs,expected=[],[]
+    for family in FAMILIES:
+        tasks,answers,held=exercise(family)
+        lock=freeze(tasks,answers)
+        key=dict(commitment=lock["sha256"],rows=held)
+        inputs.append([verify_lock(lock),key,protocol(),53])
+        expected.append(grade(lock,key,53))
+    script="""
+    import {gradePrepared} from "./site/reasoning.mjs";
+    let b=""; for await(const chunk of process.stdin) b+=chunk;
+    console.log(JSON.stringify(JSON.parse(b).map(args=>gradePrepared(...args))));
+    """
+    result=subprocess.check_output(["node","--input-type=module","-e",script],text=True,input=json.dumps(inputs),cwd=ROOT)
+    close(expected,json.loads(result))

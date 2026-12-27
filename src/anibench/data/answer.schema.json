@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "time": {
+      "type": "number"
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "prediction": {
+      "type": "object",
+      "properties": {}
+    },
+    "abstain": {
+      "type": "boolean"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "alternative": {
+      "type": "string"
+    },
+    "falsifier": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "time",
+    "citations",
+    "prediction",
+    "abstain",
+    "confidence",
+    "alternative",
+    "falsifier"
+  ],
+  "additionalProperties": false
+}

@@ -106,7 +106,7 @@ const fill = t => t.replace("{{table.models}}", modelTable).replace("{{table.geo
 
 // ---------- figures (light only, so they print)
 const INK = "#12293b", SOFT = "#4b6170", LINE = "#d6e0e2", CELL = "#e4ebec", ACCENT = "#087d74", esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const svg = (w, h, title, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="${INK}"><title>AniBench 4.0 · ${title}</title><rect width="${w}" height="${h}" fill="#fff"/>${body}</svg>\n`;
+const svg = (w, h, title, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="${INK}"><title>AniBench 4.1 · ${title}</title><rect width="${w}" height="${h}" fill="#fff"/>${body}</svg>\n`;
 const text = (x, y, t, o = "") => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" ${o}>${esc(t)}</text>`;
 {
   const top = { between: 0, change: 0 }, scored = id => score(byId[id], ref, con), S = 17, L = 172;
@@ -207,7 +207,7 @@ if (pandoc) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AniBench 4.0 · ${title}</title>
+<title>AniBench 4.1 · ${title}</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>

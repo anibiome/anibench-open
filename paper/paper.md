@@ -1,12 +1,12 @@
-# AniBench 4.0. Measuring coverage and coordination in human studies
+# AniBench 4.1.0 · Measuring coverage and coordination in human studies
 
-Bruno Balen · ANI Biome · 26 December 2026 · Research draft, version 4.0.0 · Awaiting peer review
+Bruno Balen · ANI Biome · 26 December 2026 · Version 4.1.0
 
 ## Abstract
 
 A trial can sample thousands of correlated molecular features and still miss the temporal relationship between metabolism and physical function. AniBench quantifies this distinction with three complementary measurements. Effective width estimates non-redundant dimensions observed per participant. Depth measures repeat observations linked in elapsed time. A graph measures how well the sampling design connects the systems.
 
-Across 73 eligible catalogue studies, UK Biobank (9.5%) led the observational benchmark and DIRECT-PLUS (1.29%) led the intervention benchmark. The planner estimates marginal information per $1,000 and per participant-hour.
+Across 73 eligible catalogue studies, UK Biobank (10.1%) led the observational benchmark and DIRECT-PLUS (1.24%) led the intervention benchmark. The planner estimates marginal information per $1,000 and per participant-hour. In held-out iPOP participants, ridge regression reduced error for hidden clinical measurements by 19.7%. At the next visit, each marker’s own history beat whole-layer ridge in all six layers.
 
 ## Study design and the human-body world model
 
@@ -18,7 +18,7 @@ AniBench asks how well a design captures a whole person as a coupled, changing s
 
 For a standardized assay correlation matrix with nonnegative eigenvalues and positive trace, let pᵢ = λᵢ / Σλ. The participation ratio **d<sub>eff</sub> = (Σλ)² / Σλ² = 1 / Σpᵢ²** is bounded by spectral effective rank **exp(−Σpᵢ ln pᵢ)**. A rank-one assay has one effective dimension regardless of probe count. Our reference ceiling for a system with F variables and root-mean-square off-diagonal correlation ρ is **C = F / [1 + (F − 1)ρ²]**, since the trace is F and the squared Frobenius norm is F + F(F − 1)ρ². We use six layer-specific correlation estimates and a pooled estimate elsewhere.
 
-After merging replicates, count distinct analyte identifiers when available. Cap spectral dimensions at this count and C. A zero spectrum gives zero. Without a spectrum, take the smaller of the panel ratio under the assumed ρ and C times estimated coverage. The [method](../docs/METHOD.md) specifies the curves. Each reported questionnaire composite counts once. Expanding the VITAL frailty index to 36 items leaves its Intervene score at 0.99%, equal to the original 0.99%.
+After merging replicates, count distinct analyte identifiers when available. Cap spectral dimensions at this count and C. A zero spectrum gives zero. Without a spectrum, take the smaller of the panel ratio under the assumed ρ and C times estimated coverage. The [method](../docs/METHOD.md) specifies the curves. Each reported questionnaire composite counts once. Expanding the VITAL frailty index to 36 items leaves its Intervene score at 1.1%, equal to the original 1.1%.
 
 For each system take the maximum effective dimension across its assays after weighting by participant coverage. Their sum gives **W**. Sort and deduplicate timestamps after counting adjacent backward steps in input order. For each positive gap g in days use min(1, g, 365/g) transition equivalents. Multiply the sum by 1/(1 + reversals) for an ordered input schedule and zero it for unlinked visits. Let R sum the best coverage-weighted dimension times those transitions in each changing system. Then **D = 1 + R/W** and the **Width × Depth Per-Person Index = W × D**. An empty design scores zero. This dimension-weighted depth prevents a daily sensor from turning a one-time molecular panel into daily molecular observations.
 
@@ -32,7 +32,7 @@ Normalized connectivity alone is insensitive to uniform thinning. We therefore c
 
 For a normal prior of scale τ and normal noise of precision M, expected fractional variance reduction is **Mτ²/(1 + Mτ²)**. We approximate M from the design. Observe covers 241 questions about within-system organization, between-system associations and changes on six time scales. Intervene covers 119 questions about average response, joint response and individual response. Each system carries its reference capacity and each pair carries the product. Observed shares scale the credit. Families enter in proportion to their question counts.
 
-The intervention model distinguishes estimable treatment contrasts from shared background drift. It evaluates responses at or beyond 1, 28, 180 and 365 elapsed days. The typical within-system correlation is 0.3543, the between-system correlation 0.0764 and the correlation of changes 0.0287. We average four effect scales from the empirical scale through one eighth of it. Whole Human averages Observe and Intervene, using zero intervention contribution for observational designs. These quantities describe design potential. Treatment outcome never enters the calculation.
+The intervention model distinguishes estimable treatment contrasts from shared background drift. It evaluates responses at or beyond 1, 28, 180 and 365 elapsed days. The typical within-system correlation is 0.3801, the between-system correlation 0.0827 and the correlation of changes 0.0296. We average four effect scales from the empirical scale through one eighth of it. Whole Human averages Observe and Intervene, using zero intervention contribution for observational designs. These quantities describe design potential. Treatment outcome never enters the calculation.
 
 ### Resource allocation
 
@@ -47,21 +47,21 @@ The catalogue includes 73 ranked studies, 47 of them trials. Eligibility require
 
 | | Study | People | Score | 90% range | Place |
 |---|---|---:|---:|---:|---:|
-| 1 | UK Biobank | 502,655 | **9.5** | 9.1 to 10.7 | 1 |
-| 2 | HPP | 13,000 | **6.6** | 5.9 to 7.2 | 2 |
-| 3 | Rotterdam Study | 17,931 | **4.7** | 3.9 to 5.5 | 3 to 7 |
-| 4 | MESA | 6,814 | **4.6** | 4.2 to 5.0 | 3 to 5 |
-| 5 | Arivale | 6,223 | **4.5** | 3.8 to 4.7 | 4 to 8 |
+| 1 | UK Biobank | 502,655 | **10.1** | 9.8 to 11.3 | 1 |
+| 2 | HPP | 13,000 | **6.5** | 5.7 to 6.9 | 2 |
+| 3 | Rotterdam Study | 17,931 | **5.2** | 4.2 to 6.0 | 3 to 5 |
+| 4 | MESA | 6,814 | **5.2** | 4.6 to 5.6 | 3 to 4 |
+| 5 | Arivale | 6,223 | **4.7** | 3.8 to 4.9 | 4 to 9 |
 
 ### Intervene
 
 | | Study | People | Score | 90% range | Place |
 |---|---|---:|---:|---:|---:|
-| 1 | DIRECT-PLUS | 294 | **1.29** | 0.88 to 1.51 | 1 |
-| 2 | VITAL | 25,871 | **0.99** | 0.69 to 1.24 | 2 to 3 |
-| 3 | COSMOS | 21,442 | **0.89** | 0.65 to 1.06 | 2 to 3 |
-| 4 | DPP / DPPOS | 3,234 | **0.75** | 0.62 to 0.88 | 4 |
-| 5 | PREDIMED | 7,447 | **0.69** | 0.55 to 0.79 | 5 to 6 |
+| 1 | DIRECT-PLUS | 294 | **1.24** | 0.84 to 1.45 | 1 to 2 |
+| 2 | VITAL | 25,871 | **1.14** | 0.77 to 1.44 | 1 to 3 |
+| 3 | COSMOS | 21,442 | **0.99** | 0.73 to 1.18 | 2 to 3 |
+| 4 | PREDIMED | 7,447 | **0.84** | 0.67 to 0.96 | 4 to 5 |
+| 5 | DPP / DPPOS | 3,234 | **0.84** | 0.69 to 0.99 | 4 to 5 |
 
 Scores are percentage points. Ranges span the 5th to 95th percentiles of 400 sensitivity runs varying calibration, estimated inputs and overlap. Place refers to rank under those draws.
 
@@ -71,13 +71,13 @@ Scores are percentage points. Ranges span the 5th to 95th percentiles of 400 sen
 
 | | Study | People | Once | 3 times | 6 times | 10 times |
 |---|---|---:|---:|---:|---:|---:|
-| 1 | ELITE | 31 | **50.5** | 27 | 5 | 5 |
-| 2 | hPOP | 322 | **45.2** | 0 | 0 | 0 |
-| 3 | Pioneer 100 | 108 | **41.1** | 36 | 0 | 0 |
-| 4 | S3WP | 101 | **39.6** | 35 | 20 | 0 |
-| 5 | iPOP | 112 | **37.2** | 37 | 37 | 28 |
+| 1 | ELITE | 31 | **49.2** | 27 | 4 | 4 |
+| 2 | hPOP | 322 | **46.1** | 0 | 0 | 0 |
+| 3 | Pioneer 100 | 108 | **41.9** | 37 | 0 | 0 |
+| 4 | S3WP | 101 | **40.2** | 36 | 19 | 0 |
+| 5 | iPOP | 112 | **38.6** | 38 | 38 | 29 |
 
-Each column estimates repeat coverage from the kth highest daily coverage per system. It cannot verify individual retention. ELITE (50.5%) leads one-day coverage. iPOP (36.7%) leads at three days and iPOP (27.8%) at ten. More participants can improve population precision while leaving individual width unchanged.
+Each column estimates repeat coverage from the kth highest daily coverage per system. It cannot verify individual retention. ELITE (49.2%) leads one-day coverage. iPOP (38.1%) leads at three days and iPOP (29.4%) at ten. More participants can improve population precision while leaving individual width unchanged.
 
 ### Sampling geometry
 
@@ -85,25 +85,25 @@ These study cards lead on Observe, Intervene, one-day coverage or design W × D.
 
 | Study | W | D | W × D | λ₂ | Bridge | Coordinated W × D |
 |---|---:|---:|---:|---:|---:|---:|
-| UK Biobank | 52.41 | 1.08 | 56.44 | 0.861 | 0.000 | 0.00 |
-| DIRECT-PLUS | 44.15 | 2.75 | 121.31 | 1.033 | 0.163 | 18.74 |
-| ELITE | 89.01 | 7.78 | 692.11 | 1.040 | 0.484 | 323.46 |
-| iPOP | 65.46 | 27.49 | 1799.55 | 0.959 | 0.000 | 0.00 |
+| UK Biobank | 55.85 | 1.06 | 59.36 | 0.861 | 0.000 | 0.00 |
+| DIRECT-PLUS | 44.25 | 2.78 | 123.04 | 1.033 | 0.163 | 19.01 |
+| ELITE | 86.99 | 7.23 | 629.10 | 1.040 | 0.484 | 294.02 |
+| iPOP | 68.19 | 24.65 | 1681.18 | 0.959 | 0.000 | 0.00 |
 
 ![Question coverage in the two leading studies. The diagonal shows individual systems. Lower and upper triangles show between-person links and within-person changes on separate scales.](figures/map.svg)
 
 ### A trial-design comparison
 
-For each ranked trial we evaluated candidate changes under the stated cost and time assumptions. Adding a system ranked first in 47 of 47 designs. These rankings can change with local prices or collection times. For the Intervene leader the 5 sequential changes together added 1.6 percentage points, compared with 1.2 points summed in isolation.
+For each ranked trial we evaluated candidate changes under the stated cost and time assumptions. Adding a system ranked first in 47 of 47 designs. These rankings can change with local prices or collection times. For the Intervene leader the 5 sequential changes together added 1.4 percentage points, compared with 1.2 points summed in isolation.
 
 Leading intervention study · DIRECT-PLUS · marginal USD, participant-hours and gains in percentage points
 
 | Change | USD | Hours | Δ points | Δ / $1k | Δ / hr |
 |---|---:|---:|---:|---:|---:|
-| Add validated mood scales | 3,528 | 88.2 | 0.0474 | 0.0134 | 0.000538 |
-| Add glycan panel | 92,610 | 147.0 | 0.1222 | 0.00132 | 0.000831 |
-| Double the number of people | 1,662,679 | 2860.5 | 0.5405 | 0.000325 | 0.000189 |
-| Add phone scan of face, eye, tongue and voice | 484,218 | 10760.4 | 0.3715 | 0.000767 | 0.0000345 |
+| Add validated mood scales | 3,528 | 88.2 | 0.0488 | 0.0138 | 0.000553 |
+| Add glycan panel | 92,610 | 147.0 | 0.1081 | 0.00117 | 0.000735 |
+| Double the number of people | 1,662,679 | 2860.5 | 0.5307 | 0.000319 | 0.000186 |
+| Add phone scan of face, eye, tongue and voice | 484,218 | 10760.4 | 0.3223 | 0.000666 | 0.0000300 |
 
 ## What participant data show
 
@@ -111,20 +111,34 @@ The earlier [split-half analysis](../src/anibench/data/validation.json) compared
 
 5 iPOP designs held sample size, system count and panel size fixed while varying visits and linkage. Between-system recovery tracked the earlier between-system score (ρ = 1.00). The baseline was constant, so its rank correlation is undefined. The best linked design recovered 5.2 times the unlinked design’s between-system pattern. Both designs used seven visits. This is a within-dataset comparison.
 
-### Prediction in held-out people
+### Prediction in iPOP
 
-The [recorded iPOP tasks](../src/anibench/data/models.json) used five folds with whole participants held out. Hidden-layer ridge regression used the other five layers and compared against the training mean. Next-visit ridge regression used the whole layer’s latest values and running means. Its comparator used only the target feature’s own history. Gain is 100 × (1 − model squared error / baseline squared error), summed over observations before taking the ratio. Intervals resample people. Negative gain means higher error.
+For version 4.1.0 we recalculated the [calibration constants](../src/anibench/data/constants.json) from the pinned iPOP (Sailani 2020) and plasma-exchange (Fuentealba 2025) releases. The [iPOP models](../src/anibench/data/models.json) and panel curves used five outer and three inner person-disjoint folds. In each split we fitted feature filters and rank transforms on training participants alone. Inner folds selected ridge penalties within each outer training set. Only observed targets contributed to fitting, tuning, scoring and resampling.
+
+Hidden-layer ridge used the other five layers at the same visit and competed against the training mean. Next-visit ridge used the whole layer’s latest values and running means. Its comparator used only the target marker’s latest value and running mean. Gain equals 100 × (1 − summed model squared error / summed baseline squared error). Negative gains mean higher error. We resampled people 1,000 times for the 90% intervals.
 
 | Layer | Hidden, n | Gain (%) [90% interval] | Next, n | Gain (%) [90% interval] |
 |---|---:|---:|---:|---:|
-| Clinical physiology | 86 | 15.4 [13.0, 17.6] | 94 | -11.2 [-13.7, -8.6] |
-| Immune system | 86 | 4.2 [2.5, 6.0] | 90 | -27.2 [-34.4, -20.8] |
-| Microbiome | 86 | -0.6 [-1.6, 0.5] | 84 | -14.4 [-17.0, -12.0] |
-| Metabolites and lipids | 86 | 4.6 [3.5, 5.5] | 92 | -21.1 [-23.8, -17.8] |
-| Proteins | 86 | 2.0 [1.5, 2.5] | 91 | -8.5 [-9.6, -7.3] |
-| Gene expression | 86 | -1.9 [-2.4, -1.4] | 91 | -0.7 [-1.2, -0.3] |
+| Clinical physiology | 86 | 19.7 [16.9, 22.0] | 94 | -11.0 [-13.8, -8.2] |
+| Immune system | 86 | 4.6 [2.1, 6.9] | 90 | -26.4 [-33.2, -19.6] |
+| Microbiome | 86 | 0.2 [-0.4, 0.9] | 84 | -16.3 [-19.4, -13.5] |
+| Metabolites and lipids | 86 | 4.2 [2.6, 5.7] | 92 | -22.4 [-25.5, -18.3] |
+| Proteins | 86 | 2.2 [1.6, 2.8] | 91 | -8.5 [-9.7, -7.3] |
+| Gene expression | 86 | -0.4 [-0.6, -0.2] | 91 | -1.0 [-1.5, -0.6] |
 
-Four hidden layers had intervals above zero. The whole-layer model lost to the personal-history baseline on all six next-visit tasks. Sampling many systems together creates an opportunity to test a dynamical model. Predictive improvement remains an empirical question.
+Four hidden layers had intervals above zero. **Clinical gain was +19.7% [+16.9, +22.0]** across 18,018 measured targets from 569 visits. Assigning predictions to the wrong person gave −16.5% and permuting targets gave −0.2%. The microbiome interval included zero. For gene expression, the training mean won.
+
+**Personal history beat whole-layer ridge on all six next-visit tasks.** Every interval lay below zero. A marker’s running mean tracks the person’s usual level. Its latest value captures the current departure. With few independent trajectories, extra coefficients can add noise while a common penalty shrinks the marker’s own signal.
+
+A fixed linear sum within one layer cannot represent a response that reverses with the state of another system. Testing nonlinear cross-system coupling requires dated inputs, lagged interactions and controls that break person links or temporal order. Independent entrants must seal forecasts on the same people, evidence and budget before anyone reveals the outcomes. The gain over personal history is the test.
+
+## Intelligence Bench
+
+The design score and the accuracy of a biological answer address different questions. The second bench freezes forecasts before outcomes become available. Its five challenges cover return to a personal range with function and resource use assessed separately, lagged joint events and reversals, sparse observations at matched cost, randomized arm contrasts and consistency under equivalent questions. Only assigned outcomes are observed for individual participants.
+
+Each person has equal weight in squared error or Brier loss. We report interval score, coverage and selective risk. A pass requires a strictly positive lower 95% bound for loss reduction against every required comparator in 2,000 paired person resamples. Missing measurements leave a challenge unsupported.
+
+**Independent blind entry is open.** Tests verify the protocol contracts, task and answer schemas, forecast freeze and grading arithmetic. The iPOP results come from cross-validation on public data. No external entrant has submitted a pre-committed forecast against a sealed key of unseen longitudinal human outcomes.
 
 ## Interpretation and limitations
 
@@ -132,9 +146,9 @@ The reference correlations are borrowed where spectra are absent. Panels from di
 
 ## Interests and governance
 
-ANI BIOME PBC funds this work, runs ELITE and GEEF, produces AgeBiotics and a phone scan, and is an XPRIZE Healthspan finalist. Bruno Balen and Nika Pintar are named inventors on patent applications for multispectral measurement, the trial platform and AgeBiotics. Some ELITE coauthors and scientific advisers to ANI lead cohorts in the catalogue. No external endorsement is implied.
+ANI BIOME PBC funds this work, runs ELITE and GEEF, produces AgeBiotics and a phone scan, and is an XPRIZE Healthspan finalist. Bruno Balen and Nika Pintar are named inventors on patent applications for multispectral measurement, the trial platform and AgeBiotics. Some ELITE coauthors and scientific advisers to ANI lead cohorts in the catalogue. The author is responsible for the analysis.
 
-Removing the phone scan changes ELITE one-day coverage from 50.5% to 46.2%. Capping each layer at 20 participants gives 33.7%. Study identity and sponsorship carry no score weight.
+Removing the phone scan changes ELITE one-day coverage from 49.2% to 45.4%. Capping each layer at 20 participants gives 32.8%. Study identity and sponsorship carry no score weight.
 
 ## Reproducibility
 

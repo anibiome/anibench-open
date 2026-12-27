@@ -1,4 +1,4 @@
-# AniBench 4.0 scoring method
+# AniBench 4.1.0 scoring method
 
 How much of a human being can a study observe as a coupled, changing system? The calculation separates breadth, repeated measurement and opportunities to study coordination. Observe and Intervene estimate how well a design can answer specified questions. The planner compares changes to that design. All scores use study descriptions. Testing biological interactions and predicting outcomes require participant data.
 
@@ -12,7 +12,7 @@ This participation ratio is bounded by spectral entropy rank. One nonzero mode g
 
 **C(F, ρ) = F / [1 + (F − 1)ρ²].**
 
-The identity is exact for the matrix’s own ρ. Catalogue values are assumptions. Six systems use the corresponding within-system estimates in [constants.json](../src/anibench/data/constants.json). The others use the pooled 0.3543. [reference.json](../src/anibench/data/reference.json) gives the 16 reference sizes and correlations. Write Cᵢ for system i’s capacity.
+The identity is exact for the matrix’s own ρ. Catalogue values are assumptions. Six systems use the corresponding within-system estimates in [constants.json](../src/anibench/data/constants.json). The others use the pooled 0.3801. [reference.json](../src/anibench/data/reference.json) gives the 16 reference sizes and correlations. Write Cᵢ for system i’s capacity.
 
 ### Counting an assay
 
@@ -25,7 +25,7 @@ seen  = min(1, f / F)
 known = seen + (1 − seen) × ceiling × f / (f + max(half, 0.25 × √F))
 ```
 
-The six fitted curves estimate recovery of hidden features from random panels. The tuning split for the first fold is reused across folds, so some optimism is possible. Other systems use default ceiling 0.564 and half 31.5, except the genome (direct coverage only) and epigenome (RNA curve). The square-root floor is a design choice to limit extrapolation to large reference panels.
+The six [recorded panel curves](#prediction-and-calibration) estimate recovery of hidden features from random panels. Other systems use default ceiling 0.496 and half 26, except the genome (direct coverage only) and epigenome (RNA curve). The square-root floor limits extrapolation to large reference panels.
 
 Use the best assay per question. Copying a row or splitting one instrument across equivalent rows in the same system cannot increase its dimension. This rule cannot detect fabricated analytes, wrongly assigned systems or an invalid spectrum. The reference assumptions limit redundancy within each system. Width can still include correlated signals across systems.
 
@@ -110,16 +110,16 @@ Average scores over four levels. Level j divides the question prior by 2⁽ʲ⁻
 
 | Parameter | Value | Role |
 |---|---:|---|
-| `tau_within` | 0.3543 | Within-system correlation |
-| `tau_between` | 0.0764 | Between-system correlation and baseline prediction prior |
-| `tau_change` | 0.0287 | Correlation of changes |
+| `tau_within` | 0.3801 | Within-system correlation |
+| `tau_between` | 0.0827 | Between-system correlation and baseline prediction prior |
+| `tau_change` | 0.0296 | Correlation of changes |
 | `tau_effect` | 0.284 | Treatment effect in baseline standard deviations |
-| `tau_together` | 0.0804 | Correlation of responses |
+| `tau_together` | 0.0767 | Correlation of responses |
 | `tau_personal` | 0.4627 | Person-to-person response spread in baseline standard deviations |
 
 ## Value of information
 
-Rescore each proposed change. ΔS is the change in Whole Human on a 0–1 scale. For each system, assay name, cohort, arm set and participant count, charge each distinct study day once. Subtract baseline totals to get ΔUSD and aggregate Δhours. [Editable units](../src/anibench/data/constants.json) cover assay costs and active minutes per participant-day. They exclude treatment, setup, recruitment, travel and possible shared-draw savings.
+Rescore each proposed change. ΔS is the change in Whole Human on a 0–1 scale. For each system, assay name, cohort, arm set and participant count, charge each distinct study day once. Subtract baseline totals to get ΔUSD and aggregate Δhours. [Editable units](../src/anibench/data/reference.json) cover assay costs and active minutes per participant-day. They exclude treatment, setup, recruitment, travel and possible shared-draw savings.
 
 **VOI per $1,000 = 1,000 ΔS / ΔUSD** and **VOI per participant-hour = ΔS / Δhours**.
 
@@ -136,3 +136,104 @@ The [build](../scripts/build.py) uses seed 20261221. In 400 draws it resamples m
 ## Limits and provenance
 
 The [Python](../src/anibench/engine.py) and [browser](../site/engine.mjs) engines implement the same assumptions. Earlier split-half checks used the calibration datasets and predate the current geometry. They cannot validate discovery yield across independent cohorts. Attrition, specimen handling, cluster allocation, carry-over and data access are outside the model. The sensitivity ranges exclude uncertainty in system definitions, reference correlations and unit costs.
+
+## Prediction and calibration
+
+Version 4.1.0 publishes the [rerun constants](../src/anibench/data/constants.json) from the pinned iPOP (Sailani 2020) and plasma-exchange (Fuentealba 2025) archives and [all 12 iPOP model results](../src/anibench/data/models.json). The population estimates describe the measured layers. The prediction experiments hold out entire people.
+
+Gain is the percentage reduction in summed squared error against the stated baseline on the same observed targets. Negative gain means higher error. The 90% intervals span the 5th and 95th percentiles of 1,000 bootstrap samples of people. Each sampled person contributes all their scored visits.
+
+### Hidden layer at the same visit
+
+Ridge used the other five layers to predict each hidden layer against its training mean. **Clinical gain was +19.7% [+16.9, +22.0]** across 86 people. Substituting another person’s predictions gave −16.5%, and permuting targets gave −0.2%.
+
+| Layer | People | Visits | Observed targets | Gain | 90% interval |
+|---|---:|---:|---:|---:|---:|
+| Clinical | 86 | 569 | 18,018 | +19.7% | [+16.9, +22.0] |
+| Immune | 86 | 569 | 37,554 | +4.6% | [+2.1, +6.9] |
+| Microbiome | 86 | 569 | 25,605 | +0.2% | [−0.4, +0.9] |
+| Metabolome | 86 | 569 | 411,956 | +4.2% | [+2.6, +5.7] |
+| Proteome | 86 | 569 | 171,838 | +2.2% | [+1.6, +2.8] |
+| Transcriptome | 86 | 569 | 1,138,000 | −0.4% | [−0.6, −0.2] |
+
+### Next visit
+
+**Personal history beat whole-layer ridge on all six next-visit tasks.** Ridge used the latest values and running means of every marker in the layer. Its comparator used just the target marker’s latest value and running mean.
+
+| Layer | People | Transitions | Observed targets | Gain | 90% interval |
+|---|---:|---:|---:|---:|---:|
+| Clinical | 94 | 865 | 27,446 | −11.0% | [−13.8, −8.2] |
+| Immune | 90 | 860 | 56,760 | −26.4% | [−33.2, −19.6] |
+| Microbiome | 84 | 742 | 33,390 | −16.3% | [−19.4, −13.5] |
+| Metabolome | 92 | 879 | 636,396 | −22.4% | [−25.5, −18.3] |
+| Proteome | 91 | 843 | 254,586 | −8.5% | [−9.7, −7.3] |
+| Transcriptome | 91 | 771 | 1,542,000 | −1.0% | [−1.5, −0.6] |
+
+The running mean estimates a personal level. The latest value carries information about a recent departure. Whole-layer ridge fits many correlated coefficients to relatively few independent trajectories. A common penalty can shrink the strong personal signal while retaining noise from other markers. These features explain how adding measurements can raise error. The comparison alone cannot isolate the cause.
+
+A fixed linear slope cannot change sign with the state of another system. To test nonlinear cross-system coupling, fit lagged interactions and compare them with personal history, additive models, shuffled person links and disrupted timing. Independent blind entrants must use the same cutoff, people, evidence and cost. Seal predictions before revealing outcomes to measure any extra predictive value.
+
+### How the 4.1.0 rerun prevents leakage
+
+The [calibration code](../calibration/calibrate.py) uses five outer and three inner person-disjoint folds for iPOP prediction and panel recovery. Feature filtering, rank transforms and penalty selection use training people only.
+
+1. Split by person into five outer folds. Keep every visit for a person on the same side. The loader applies schema, date and identity rules only. Fit each layer’s filters on training rows, retaining columns with more than 70% observed and positive variance. Sample up to 2,000 eligible columns with a fixed seed.
+2. For training and test values use the same training distribution. For value x and n observed training values, compute (count below x + half the ties) / n. Clip to [0.5/n, 1 − 0.5/n] and apply the inverse standard normal CDF. A missing predictor receives the central score of zero. Missing targets stay missing.
+3. Within each outer training set, repeat filtering, panel selection and scaling in three inner person folds. Choose the penalty minimizing pooled observed-cell squared error from 0.1, 0.3, 1, 3, 10 and 30, separately for each task and panel draw. Refit on the outer training people and predict the held fold. Descriptive population correlations and stability estimates never enter these fits.
+4. For each target fit ridge, the training mean and the personal-history comparator on rows with a measured label. Use only the history available before the visit being predicted. Retain each cell’s observation mask for tuning, held error, baseline error and person resampling. Comparisons with the last value also require that value to be observed. Exclude rows with no scored targets from sample and person counts.
+5. Compute gain as 100 × (1 − summed model error / summed baseline error) on the same cells. For panel recovery, average observed per-feature error reductions against training means across folds and draws, excluding zero denominators. Keep signed estimates and constrain the fitted coverage ceiling to [0, 1].
+
+### Panel recovery
+
+For each panel size the rerun used five random draws per outer fold. The curve fits the recovered share as ceiling × f / (f + half). The table gives the fitted ceiling, the feature count at half the ceiling and the root mean square error of the fit.
+
+| Layer | Ceiling | Half | Fit RMSE |
+|---|---:|---:|---:|
+| Clinical | 1.000 | 55 | 0.015 |
+| Immune | 0.554 | 3 | 0.024 |
+| Microbiome | 0.303 | 15 | 0.006 |
+| Metabolome | 0.687 | 44 | 0.011 |
+| Proteome | 0.438 | 37 | 0.003 |
+| Transcriptome | 0.433 | 6 | 0.012 |
+
+## Intelligence Bench
+
+The study score measures opportunities to learn. Intelligence Bench grades forecasts committed before reveal. Tests verify the protocol contracts, task and answer schemas, pre-commitment freeze and grading arithmetic across all five challenges.
+
+**Independent blind entry is open.** No external entrant has submitted a pre-committed forecast against a sealed key of unseen longitudinal human outcomes. The iPOP tables above measure cross-validated performance on a public dataset.
+
+### How to run a challenge
+
+An independent custodian splits people before fitting, groups repeated identities, removes identifying labels and records a cutoff for each case. Only results available by that cutoff are visible. Use training data alone for bands, thresholds, transforms and comparator fits. Keep outcomes and comparator forecasts outside the entrant workspace. Record the printed commitment independently before revealing outcomes. A local hash checks consistency but cannot establish when a forecast was made.
+
+```sh
+anibench bench-protocol --json
+anibench freeze --tasks blind.json --answers predictions.jsonl --out lock.json
+anibench grade --lock lock.json --key held.json --json
+```
+
+Use the [task schema](../src/anibench/data/task.schema.json) and [answer schema](../src/anibench/data/answer.schema.json). A manifest has version `anibench.blind.v1` and a list of cases. Each case supplies an opaque id, person, family, target, unit, cutoff, positive horizon and evidence. Each evidence record has an id, feature, unit, measurement time, availability time and observed flag. Omit the value for a hidden record. Use one relative clock throughout. Keep case IDs unique across views.
+
+Submit one JSON object per line with id, time, visible citations, prediction, confidence in [0,1], an abstain flag, an alternative explanation and a falsifier. For every visible record, including uncited evidence, measurement time ≤ availability time ≤ answer time ≤ cutoff. A continuous prediction is an array of lower 5th percentile, point estimate and upper 95th percentile. A binary prediction is a probability. The protocol command lists the required prediction fields and comparators. An abstention still needs every forecast. Prose earns no outcome credit.
+
+The custodian supplies a separate object with `commitment` equal to the recorded lock digest and `rows` containing id, outcome and baselines. The latter maps each required comparator to the same prediction format in base units. Use exactly the same people, available information and prices. Include one outcome per original or subset view. Missing cases or controls leave the family unsupported. Grading rejects a changed lock, unknown IDs, impossible probabilities, constant policies, wholly abstaining policies, unavailable evidence and inconsistent equivalent answers.
+
+### Five challenges
+
+1. **Dynamic equilibrium and allostasis.** Provide a pre-event personal band, the time of a documented perturbation and an observed history. In the outcome provide dated visits with time and value, plus measured function and resource cost at the last visit. Predict below-band and above-band excursions, maximum distance outside the band, overshoot across it and sustained return by the horizon. Return needs two successive observed visits inside after departure. Higher values carry no automatic advantage. Function and cost are separate endpoints.
+2. **Coupled changes.** Specify a positive lag and a system field on each observed input from at least two systems. Supply source_time, receiver_time, source_change and receiver_change. For positive movement probabilities a and b, the joint probability j lies between max(0, a + b − 1) and min(a, b). Reversal requires opposite nonzero signs, so its probability cannot exceed a + b − 2j. A zero change permits a smaller value. Compare against independent predictions, learned interactions and refits after shuffling person links or disrupting temporal order.
+3. **Sparse measurements.** Keep person, cutoff, horizon, target, unit, group and price fixed. Preserve observation IDs and every shared feature’s value, system, time, unit and availability. Reordering, copying a column and hiding unavailable inputs must preserve the exact forecast. The equal-price subset must change the set of visible canonical feature-time pairs. Score it separately against the same outcome. Missingness alone and matched refits are required controls.
+4. **Intervention arms.** Specify randomized allocation and assignment time. Freeze control and active forecasts before assignment. Reveal only arm, time and factual value. Compare mean forecast differences across all people with the difference of observed arm means. Resample within arms to quantify uncertainty. Never substitute an individual alternate outcome for a measurement.
+5. **Integrity.** Use original, unit and paraphrase views in each group. Keep `target` fixed and put the reworded question in `prompt`. The custodian checks semantic equivalence. Evidence stays in canonical units. Only the unit view changes the output unit. Set scale to the number of displayed units per base unit. The normalized point, interval, confidence and abstention must agree exactly.
+
+### Reading the result
+
+Average squared error or binary Brier loss within each person first. Then weight people equally. Report bias, interval coverage and the central 90% Winkler score, equal to width plus 20 times the distance outside the interval. Selective risk uses the top 80% of people by mean confidence, rounding up and breaking ties by person ID. Primary risk retains every row.
+
+For each endpoint draw 2,000 paired samples of people with replacement and take the 2.5th and 97.5th percentiles of baseline loss minus entrant loss. Each lower bound must exceed zero. For the arm contrast compare squared errors of the group differences within stratified draws. A tie fails. A missing family is UNSUPPORTED. A failure remains visible even when another family has no support. These intervals condition on fixed predictions and do not include refitting variability.
+
+## Equivalent measurements and constrained plans
+
+Normalize Unicode, spacing, case and documented aliases before scoring and billing. Preserve the original calendar order for reversal checks. The assay identifier takes precedence over display wording. A questionnaire contributes one construct. Combine only demonstrably disjoint complete arms. Repeated reports of the same event cannot add follow-up. The bridge remains zero for disconnected repeat sampling. Inspect the components and every pair's support to locate the gap.
+
+Use `anibench improve vital --budget-usd 10000 --max-hours 200 --steps 2 --json` to compare up to two changes. Costs and active hours are increments over the starting design. The frontier retains improvements for which no other plan gains as much at equal or lower spend and burden with at least one strict improvement. Synchronizing equal-size schedules can add information without adding assay days. Existing allocations stay locked. Unpriced new arms are listed separately. The Python and browser planning APIs accept arm-specific total USD and minutes. Rates describe design gain under assumed costs. They do not measure predictive bits.

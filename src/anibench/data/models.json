@@ -1,10 +1,9 @@
 {
  "schema": "anibench.models.v3",
  "dataset": "iPOP seasonal release (Sailani 2020)",
- "split": "5 folds, whole people held out",
+ "split": "5 outer and 3 inner person folds",
  "seed": 20261221,
  "interval": "90%, resampling people",
- "planted_signal_gain": 43.9,
  "rows": [
   {
    "task": "hidden-layer",
@@ -13,11 +12,12 @@
    "baseline": "population mean",
    "people": 86,
    "samples": 569,
-   "gain": 15.4,
-   "lo": 13.0,
-   "hi": 17.6,
-   "wrong_person": -17.3,
-   "permuted": -3.8
+   "observations": 18018,
+   "gain": 19.7,
+   "lo": 16.9,
+   "hi": 22.0,
+   "wrong_person": -16.5,
+   "permuted": -0.2
   },
   {
    "task": "hidden-layer",
@@ -26,11 +26,12 @@
    "baseline": "population mean",
    "people": 86,
    "samples": 569,
-   "gain": 4.2,
-   "lo": 2.5,
-   "hi": 6.0,
-   "wrong_person": -4.5,
-   "permuted": -5.0
+   "observations": 37554,
+   "gain": 4.6,
+   "lo": 2.1,
+   "hi": 6.9,
+   "wrong_person": -6.4,
+   "permuted": -1.0
   },
   {
    "task": "hidden-layer",
@@ -39,11 +40,12 @@
    "baseline": "population mean",
    "people": 86,
    "samples": 569,
-   "gain": -0.6,
-   "lo": -1.6,
-   "hi": 0.5,
-   "wrong_person": -2.9,
-   "permuted": -3.2
+   "observations": 25605,
+   "gain": 0.2,
+   "lo": -0.4,
+   "hi": 0.9,
+   "wrong_person": -1.0,
+   "permuted": -1.2
   },
   {
    "task": "hidden-layer",
@@ -52,11 +54,12 @@
    "baseline": "population mean",
    "people": 86,
    "samples": 569,
-   "gain": 4.6,
-   "lo": 3.5,
-   "hi": 5.5,
-   "wrong_person": -3.7,
-   "permuted": -3.3
+   "observations": 411956,
+   "gain": 4.2,
+   "lo": 2.6,
+   "hi": 5.7,
+   "wrong_person": -6.3,
+   "permuted": -1.2
   },
   {
    "task": "hidden-layer",
@@ -65,11 +68,12 @@
    "baseline": "population mean",
    "people": 86,
    "samples": 569,
-   "gain": 2.0,
-   "lo": 1.5,
-   "hi": 2.5,
-   "wrong_person": -2.3,
-   "permuted": -2.7
+   "observations": 171838,
+   "gain": 2.2,
+   "lo": 1.6,
+   "hi": 2.8,
+   "wrong_person": -2.1,
+   "permuted": -1.0
   },
   {
    "task": "hidden-layer",
@@ -78,11 +82,12 @@
    "baseline": "population mean",
    "people": 86,
    "samples": 569,
-   "gain": -1.9,
-   "lo": -2.4,
-   "hi": -1.4,
-   "wrong_person": -1.7,
-   "permuted": -2.8
+   "observations": 1138000,
+   "gain": -0.4,
+   "lo": -0.6,
+   "hi": -0.2,
+   "wrong_person": -0.3,
+   "permuted": -0.3
   },
   {
    "task": "next-visit",
@@ -91,11 +96,12 @@
    "baseline": "same feature's own smoothed history",
    "people": 94,
    "samples": 865,
+   "observations": 27446,
+   "gain": -11.0,
+   "lo": -13.8,
+   "hi": -8.2,
    "own_history_vs_last_value": 29.1,
-   "layer_vs_last_value": 21.2,
-   "gain": -11.2,
-   "lo": -13.7,
-   "hi": -8.6
+   "layer_vs_last_value": 21.3
   },
   {
    "task": "next-visit",
@@ -104,11 +110,12 @@
    "baseline": "same feature's own smoothed history",
    "people": 90,
    "samples": 860,
-   "own_history_vs_last_value": 23.6,
-   "layer_vs_last_value": 2.8,
-   "gain": -27.2,
-   "lo": -34.4,
-   "hi": -20.8
+   "observations": 56760,
+   "gain": -26.4,
+   "lo": -33.2,
+   "hi": -19.6,
+   "own_history_vs_last_value": 23.4,
+   "layer_vs_last_value": 3.1
   },
   {
    "task": "next-visit",
@@ -117,11 +124,12 @@
    "baseline": "same feature's own smoothed history",
    "people": 84,
    "samples": 742,
-   "own_history_vs_last_value": 31.4,
-   "layer_vs_last_value": 21.5,
-   "gain": -14.4,
-   "lo": -17.0,
-   "hi": -12.0
+   "observations": 33390,
+   "gain": -16.3,
+   "lo": -19.4,
+   "hi": -13.5,
+   "own_history_vs_last_value": 31.3,
+   "layer_vs_last_value": 20.1
   },
   {
    "task": "next-visit",
@@ -130,11 +138,12 @@
    "baseline": "same feature's own smoothed history",
    "people": 92,
    "samples": 879,
-   "own_history_vs_last_value": 35.1,
-   "layer_vs_last_value": 21.4,
-   "gain": -21.1,
-   "lo": -23.8,
-   "hi": -17.8
+   "observations": 636396,
+   "gain": -22.4,
+   "lo": -25.5,
+   "hi": -18.3,
+   "own_history_vs_last_value": 34.8,
+   "layer_vs_last_value": 20.2
   },
   {
    "task": "next-visit",
@@ -143,11 +152,12 @@
    "baseline": "same feature's own smoothed history",
    "people": 91,
    "samples": 843,
-   "own_history_vs_last_value": 42.0,
-   "layer_vs_last_value": 37.1,
+   "observations": 254586,
    "gain": -8.5,
-   "lo": -9.6,
-   "hi": -7.3
+   "lo": -9.7,
+   "hi": -7.3,
+   "own_history_vs_last_value": 42.0,
+   "layer_vs_last_value": 37.0
   },
   {
    "task": "next-visit",
@@ -156,11 +166,12 @@
    "baseline": "same feature's own smoothed history",
    "people": 91,
    "samples": 771,
-   "own_history_vs_last_value": 45.0,
-   "layer_vs_last_value": 44.6,
-   "gain": -0.7,
-   "lo": -1.2,
-   "hi": -0.3
+   "observations": 1542000,
+   "gain": -1.0,
+   "lo": -1.5,
+   "hi": -0.6,
+   "own_history_vs_last_value": 44.9,
+   "layer_vs_last_value": 44.3
   }
  ]
 }

@@ -1,12 +1,12 @@
-# AniBench 4.0. Measuring coverage and coordination in human studies
+# AniBench 4.1.0 · Measuring coverage and coordination in human studies
 
-Bruno Balen · ANI Biome · 26 December 2026 · Research draft, version 4.0.0 · Awaiting peer review
+Bruno Balen · ANI Biome · 26 December 2026 · Version 4.1.0
 
 ## Abstract
 
 A trial can sample thousands of correlated molecular features and still miss the temporal relationship between metabolism and physical function. AniBench quantifies this distinction with three complementary measurements. Effective width estimates non-redundant dimensions observed per participant. Depth measures repeat observations linked in elapsed time. A graph measures how well the sampling design connects the systems.
 
-Across {{studies}} eligible catalogue studies, {{leader.observe.1}} led the observational benchmark and {{leader.intervene.1}} led the intervention benchmark. The planner estimates marginal information per $1,000 and per participant-hour.
+Across {{studies}} eligible catalogue studies, {{leader.observe.1}} led the observational benchmark and {{leader.intervene.1}} led the intervention benchmark. The planner estimates marginal information per $1,000 and per participant-hour. In held-out iPOP participants, ridge regression reduced error for hidden clinical measurements by 19.7%. At the next visit, each marker’s own history beat whole-layer ridge in all six layers.
 
 ## Study design and the human-body world model
 
@@ -81,13 +81,27 @@ The earlier [split-half analysis](../src/anibench/data/validation.json) compared
 
 {{val.obs.matched_n}} iPOP designs held sample size, system count and panel size fixed while varying visits and linkage. Between-system recovery tracked the earlier between-system score (ρ = {{val.obs.matched_rho}}). The baseline was constant, so its rank correlation is undefined. The best linked design recovered {{val.obs.linkage_gain}} times the unlinked design’s between-system pattern. Both designs used seven visits. This is a within-dataset comparison.
 
-### Prediction in held-out people
+### Prediction in iPOP
 
-The [recorded iPOP tasks](../src/anibench/data/models.json) used five folds with whole participants held out. Hidden-layer ridge regression used the other five layers and compared against the training mean. Next-visit ridge regression used the whole layer’s latest values and running means. Its comparator used only the target feature’s own history. Gain is 100 × (1 − model squared error / baseline squared error), summed over observations before taking the ratio. Intervals resample people. Negative gain means higher error.
+For version 4.1.0 we recalculated the [calibration constants](../src/anibench/data/constants.json) from the pinned iPOP (Sailani 2020) and plasma-exchange (Fuentealba 2025) releases. The [iPOP models](../src/anibench/data/models.json) and panel curves used five outer and three inner person-disjoint folds. In each split we fitted feature filters and rank transforms on training participants alone. Inner folds selected ridge penalties within each outer training set. Only observed targets contributed to fitting, tuning, scoring and resampling.
+
+Hidden-layer ridge used the other five layers at the same visit and competed against the training mean. Next-visit ridge used the whole layer’s latest values and running means. Its comparator used only the target marker’s latest value and running mean. Gain equals 100 × (1 − summed model squared error / summed baseline squared error). Negative gains mean higher error. We resampled people 1,000 times for the 90% intervals.
 
 {{table.models}}
 
-Four hidden layers had intervals above zero. The whole-layer model lost to the personal-history baseline on all six next-visit tasks. Sampling many systems together creates an opportunity to test a dynamical model. Predictive improvement remains an empirical question.
+Four hidden layers had intervals above zero. **Clinical gain was +19.7% [+16.9, +22.0]** across 18,018 measured targets from 569 visits. Assigning predictions to the wrong person gave −16.5% and permuting targets gave −0.2%. The microbiome interval included zero. For gene expression, the training mean won.
+
+**Personal history beat whole-layer ridge on all six next-visit tasks.** Every interval lay below zero. A marker’s running mean tracks the person’s usual level. Its latest value captures the current departure. With few independent trajectories, extra coefficients can add noise while a common penalty shrinks the marker’s own signal.
+
+A fixed linear sum within one layer cannot represent a response that reverses with the state of another system. Testing nonlinear cross-system coupling requires dated inputs, lagged interactions and controls that break person links or temporal order. Independent entrants must seal forecasts on the same people, evidence and budget before anyone reveals the outcomes. The gain over personal history is the test.
+
+## Intelligence Bench
+
+The design score and the accuracy of a biological answer address different questions. The second bench freezes forecasts before outcomes become available. Its five challenges cover return to a personal range with function and resource use assessed separately, lagged joint events and reversals, sparse observations at matched cost, randomized arm contrasts and consistency under equivalent questions. Only assigned outcomes are observed for individual participants.
+
+Each person has equal weight in squared error or Brier loss. We report interval score, coverage and selective risk. A pass requires a strictly positive lower 95% bound for loss reduction against every required comparator in 2,000 paired person resamples. Missing measurements leave a challenge unsupported.
+
+**Independent blind entry is open.** Tests verify the protocol contracts, task and answer schemas, forecast freeze and grading arithmetic. The iPOP results come from cross-validation on public data. No external entrant has submitted a pre-committed forecast against a sealed key of unseen longitudinal human outcomes.
 
 ## Interpretation and limitations
 
@@ -95,7 +109,7 @@ The reference correlations are borrowed where spectra are absent. Panels from di
 
 ## Interests and governance
 
-ANI BIOME PBC funds this work, runs ELITE and GEEF, produces AgeBiotics and a phone scan, and is an XPRIZE Healthspan finalist. Bruno Balen and Nika Pintar are named inventors on patent applications for multispectral measurement, the trial platform and AgeBiotics. Some ELITE coauthors and scientific advisers to ANI lead cohorts in the catalogue. No external endorsement is implied.
+ANI BIOME PBC funds this work, runs ELITE and GEEF, produces AgeBiotics and a phone scan, and is an XPRIZE Healthspan finalist. Bruno Balen and Nika Pintar are named inventors on patent applications for multispectral measurement, the trial platform and AgeBiotics. Some ELITE coauthors and scientific advisers to ANI lead cohorts in the catalogue. The author is responsible for the analysis.
 
 Removing the phone scan changes ELITE one-day coverage from {{elite.depth}}% to {{noscan.elite}}%. Capping each layer at 20 participants gives {{elite20.person_depth}}%. Study identity and sponsorship carry no score weight.
 

@@ -38,7 +38,7 @@ def test_coverage_is_the_share_of_reference_capacity():
     assert len(ranked) == 73
     for s in ranked:
         assert s["person_depth"] == pytest.approx(s["width"] / capacity, abs=1e-7)
-    assert max(s["person_depth"] for s in ranked) == pytest.approx(.5052162)
+    assert max(s["person_depth"] for s in ranked) == pytest.approx(.4919028)
 
 
 def test_the_lead_on_depth_is_described_as_it_is():

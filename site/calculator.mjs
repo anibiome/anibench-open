@@ -10,7 +10,10 @@ export function indicators(x, card, con) {
     ["Bridge", x.bridge.toFixed(3)], ["Coherence", x.coherence.toFixed(3)], ["Coordinated W × D", fixed(x.coordinated_wxd)],
     ["Assay cost", dollars(cost)], ["Participant-hours", num(+(minutes / 60).toFixed(1))]];
   const flags = x.calendar_reversals ? `<p class="err">${x.calendar_reversals} calendar reversals discounted. Check the submitted day sequence.</p>` : "";
-  return `<dl class="indices">${values.map(([label, v]) => `<div><dt>${label}</dt><dd>${v}</dd></div>`).join("")}</dl>${flags}`;
+  return `<dl class="indices">${values.map(([label, v]) => `<div><dt>${label}</dt><dd>${v}</dd></div>`).join("")}</dl>${flags}
+    <p class="note">Repeat support in ${x.supported_pairs} of ${Object.keys(x.pair_support).length} changing pairs. ${esc(x.bridge_reason || "All changing systems connected")}.</p>
+    <details><summary>Connected components and pair support</summary><p>${esc(x.components.map(a=>a.join(", ")).join(" · "))}</p>
+    ${Object.entries(x.pair_support).map(([pair,b])=>`<div>${esc(pair)} · ${b.toFixed(4)}</div>`).join("")}</details>`;
 }
 export function proposals(items) {
   if (!items.length) return "<p>No positive changes at this resolution.</p>";

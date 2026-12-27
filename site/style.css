@@ -125,13 +125,13 @@ footer nav{flex-wrap:wrap;gap:.5rem 1.5rem;margin-bottom:.75rem}
 @media(max-width:48rem){.bar nav{flex-wrap:wrap;gap:.45rem 1rem;font-size:.875rem}}
 @media(max-width:28rem){.bar nav{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.bar nav a{padding:.15rem 0}}
 
-/* AniBench 4.0 */
+/* AniBench 4.1.0 */
 :root{--ink:#12293b;--soft:#4b6170;--accent:#087d74;--accent-text:#006e66;--wash:#f2f6f6;--line:#d6e0e2;--cell:#e4ebec;--act:#40558c;--good:#006747;--bad:#9c3924}
 @media (prefers-color-scheme:dark){:root{--ink:#e5eff5;--soft:#b0c4cc;--accent:#55c9b5;--accent-text:#84e1ce;--wash:#162832;--line:#36505e;--cell:#243844;--act:#91ade1;--bg:#0b1822;--good:#82d8b1;--bad:#ffae98}}
 @media screen{
   body{font-family:"Helvetica Neue",Arial,sans-serif;line-height:1.55}
   .bar{max-width:none;padding-block:1.15rem}
-  .mark:after{content:"4.0";color:var(--accent-text);font:600 .83rem ui-monospace,monospace;margin-left:.65rem}
+  .mark:after{content:"4.1.0";color:var(--accent-text);font:600 .83rem ui-monospace,monospace;margin-left:.65rem}
   .edition,.cover .edition,.principles b,.indices dt,.network-top{font:600 .75rem/1.4 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-text)}
   .cover{min-height:0;padding:clamp(2.7rem,5vw,5.2rem) 0;grid-template-columns:1.06fr 1fr;gap:4vw}
   .cover h1{font-size:clamp(3rem,5.9vw,5.6rem);font-weight:550;line-height:1.015;letter-spacing:-.06em;margin:1rem 0 1.5rem}
@@ -239,9 +239,9 @@ footer nav{flex-wrap:wrap;gap:.5rem 1.5rem;margin-bottom:.75rem}
   .article h1{letter-spacing:-.035em}
   @page{
     margin:19mm 18mm;
-    @top-left{content:"ANIBENCH     /     4.0";font:600 8pt Arial;color:#00665c}
+    @top-left{content:"ANIBENCH     /     4.1.0";font:600 8pt Arial;color:#00665c}
     @top-right{content:"HUMAN STUDIES     /     DECEMBER 2026";font:8pt Arial;color:#465b68}
-    @bottom-left{content:"ANI BIOME    ·    Research draft";font:8pt Arial;color:#465b68}
+    @bottom-left{content:"ANI BIOME    ·    Version 4.1.0";font:8pt Arial;color:#465b68}
     @bottom-right{content:counter(page);font:8pt Arial;color:#465b68}
   }
 }
@@ -304,7 +304,7 @@ footer nav{flex-wrap:wrap;gap:.5rem 1.5rem;margin-bottom:.75rem}
 .sys .assay{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem;gap:.5rem;align-items:center;border-bottom:1px solid var(--line)}
 .sys .assay label{grid-template-columns:1.2rem minmax(0,1fr);border:0;overflow-wrap:anywhere}
 @media print{
-  #a-trial-design-comparison,#interpretation-and-limitations{break-before:page}
+  #a-trial-design-comparison,#reproducibility{break-before:page}
   .article li a{white-space:nowrap}
   .article figure img[src$="benches.svg"]{max-height:104mm}
   .article figure img[src$="map.svg"]{max-height:96mm}

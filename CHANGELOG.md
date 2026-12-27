@@ -1,5 +1,14 @@
 # Changelog
 
+## 4.1.0, 26 December 2026
+
+- Published the rerun [calibration constants](src/anibench/data/constants.json) from iPOP and the plasma-exchange trial, refreshed all 16 reference correlations and rescored 104 study cards. The planner keeps its existing costs and times in [reference.json](src/anibench/data/reference.json).
+- Reran the [iPOP models](src/anibench/data/models.json) and panel curves with five outer and three inner person-disjoint folds. Only training data determine feature filters, ranks and ridge penalties. Only observed targets enter fitting and scoring.
+- Hidden clinical gain was **+19.7% [+16.9, +22.0]** against the training mean. Whole-layer ridge lost to each marker’s own history at the next visit in all six layers. Gains were clinical −11.0%, immune −26.4%, microbiome −16.3%, metabolome −22.4%, proteome −8.5% and transcriptome −1.0%.
+- Hardened and tested the blind protocol contracts, task and answer schemas, forecast freeze and grading arithmetic. Entry remains open. No external team has pre-committed a forecast against a sealed key of unseen longitudinal human outcomes.
+- Reject impossible event probabilities, evidence available after issue and changes to shared measurements or targets before freezing forecasts. Use `prompt` for alternate wording.
+- Normalize accents and case in the recursive release check. Run tests directly from the checkout and label both PDFs with the release version.
+
 ## 4.0.0, 26 December 2026
 
 - Replaced column-count weights with participation ratios and bounded reference capacities. Added instrument locks and elapsed-time audits.

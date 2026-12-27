@@ -10,14 +10,13 @@ Outputs contain only aggregates. No participant row or code leaves the input fol
 import argparse
 import itertools
 import json
-import warnings
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy.stats import norm
 
-warnings.filterwarnings("ignore")
 SEED = 20261221
 BLOCKS = {"clinical": "clinical", "cytokines": "immune", "gut": "microbiome",
           "metabolites": "metabolome", "proteins": "proteome", "rna": "transcriptome"}
@@ -27,7 +26,8 @@ DERIVED_CLINICAL = {"CHOLHDL", "LDLHDL", "NHDL", "GLOB", "MCV", "MCH", "MCHC",
                     "LYMAB", "NEUTAB", "MONOAB", "EOSAB", "BASOAB", "UALBCR", "EGFR", "AG"}
 
 
-def load(folder, block, rng):
+def load(folder, block, rng=None):
+    """Read raw measurements. Only schema and identity rules precede splitting."""
     note = pd.read_csv(folder / f"{block}_annotation.csv.gz", dtype=str)
     x = pd.read_csv(folder / f"{block}_values.csv.gz").drop(columns="source_row").apply(pd.to_numeric, errors="coerce")
     # Sailani 2020 stores gut collection dates in the IRIS column (e.g. "5-Dec-14"); other blocks use ISO strings (year 0014+).
@@ -44,11 +44,28 @@ def load(folder, block, rng):
         x = x.loc[:, [c for c in x.columns if c.startswith("genus_")]]
     if block == "clinical":
         x = x.loc[:, [c for c in x.columns if c not in DERIVED_CLINICAL]]
-    x = x.loc[:, (x.notna().mean() > .7) & (x.std() > 0)]
-    if x.shape[1] > 2000:
-        x = x.iloc[:, np.sort(rng.choice(x.shape[1], 2000, replace=False))]
-    z = (x.rank() - .5) / x.notna().sum()          # rank-normal scores, one feature at a time
-    return pd.DataFrame(norm.ppf(z), index=x.index, columns=x.columns).sort_index()
+    return x.replace([np.inf, -np.inf], np.nan).sort_index()
+
+
+def fit_transform(train, seed):
+    """The sorted training observations fully specify each empirical marginal."""
+    eligible = train.columns[(train.notna().mean() > .7) & (train.std() > 0)]
+    if len(eligible) > 2000:
+        eligible = eligible[np.sort(np.random.default_rng(seed).choice(len(eligible), 2000, replace=False))]
+    if not len(eligible):
+        raise ValueError("No variable training features above 70% completeness")
+    return {c: np.sort(train[c].dropna().to_numpy(dtype=float)) for c in eligible}
+
+
+def transform(frame, fitted):
+    """Mid-distribution ranks, with ties averaged and tails clipped to finite training scores."""
+    result = {}
+    for c, sample in fitted.items():
+        x = frame[c].to_numpy(dtype=float)
+        rank = (sample.searchsorted(x, "left") + sample.searchsorted(x, "right")) / 2
+        rank[np.isnan(x)] = np.nan
+        result[c] = norm.ppf(rank.clip(.5, len(sample) - .5) / len(sample))
+    return pd.DataFrame(result, index=frame.index)
 
 
 def icc(z):
@@ -68,17 +85,28 @@ def icc(z):
 
 
 def cross(a, b):
-    a, b = np.asarray(a), np.asarray(b)
-    a, b = a - a.mean(0), b - b.mean(0)
-    return (a.T @ b) / np.sqrt((a ** 2).sum(0)[:, None] * (b ** 2).sum(0)[None])
+    """Pairwise Pearson correlations use only rows measured on both sides."""
+    x, y = np.asarray(a), np.asarray(b)
+    mx, my = np.isfinite(x).astype(float), np.isfinite(y).astype(float)
+    x, y = np.where(mx, x, 0.), np.where(my, y, 0.)
+    n = mx.T @ my
+    sx, sy = x.T @ my, mx.T @ y
+    cov = n * (x.T @ y) - sx * sy
+    vx = n * ((x * x).T @ my) - sx ** 2
+    vy = n * (mx.T @ (y * y)) - sy ** 2
+    den = np.sqrt(np.maximum(vx, 0.) * np.maximum(vy, 0.))
+    return np.divide(cov, den, out=np.full_like(cov, np.nan), where=(n > 1) & (den > 0))
 
 
 def spread(a, b, shuffles, same=False):
     """SD of true correlations: observed mean square minus the shuffled mean square."""
     c = cross(a, b)
     off = ~np.eye(len(c), dtype=bool) if same else np.ones(c.shape, bool)
-    noise = np.mean([(cross(a, np.asarray(b)[s])[off] ** 2).mean() for s in shuffles])
-    return max(0.0, (c[off] ** 2).mean() - noise) ** .5
+    noise = np.mean([np.nanmean(cross(a, np.asarray(b)[s])[off] ** 2) for s in shuffles])
+    corrected = np.nanmean(c[off] ** 2) - noise
+    if not np.isfinite(corrected):
+        raise ValueError("No measured correlation pairs")
+    return max(0.0, corrected) ** .5
 
 
 def folds(people, rng, k=5):
@@ -87,84 +115,217 @@ def folds(people, rng, k=5):
     return np.array([where[p] for p in people])
 
 
-def ridge(x, y, xt, lam):
-    mu, my = x.mean(0), y.mean(0)
-    x = x - mu
-    k = x @ x.T
-    w = np.linalg.solve(k + lam * np.trace(k) / len(k) * np.eye(len(k)), y - my)
-    return (xt - mu) @ x.T @ w + my
+LAMBDAS = (.1, .3, 1., 3., 10., 30.)
 
 
-def ridge_grid(xtr, ytr, xte, lams=(0.1, 0.3, 1.0, 3.0, 10.0, 30.0)):
-    """Exact kernel ridge predictions across a lambda grid via one symmetric eigendecomposition."""
-    mu, my = xtr.mean(0), ytr.mean(0)
-    xc, yc, xtec = xtr - mu, ytr - my, xte - mu
-    k = xc @ xc.T
-    evals, evecs = np.linalg.eigh(k)
-    evals = np.maximum(evals, 0.0)
-    scale = evals.sum() / len(xc)
-    kt = xtec @ xc.T
-    ut_y = evecs.T @ yc
-    kt_u = kt @ evecs
-    return [kt_u @ (ut_y / (evals + lam * scale)[:, None]) + my for lam in lams]
+def ridge_grid(x, y, xt, observed, lams=LAMBDAS):
+    """Solve one centered ridge system per distinct training observation mask."""
+    result = np.full((len(lams), len(xt), y.shape[1]), np.nan)
+    groups = defaultdict(list)
+    for j, mask in enumerate(observed.T):
+        groups[mask.tobytes()].append(j)
+    for cols in groups.values():
+        rows = observed[:, cols[0]]
+        if not rows.any():
+            continue
+        a, b = x[rows], y[np.ix_(rows, cols)]
+        mu, my = a.mean(0), b.mean(0)
+        a, b = a - mu, b - my
+        scale = (a * a).sum() / len(a)
+        if not scale:
+            result[:, :, cols] = my
+            continue
+        # Use the smaller of the primal and dual systems.
+        primal = a.shape[1] < len(a)
+        values, vectors = np.linalg.eigh(a.T @ a if primal else a @ a.T)
+        left = (xt - mu) @ (vectors if primal else a.T @ vectors)
+        right = vectors.T @ (a.T @ b if primal else b)
+        for i, lam in enumerate(lams):
+            pred = left @ (right / (np.maximum(values, 0) + lam * scale)[:, None])
+            result[i][:, cols] = pred + my
+    return result
 
 
-def tuned(x, y, xt, p, rng):
-    u = rng.permutation(pd.unique(p))
-    v = np.isin(p, u[: len(u) // 4])
-    lams = (.1, .3, 1.0, 3.0, 10.0)
-    preds = ridge_grid(x[~v], y[~v], x[v], lams)
-    best = int(np.argmin([((y[v] - pr) ** 2).sum() for pr in preds]))
-    return ridge(x, y, xt, lams[best])
+def errors(y, pred, observed):
+    """Missing labels never participate in arithmetic, even with finite storage behind the mask."""
+    delta = np.zeros_like(y, dtype=float)
+    np.subtract(y, pred, out=delta, where=observed)
+    if not np.isfinite(delta).all():
+        raise ValueError("Nonfinite error for an observed target")
+    return delta ** 2
 
 
-def gain(y, pred, base):
-    return 1 - ((y - pred) ** 2).sum() / ((y - base) ** 2).sum()
+def losses(y, pred, base, observed, people):
+    valid = observed.any(axis=1)
+    totals = np.column_stack([errors(y, p, observed).sum(1) for p in (pred, base)] + [observed.sum(1)])
+    return pd.DataFrame(totals[valid], index=people[valid], columns=["model", "base", "observations"])
 
 
-def interval(y, pred, base, p, rng, reps=1000):
-    a = pd.Series(((y - pred) ** 2).sum(1)).groupby(p).sum().values
-    b = pd.Series(((y - base) ** 2).sum(1)).groupby(p).sum().values
-    i = rng.integers(0, len(a), (reps, len(a)))
-    return [float(v) for v in np.quantile(1 - a[i].sum(1) / b[i].sum(1), [.05, .95])]
+def summarize(parts, rng, reps=1000):
+    rows = pd.concat(parts)
+    by_person = rows.groupby(level=0).sum()
+    a, b = by_person.model.to_numpy(), by_person.base.to_numpy()
+    if not len(a) or not np.isfinite(a + b).all() or b.sum() <= 0:
+        raise ValueError("Undefined gain on observed targets")
+    draw = rng.integers(0, len(a), (reps, len(a)))
+    num, den = a[draw].sum(1), b[draw].sum(1)
+    lo, hi = np.quantile(1 - num[den > 0] / den[den > 0], [.05, .95])
+    return dict(people=len(a), samples=len(rows), observations=int(rows.observations.sum()),
+                gain=round(100 * (1 - a.sum() / b.sum()), 1), lo=round(100 * lo, 1), hi=round(100 * hi, 1))
 
 
-def panel(z, rng):
-    """How much of a layer's unseen features a random panel of f features recovers, in held-out people."""
-    x = z.fillna(0).values
-    n = x.shape[1]
-    hidden = rng.permutation(n)[: min(60, max(8, n // 5))]
-    rest = np.setdiff1d(np.arange(n), hidden)
-    p = z.index.get_level_values("p").values
-    fold = folds(p, rng)
-    y, curve = x[:, hidden], {}
-    lams = (0.1, 0.3, 1.0, 3.0, 10.0, 30.0)
-    for f in [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]:
-        if f > len(rest):
-            break
-        got = []
-        for _ in range(5):
-            c = rng.choice(rest, f, replace=False)
-            # Pick regularisation on an inner person-held-out split of fold 0, then evaluate on all 5 outer folds.
-            tr0 = fold != 0
-            u0 = pd.unique(p[tr0])
-            v0 = np.isin(p[tr0], u0[: max(1, len(u0) // 4)])
-            vpreds = ridge_grid(x[tr0][~v0][:, c], y[tr0][~v0], x[tr0][v0][:, c], lams)
-            lam = lams[int(np.argmin([((y[tr0][v0] - pr) ** 2).sum() for pr in vpreds]))]
-            pred = np.zeros_like(y)
-            for k in range(5):
-                tr, te = fold != k, fold == k
-                pred[te] = ridge(x[tr][:, c], y[tr], x[te][:, c], lam)
-            got.append(np.mean(1 - ((y - pred) ** 2).sum(0) / ((y - y.mean(0)) ** 2).sum(0)))
-        curve[f] = max(0.0, float(np.mean(got)))
+def designs(frames, task, seed):
+    """Emit aligned predictor, target and person arrays for a single partition."""
+    for name, z in frames.items():
+        rng = np.random.default_rng(seed)
+        p = z.index.get_level_values("p").to_numpy()
+        if task == "panel":
+            n = z.shape[1]
+            size = min(60, max(8, n // 5), n - 1)
+            order = rng.permutation(n)
+            y = z.to_numpy()[:, order[:size]]
+            for draw in range(5):
+                panel = rng.permutation(order[size:])
+                for f in (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024):
+                    if f > len(panel):
+                        break
+                    yield (f, draw), (z.to_numpy()[:, panel[:f]], y, p)
+        elif task == "next":
+            i = np.flatnonzero(p[1:] == p[:-1])
+            history = z.groupby(level="p").expanding().mean().droplevel(0).reindex(z.index)
+            x = np.column_stack([z.to_numpy()[i], history.to_numpy()[i]])
+            yield name, (x, z.to_numpy()[i + 1], p[i])
+        else:
+            x = np.hstack([v.to_numpy() / v.shape[1] ** .5 for b, v in frames.items() if b != name])
+            y = z.to_numpy()
+            yield (name, "real"), (x, y, p)
+            # Permute only within the current side of the person split.
+            people = pd.unique(p)
+            at = {q: np.flatnonzero(p == q) for q in people}
+            for rep in range(2):
+                other = dict(zip(people, rng.permutation(people)))
+                yield (name, rep), (x, y[[rng.choice(at[other[q]]) for q in p]], p)
+
+
+def partition(raw, train, test, task, seed):
+    """Refit every marginal for this split. No state is shared with another fold."""
+    if set(train) & set(test):
+        raise ValueError("Person overlap")
+    left, right = {}, {}
+    for i, (name, frame) in enumerate(raw.items()):
+        people = frame.index.get_level_values("p")
+        a, b = frame.loc[people.isin(train)], frame.loc[people.isin(test)]
+        fitted = fit_transform(a, [seed, i])
+        left[name], right[name] = transform(a, fitted), transform(b, fitted)
+    for (key, tr), (other, te) in zip(designs(left, task, seed), designs(right, task, seed), strict=True):
+        if key != other:
+            raise ValueError("Mismatched designs")
+        yield key, tr, te
+
+
+def inputs(x):
+    # Zero is the center of the training normal scores, used only for missing predictors.
+    return np.where(np.isnan(x), 0., x)
+
+
+def outer_fold(raw, train, test, task, seed):
+    """Three inner person folds choose a penalty per task, panel size and draw."""
+    inner = folds(train, np.random.default_rng(seed), 3)
+    risks = defaultdict(lambda: np.zeros(len(LAMBDAS)))
+    counts = defaultdict(int)
+    for k in range(3):
+        for key, (x, y, _), (xt, yt, _) in partition(raw, train[inner != k], train[inner == k], task, seed):
+            observed = ~np.isnan(yt)
+            if not observed.any():
+                continue
+            grid = ridge_grid(inputs(x), y, inputs(xt), ~np.isnan(y))
+            risks[key] += [errors(yt, pred, observed).sum() for pred in grid]
+            counts[key] += observed.sum()
+    for key, (x, y, _), (xt, yt, people) in partition(raw, train, test, task, seed):
+        if not counts[key]:
+            if task == "panel":
+                continue
+            raise ValueError("No observed validation targets")
+        lam = LAMBDAS[np.argmin(risks[key] / counts[key])]
+        pred = ridge_grid(inputs(x), y, inputs(xt), ~np.isnan(y), [lam])[0]
+        yield key, lam, pred, (x, y), (xt, yt, people)
+
+
+def evaluation(raw, task, seed):
+    people = next(iter(raw.values())).index.get_level_values("p").unique().to_numpy()
+    if task == "next":
+        p = next(iter(raw.values())).index.get_level_values("p")
+        people = p[p.duplicated()].unique().to_numpy()
+    split = folds(people, np.random.default_rng(seed))
+    for k in range(5):
+        yield from outer_fold(raw, people[split != k], people[split == k], task, seed + k)
+
+
+def panel(z, seed):
+    scores = defaultdict(list)
+    for (f, _), _, pred, (_, y), (_, yt, _) in evaluation({"panel": z}, "panel", seed):
+        observed = ~np.isnan(yt)
+        num = errors(yt, pred, observed).sum(0)
+        den = errors(yt, np.nanmean(y, axis=0), observed).sum(0)
+        if (den > 0).any():
+            scores[f].extend(1 - num[den > 0] / den[den > 0])
+    if not scores:
+        raise ValueError("No supported panels")
+    curve = {f: float(np.mean(values)) for f, values in sorted(scores.items())}
     f_arr, r_arr = np.array(list(curve)), np.array(list(curve.values()))
     best = (9e9, 0, 1)
     for h in np.unique(np.round(np.geomspace(1, 500, 80))):
         b = f_arr / (f_arr + h)
-        top = min(1.0, (b @ r_arr) / (b @ b))
+        top = np.clip((b @ r_arr) / (b @ b), 0., 1.)
         best = min(best, (float(((r_arr - top * b) ** 2).mean() ** .5), top, float(h)))
     return {"ceiling": round(best[1], 3), "half": best[2], "fit_rmse": round(best[0], 3),
             "curve": {str(k): round(v, 3) for k, v in curve.items()}}
+
+
+def own_history(x, y, xt, observed):
+    x, xt = inputs(x), inputs(xt)
+    d = y.shape[1]
+    pred = np.full((len(xt), d), np.nan)
+    for j, mask in enumerate(observed.T):
+        if mask.any():
+            a = np.c_[np.ones(mask.sum()), x[mask, j], x[mask, d + j]]
+            w = np.linalg.solve(a.T @ a + 1e-3 * np.eye(3), a.T @ y[mask, j])
+            pred[:, j] = np.c_[np.ones(len(xt)), xt[:, j], xt[:, d + j]] @ w
+    return pred
+
+
+def baselines(raw):
+    rng = np.random.default_rng(SEED)
+    shared = next(iter(raw.values())).index
+    for frame in raw.values():
+        shared = shared.intersection(frame.index)
+    matched = {b: frame.loc[shared] for b, frame in raw.items()}
+    parts, rows = defaultdict(list), []
+    for (b, mode), _, pred, (_, y), (_, yt, p) in evaluation(matched, "hidden", SEED):
+        base, observed = np.nanmean(y, axis=0), ~np.isnan(yt)
+        parts[b, mode].append(losses(yt, pred, base, observed, p))
+        if mode == "real":
+            swap = [rng.choice(np.flatnonzero(p != q)) for q in p]
+            parts[b, "wrong"].append(losses(yt, pred[swap], base, observed, p))
+    for b in raw:
+        results = {k: summarize(parts[b, k], rng) for k in ("real", "wrong", 0, 1)}
+        rows.append(dict(task="hidden-layer", target=BLOCKS[b], model="ridge on the other five layers",
+                         baseline="population mean", **results["real"], wrong_person=results["wrong"]["gain"],
+                         permuted=round((results[0]["gain"] + results[1]["gain"]) / 2, 1)))
+    for b, frame in raw.items():
+        primary, own_last, layer_last = [], [], []
+        for _, _, pred, (x, y), (xt, yt, p) in evaluation({b: frame}, "next", SEED):
+            own = own_history(x, y, xt, ~np.isnan(y))
+            last, observed = xt[:, :yt.shape[1]], ~np.isnan(yt)
+            paired = observed & ~np.isnan(last)
+            primary.append(losses(yt, pred, own, observed, p))
+            own_last.append(losses(yt, own, last, paired, p))
+            layer_last.append(losses(yt, pred, last, paired, p))
+        rows.append(dict(task="next-visit", target=BLOCKS[b], model="ridge on the whole layer's history",
+                         baseline="same feature's own smoothed history", **summarize(primary, rng),
+                         own_history_vs_last_value=summarize(own_last, rng)["gain"],
+                         layer_vs_last_value=summarize(layer_last, rng)["gain"]))
+    return rows
 
 
 def main():
@@ -173,9 +334,10 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     arg = ap.parse_args()
     rng = np.random.default_rng(SEED)
-    raw = {b: load(arg.data / "ipop", b, rng) for b in BLOCKS}
-    z = {b: x.fillna(0) for b, x in raw.items()}
-    stable = {b: icc(x if x.shape[1] < 1500 else x.iloc[:, ::4]) for b, x in raw.items()}
+    raw = {b: load(arg.data / "ipop", b) for b in BLOCKS}
+    # Descriptive population moments have no test split. Never pass these matrices to a prediction task.
+    z = {b: transform(x, fit_transform(x, SEED)) for b, x in raw.items()}
+    stable = {b: icc(x if x.shape[1] < 1500 else x.iloc[:, ::4]) for b, x in z.items()}
     rel = lambda b, v: v * stable[b] / (1 + (v - 1) * stable[b])
     pick = lambda x, m: x.iloc[:, rng.choice(x.shape[1], min(m, x.shape[1]), replace=False)]
 
@@ -222,7 +384,7 @@ def main():
         drift[layer] = max(0.0, (s.mean() ** 2).mean() - (s.var() / s.notna().sum()).mean()) ** .5
         personal[layer] = max(0.0, (num / den).median() - s.var().median()) ** .5
         t = d[g.notna() & (g != "Sham")]
-        moved[layer] = t.fillna(0).loc[:, t.fillna(0).std() > 0]
+        moved[layer] = t.loc[:, t.std() > 0]
     together = {}
     for a, b in itertools.combinations(moved, 2):
         ix = moved[a].index.intersection(moved[b].index)
@@ -235,7 +397,7 @@ def main():
                 "source": source, "meaning": meaning}
 
     ipop, tpe = "iPOP seasonal release (Sailani 2020)", "plasma-exchange trial release (Fuentealba 2025)"
-    panels = {BLOCKS[b]: panel(x, rng) for b, x in raw.items()}
+    panels = {BLOCKS[b]: panel(x, SEED) for b, x in raw.items()}
     out = {
         "schema": "anibench.constants.v3", "seed": SEED,
         "rule": "Each value is the root mean square over the measured layers. Intervals resample those layers.",
@@ -255,66 +417,11 @@ def main():
         "panel_curves": {k: v["curve"] for k, v in panels.items()},
     }
 
-    # ---- model bench baselines
-    rows = []
-    shared = None
-    for x in z.values():
-        shared = x.index if shared is None else shared.intersection(x.index)
-    shared = shared.sort_values()
-    p = shared.get_level_values("p").values
-    fold = folds(p, rng)
-
-    def hidden(target, mode="real"):
-        x = np.hstack([z[b].loc[shared].values / z[b].shape[1] ** .5 for b in z if b != target])
-        y = z[target].loc[shared].values.copy()
-        if mode == "permuted":
-            u = pd.unique(p)
-            other = dict(zip(u, rng.permutation(u)))
-            at = {q: np.where(p == q)[0] for q in u}
-            y = y[[rng.choice(at[other[q]]) for q in p]]
-        if mode == "planted":
-            y = x @ rng.normal(size=(x.shape[1], 5))
-            y = y / y.std(0) + .5 * rng.normal(size=y.shape)
-        pred, base, wrong = np.zeros_like(y), np.zeros_like(y), np.zeros_like(y)
-        for k in range(5):
-            tr, te = fold != k, np.where(fold == k)[0]
-            swap = [rng.choice(te[p[te] != q]) for q in p[te]]
-            both = tuned(x[tr], y[tr], np.vstack([x[te], x[swap]]), p[tr], rng)
-            pred[te], wrong[te], base[te] = both[: len(te)], both[len(te):], y[tr].mean(0)
-        return y, pred, base, wrong
-
-    pc = lambda v: round(100 * float(v), 1)
-    for t in z:
-        y, pred, base, wrong = hidden(t)
-        perm = np.mean([gain(*hidden(t, "permuted")[:3]) for _ in range(2)])
-        lo, hi = interval(y, pred, base, p, rng)
-        rows.append({"task": "hidden-layer", "target": BLOCKS[t], "model": "ridge on the other five layers", "baseline": "population mean",
-                     "people": len(set(p)), "samples": len(p), "gain": pc(gain(y, pred, base)), "lo": pc(lo), "hi": pc(hi),
-                     "wrong_person": pc(gain(y, wrong, base)), "permuted": pc(perm)})
-    planted = pc(gain(*hidden("clinical", "planted")[:3]))
-    for t in z:
-        x, q = z[t], z[t].index.get_level_values("p").values
-        i = np.where(q[1:] == q[:-1])[0]
-        last, nxt, who = x.values[i], x.values[i + 1], q[i]
-        mean = x.groupby(level="p").expanding().mean().values[i]
-        f2, own, layer = folds(who, rng), np.zeros_like(nxt), np.zeros_like(nxt)
-        both = np.hstack([last, mean]) / last.shape[1] ** .5
-        for k in range(5):
-            tr, te = f2 != k, f2 == k
-            for j in range(nxt.shape[1]):
-                a = np.c_[np.ones(tr.sum()), last[tr, j], mean[tr, j]]
-                w = np.linalg.solve(a.T @ a + 1e-3 * np.eye(3), a.T @ nxt[tr, j])
-                own[te, j] = np.c_[np.ones(te.sum()), last[te, j], mean[te, j]] @ w
-            layer[te] = tuned(both[tr], nxt[tr], both[te], who[tr], rng)
-        lo, hi = interval(nxt, layer, own, who, rng)
-        rows.append({"task": "next-visit", "target": BLOCKS[t], "model": "ridge on the whole layer's history", "baseline": "same feature's own smoothed history",
-                     "people": len(set(who)), "samples": len(nxt), "own_history_vs_last_value": pc(gain(nxt, own, last)),
-                     "layer_vs_last_value": pc(gain(nxt, layer, last)), "gain": pc(gain(nxt, layer, own)), "lo": pc(lo), "hi": pc(hi)})
-    models = {"schema": "anibench.models.v3", "dataset": ipop, "split": "5 folds, whole people held out", "seed": SEED,
-              "interval": "90%, resampling people", "planted_signal_gain": planted, "rows": rows}
+    models = {"schema": "anibench.models.v3", "dataset": ipop, "split": "5 outer and 3 inner person folds", "seed": SEED,
+              "interval": "90%, resampling people", "rows": baselines(raw)}
     arg.out.mkdir(parents=True, exist_ok=True)
-    (arg.out / "constants.json").write_text(json.dumps(out, indent=1) + "\n")
-    (arg.out / "models.json").write_text(json.dumps(models, indent=1) + "\n")
+    (arg.out / "constants.json").write_text(json.dumps(out, indent=1, allow_nan=False) + "\n")
+    (arg.out / "models.json").write_text(json.dumps(models, indent=1, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":

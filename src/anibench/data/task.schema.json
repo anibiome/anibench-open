@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "enum": [
+        "anibench.blind.v1"
+      ]
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "person": {
+            "type": "string"
+          },
+          "family": {
+            "enum": [
+              "dynamic_equilibrium_allostasis",
+              "coupled_nonmonotonicity",
+              "sparse_mask_invariance",
+              "intervention_arm_contrast",
+              "anti_gaming_integrity"
+            ]
+          },
+          "target": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "cutoff": {
+            "type": "number"
+          },
+          "horizon": {
+            "type": "number",
+            "minimum": 0
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "feature": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "number"
+                },
+                "available": {
+                  "type": "number"
+                },
+                "observed": {
+                  "type": "boolean"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "system": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "feature",
+                "time",
+                "available",
+                "observed",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "band": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "perturbation": {
+            "type": "number"
+          },
+          "lag": {
+            "type": "number",
+            "minimum": 0
+          },
+          "assignment": {
+            "type": "number"
+          },
+          "randomized": {
+            "type": "boolean"
+          },
+          "group": {
+            "type": "string"
+          },
+          "variant": {
+            "type": "string"
+          },
+          "scale": {
+            "type": "number",
+            "minimum": 0
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "person",
+          "family",
+          "target",
+          "unit",
+          "cutoff",
+          "horizon",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "version",
+    "cases"
+  ],
+  "additionalProperties": false
+}

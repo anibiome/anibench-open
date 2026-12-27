@@ -5,6 +5,7 @@ import copy
 import math
 import re
 
+from .canonical import canonicalize
 from .engine import constants, reference, score, visit_days, whole_days
 from .geometry import calendar
 from .studies import INERT
@@ -76,10 +77,10 @@ def resources(study: dict, units: dict | None = None) -> tuple[float, float]:
     units = units or constants()["assay_units"]
     usd = minutes = 0
     seen = {}
-    for x in study.get("layers", []):
+    for x in canonicalize(study)["layers"]:
         days = set(whole_days(visit_days(x)))
         n = x.get("n", study["n"])
-        key = (x["system"], x.get("assay", ""), x.get("cohort", ""), tuple(sorted(x.get("arms", []))), n)
+        key = (x["system"], x.get("assay", ""), x.get("cohort", ""), tuple(sorted(x.get("arms", []))), n, x.get("period_id"), tuple(x.get("analytes", [])))
         prior = seen.setdefault(key, set())
         days -= prior
         prior.update(days)
@@ -242,3 +243,91 @@ def draft(record: dict, ref: dict | None = None) -> dict:
         if n and len(arms) > 1 and not reported:
             card["notes"] = "The registry does not give group sizes. Equal groups are assumed. Correct them if the split was different."
     return card
+
+
+def synchronize(study, ref=None):
+    """Align panels with equal visit counts, retaining reversed and unlinked schedules."""
+    moving = {s["id"] for s in (ref or reference())["systems"] if s["changes"]}
+    result = copy.deepcopy(study)
+    groups = {}
+    for x in result["layers"]:
+        if x["system"] not in moving or calendar(x) != (0, 1):
+            continue
+        d = visit_days(x)
+        if len(d) <= 24:
+            groups.setdefault((x.get("cohort", ""), len(d)), []).append((x, d))
+    changed = False
+    for rows in groups.values():
+        if len({x["system"] for x, _ in rows}) < 2:
+            continue
+        days = [d for _, d in rows]
+        anchor = min(days, key=lambda d: (-days.count(d), d))
+        for x, d in rows:
+            if d != anchor and len(whole_days(d)) == len(whole_days(anchor)):
+                x["days"] = anchor
+                changed = True
+    return result if changed else None
+
+
+def plan(study, *, budget_usd=None, max_hours=None, steps=1, level=None, units=None, arm_prices=None):
+    """Pareto frontier of cumulative design gain, assay spend and active hours."""
+    if type(steps) is not int or steps not in (1, 2):
+        raise ValueError("steps must be 1 or 2")
+    valid = lambda n: type(n) in (int, float) and math.isfinite(n) and n >= 0
+    if any(v is not None and not valid(v) for v in (budget_usd, max_hours)):
+        raise ValueError("Caps must be finite and nonnegative")
+    prices = constants()["assay_units"] if units is None else units
+    arm_prices = arm_prices or {}
+    start = canonicalize(study)
+    initial = score(start, level)
+    missing, rows = set(), {}
+
+    def priced(card):
+        return all(all(valid(prices.get(x["system"], {}).get(k)) for k in ("usd", "minutes")) for x in card["layers"])
+
+    def walk(card, path, extra, minutes):
+        choices = options(card)
+        aligned = synchronize(card)
+        if aligned:
+            choices.append(("Synchronize existing panels", aligned))
+        for name, candidate in choices:
+            if name in path:
+                continue
+            add, burden = extra, minutes
+            if candidate.get("design") != card.get("design") and candidate["n"] == card["n"]:
+                if card.get("design"):
+                    continue  # preserve existing allocations
+                p = arm_prices.get(name, {})
+                if not all(valid(p.get(k)) for k in ("usd", "minutes")):
+                    missing.add(name)
+                    continue
+                add, burden = add + p["usd"], burden + p["minutes"]
+            if not priced(candidate):
+                missing.add(name)
+                continue
+            cost, active = resources(candidate, prices)
+            cost, hours = cost - base + add, (active - base_time + burden) / 60
+            if not valid(cost) or not valid(hours) or (budget_usd is not None and cost > budget_usd) or (max_hours is not None and hours > max_hours):
+                continue
+            actions = path + [name]
+            result = score(candidate, level)
+            gain = result["whole"] - initial["whole"]
+            if gain > 0:
+                row = dict(actions=actions, gain=gain, whole=result["whole"], cost_usd=cost, participant_hours=hours,
+                           bridge=result["bridge"], supported_pairs=result["supported_pairs"],
+                           voi_per_1k=gain*1000/cost if cost else None, voi_per_hour=gain/hours if hours else None)
+                rows.setdefault((cost, hours, gain), row)
+            if len(actions) < steps:
+                walk(candidate, actions, add, burden)
+
+    if priced(start):
+        base, base_time = resources(start, prices)
+        walk(start, [], 0, 0)
+    else:
+        missing.add("Existing panels")
+    frontier = []
+    for cost, hours, gain in sorted(rows, key=lambda k: (-k[2], k[0], k[1])):
+        if not any(r["cost_usd"] <= cost and r["participant_hours"] <= hours for r in frontier):
+            frontier.append(rows[cost, hours, gain])
+    return {"plans": frontier, "unpriced": sorted(missing),
+            "reason": None if frontier else "No priced positive-gain plan meets both caps."}

@@ -1,4 +1,5 @@
 // Study planning in JavaScript. Mirrors src/anibench/plan.py; tests/test_parity.py compares them.
+import { canonicalize } from "./canonical.mjs";
 import { score, visitDays, wholeDays } from "./engine.mjs";
 import { calendar } from "./geometry.mjs";
 import { INERT } from "./studies.mjs";
@@ -44,9 +45,9 @@ export function options(study, ref) {
 export function resources(study, units) {
   let usd = 0, minutes = 0;
   const seen = new Map();
-  for (const x of study.layers ?? []) {
+  for (const x of canonicalize(study).layers) {
     const days = wholeDays(visitDays(x)), n = x.n ?? study.n;
-    const key = JSON.stringify([x.system, x.assay ?? "", x.cohort ?? "", [...(x.arms ?? [])].sort((a,b) => a-b), n]);
+    const key = JSON.stringify([x.system, x.assay ?? "", x.cohort ?? "", [...(x.arms ?? [])].sort((a,b) => a-b), n, x.period_id, x.analytes ?? []]);
     const prior = seen.get(key) ?? new Set(), before = prior.size;
     for (const d of days) prior.add(d);
     seen.set(key, prior);
@@ -159,4 +160,62 @@ export function draft(record, ref) {
   if (design.studyType === "INTERVENTIONAL" && arms.length) card.design = { randomised: design.designInfo?.allocation === "RANDOMIZED", arms, ...(design.designInfo?.interventionModel === "CROSSOVER" ? { crossover: true } : {}) };
   if (card.design && n && arms.length > 1 && !reported) card.notes = "The registry does not give group sizes. Equal groups are assumed. Correct them if the split was different.";
   return card;
+}
+
+export function synchronize(study,ref) {
+  const moving = new Set(ref.systems.filter(x=>x.changes).map(x=>x.id)), result=structuredClone(study), groups=new Map();
+  for (const x of result.layers) {
+    const cal=calendar(x);
+    if (!moving.has(x.system) || cal.reversals || !cal.quality) continue;
+    const d=visitDays(x), key=JSON.stringify([x.cohort ?? "",d.length]);
+    if (d.length > 24) continue;
+    if (!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push({x,d});
+  }
+  let changed=false;
+  for (const rows of groups.values()) {
+    if (new Set(rows.map(({x})=>x.system)).size < 2) continue;
+    const count = d => rows.filter(r=>JSON.stringify(r.d)===JSON.stringify(d)).length;
+    const compare=(a,b)=>{ for(let i=0;i<a.length;i++) if(a[i]!==b[i]) return a[i]-b[i]; return 0; };
+    const anchor=rows.map(r=>r.d).sort((a,b)=>count(b)-count(a)||compare(a,b))[0];
+    for (const {x,d} of rows) if(compare(d,anchor) && wholeDays(d).length===wholeDays(anchor).length) { x.days=anchor; changed=true; }
+  }
+  return changed ? result : null;
+}
+
+export function plan(study,ref,constants,{budget_usd=null,max_hours=null,steps=1,level=null,units=constants.assay_units,arm_prices={}}={}) {
+  const valid=n=>Number.isFinite(n) && n>=0;
+  if (![1,2].includes(steps)) throw Error("steps must be 1 or 2");
+  if ([budget_usd,max_hours].some(n=>n!==null&&!valid(n))) throw Error("Caps must be finite and nonnegative");
+  const start=canonicalize(study), initial=score(start,ref,constants,level), missing=new Set(), rows=new Map();
+  const ok=p=>valid(p?.usd)&&valid(p?.minutes), priced=s=>s.layers.every(x=>ok(units[x.system]));
+  let base,baseTime;
+  function walk(card,path,extra,minutes) {
+    const choices=options(card,ref), aligned=synchronize(card,ref);
+    if(aligned) choices.push(["Synchronize existing panels",aligned]);
+    for(const [name,candidate] of choices) {
+      if (path.includes(name)) continue;
+      let add=extra, burden=minutes;
+      if(JSON.stringify(candidate.design)!==JSON.stringify(card.design) && candidate.n===card.n) {
+        if(card.design) continue;
+        const p=arm_prices[name];
+        if(!ok(p)) { missing.add(name); continue; }
+        add+=p.usd; burden+=p.minutes;
+      }
+      if(!priced(candidate)) { missing.add(name); continue; }
+      const [usd,active]=resources(candidate,units), cost=usd-base+add, hours=(active-baseTime+burden)/60;
+      if(!valid(cost)||!valid(hours)||(budget_usd!==null&&cost>budget_usd)||(max_hours!==null&&hours>max_hours)) continue;
+      const actions=[...path,name], result=score(candidate,ref,constants,level), gain=result.whole-initial.whole;
+      const key=JSON.stringify([cost,hours,gain]);
+      if(gain>0&&!rows.has(key)) rows.set(key,{actions,gain,whole:result.whole,cost_usd:cost,participant_hours:hours,
+        bridge:result.bridge,supported_pairs:result.supported_pairs,voi_per_1k:cost?gain*1000/cost:null,voi_per_hour:hours?gain/hours:null});
+      if(actions.length<steps) walk(candidate,actions,add,burden);
+    }
+  }
+  if(priced(start)) { [base,baseTime]=resources(start,units); walk(start,[],0,0); }
+  else missing.add("Existing panels");
+  const plans=[];
+  for(const row of [...rows.values()].sort((a,b)=>b.gain-a.gain||a.cost_usd-b.cost_usd||a.participant_hours-b.participant_hours))
+    if(!plans.some(r=>r.cost_usd<=row.cost_usd&&r.participant_hours<=row.participant_hours)) plans.push(row);
+  return {plans,unpriced:[...missing].sort(),reason:plans.length?null:"No priced positive-gain plan meets both caps."};
 }

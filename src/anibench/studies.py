@@ -7,6 +7,7 @@ import sys
 from importlib.resources import files
 from pathlib import Path
 
+from .canonical import canonicalize
 from .engine import reference
 
 EVIDENCE = {"paper": "the paper or its public data reports the assay", "abstract": "the abstract reports it",
@@ -139,4 +140,9 @@ def check(s: dict) -> list[str]:
         out.append("at least one arm needs participants")
     elif arms and not design.get("crossover") and sum(a["n"] for a in arms) > s["n"]:
         out.append("the arms add up to more people than the study")
+    if not out:
+        try:
+            canonicalize(s)
+        except (TypeError, AttributeError, ValueError) as exc:
+            out.append(str(exc))
     return out

@@ -17,7 +17,7 @@
     "terms": "whole genome|genotyp|exome|gwas",
     "features": 500000
    },
-   "rms_correlation": 0.3543
+   "rms_correlation": 0.3801
   },
   {
    "id": "epigenome",
@@ -34,7 +34,7 @@
     "terms": "methylation|epigenetic|biological age",
     "features": 850000
    },
-   "rms_correlation": 0.3543
+   "rms_correlation": 0.3801
   },
   {
    "id": "transcriptome",
@@ -51,7 +51,7 @@
     "terms": "rna-seq|transcriptom|gene expression",
     "features": 20000
    },
-   "rms_correlation": 0.6525
+   "rms_correlation": 0.7434
   },
   {
    "id": "proteome",
@@ -68,7 +68,7 @@
     "terms": "proteom|olink|somascan",
     "features": 500
    },
-   "rms_correlation": 0.2059
+   "rms_correlation": 0.2032
   },
   {
    "id": "metabolome",
@@ -85,7 +85,7 @@
     "terms": "metabolom|lipidom",
     "features": 250
    },
-   "rms_correlation": 0.1924
+   "rms_correlation": 0.1666
   },
   {
    "id": "glycome",
@@ -102,7 +102,7 @@
     "terms": "glycan|glycom",
     "features": 24
    },
-   "rms_correlation": 0.3543
+   "rms_correlation": 0.3801
   },
   {
    "id": "microbiome",
@@ -119,7 +119,7 @@
     "terms": "microbiom|microbiota|16s|metagenom",
     "features": 300
    },
-   "rms_correlation": 0.2281
+   "rms_correlation": 0.2267
   },
   {
    "id": "immune",
@@ -136,7 +136,7 @@
     "terms": "cytokine|interleukin|immune|t cell|flow cytometry|crp|tnf|inflammat",
     "features": 10
    },
-   "rms_correlation": 0.4075
+   "rms_correlation": 0.4051
   },
   {
    "id": "clinical",
@@ -153,7 +153,7 @@
     "terms": "glucose|insulin|cholesterol|lipid|blood pressure|hba1c|triglycer|creatinine|hormone",
     "features": 10
    },
-   "rms_correlation": 0.1731
+   "rms_correlation": 0.172
   },
   {
    "id": "body",
@@ -170,7 +170,7 @@
     "terms": "grip|gait|walk|strength|vo2|dxa|dexa|body composition|weight|lean mass|fat mass",
     "features": 3
    },
-   "rms_correlation": 0.3543
+   "rms_correlation": 0.3801
   },
   {
    "id": "brain",
@@ -187,7 +187,7 @@
     "terms": "mri of the brain|brain mri|fmri|eeg|cortical",
     "features": 100
    },
-   "rms_correlation": 0.3543
+   "rms_correlation": 0.3801
   },
   {
    "id": "cognition",
@@ -204,7 +204,7 @@
     "terms": "cognit|memory|reaction time|attention|executive",
     "features": 3
    },
-   "rms_correlation": 0.3543
+   "rms_correlation": 0.3801
   },
   {
    "id": "mood",
@@ -221,7 +221,7 @@
     "terms": "depress|anxiety|mood|quality of life|well-being|wellbeing|stress|sleep quality",
     "features": 3
    },
-   "rms_correlation": 0.3543
+   "rms_correlation": 0.3801
   },
   {
    "id": "appearance",
@@ -238,7 +238,7 @@
     "terms": "facial|skin|voice",
     "features": 10
    },
-   "rms_correlation": 0.3543
+   "rms_correlation": 0.3801
   },
   {
    "id": "daily",
@@ -255,7 +255,7 @@
     "terms": "wearable|actigraph|acceleromet|continuous glucose|step count|fitbit",
     "features": 10
    },
-   "rms_correlation": 0.3543
+   "rms_correlation": 0.3801
   },
   {
    "id": "exposure",
@@ -273,7 +273,7 @@
     "features": 5
    },
    "responds": false,
-   "rms_correlation": 0.3543
+   "rms_correlation": 0.3801
   }
  ],
  "lags": [
@@ -357,5 +357,74 @@
    "effect": 0.125,
    "meaning": "an eighth of the size; 64 times"
   }
- ]
+ ],
+ "planning": {
+  "assay_units_note": "Illustrative planning assumptions per participant per assay day, in USD and active participant minutes. Replace with local costs and times. Excludes treatment, recruitment, setup and travel. Shared procedures are not bundled.",
+  "assay_units": {
+   "genome": {
+    "usd": 600,
+    "minutes": 12
+   },
+   "epigenome": {
+    "usd": 265,
+    "minutes": 12
+   },
+   "transcriptome": {
+    "usd": 235,
+    "minutes": 12
+   },
+   "proteome": {
+    "usd": 420,
+    "minutes": 12
+   },
+   "metabolome": {
+    "usd": 85,
+    "minutes": 10
+   },
+   "glycome": {
+    "usd": 105,
+    "minutes": 10
+   },
+   "microbiome": {
+    "usd": 150,
+    "minutes": 15
+   },
+   "immune": {
+    "usd": 135,
+    "minutes": 12
+   },
+   "clinical": {
+    "usd": 32,
+    "minutes": 8
+   },
+   "body": {
+    "usd": 45,
+    "minutes": 20
+   },
+   "brain": {
+    "usd": 550,
+    "minutes": 60
+   },
+   "cognition": {
+    "usd": 12,
+    "minutes": 20
+   },
+   "mood": {
+    "usd": 4,
+    "minutes": 6
+   },
+   "appearance": {
+    "usd": 3,
+    "minutes": 4
+   },
+   "daily": {
+    "usd": 2,
+    "minutes": 2
+   },
+   "exposure": {
+    "usd": 3,
+    "minutes": 5
+   }
+  }
+ }
 }

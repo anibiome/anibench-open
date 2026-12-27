@@ -1,4 +1,4 @@
-"""AniBench 4.0. Expected uncertainty reduction, effective width and graph geometry."""
+"""AniBench 4.1. Expected uncertainty reduction, effective width and graph geometry."""
 from __future__ import annotations
 
 import itertools
@@ -8,6 +8,7 @@ import re
 from functools import lru_cache
 from importlib.resources import files
 
+from .canonical import canonicalize
 from .geometry import calendar, capacity, dimensions, elapsed, geometry
 
 OBSERVE = ("within", "between", "change")
@@ -32,7 +33,11 @@ def reference() -> dict:
 
 
 def constants() -> dict:
-    return json.loads(_read("constants.json"))
+    """Expose the v4 planner contract while keeping the calibration export intact."""
+    measured = json.loads(_read("constants.json"))
+    planning = reference()["planning"]
+    return {**measured, "schema": "anibench.constants.v4",
+            "assay_units": planning["assay_units"], "assay_units_note": planning["assay_units_note"]}
 
 
 def flat_constants(raw: dict | None = None) -> dict:
@@ -390,6 +395,7 @@ def score(study: dict, level: int | None = None, const: dict | None = None, ref:
     ref, const = ref or reference(), const or flat_constants()
     if study.get("organism", "human") != "human":
         study = {"n": 0, "layers": []}
+    study = canonicalize(study)
     systems = ref["systems"]
     people, nested = study["n"], const.get("overlap", 1.0)
     rows: dict[str, list[dict]] = {}

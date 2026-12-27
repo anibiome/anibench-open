@@ -1,6 +1,6 @@
 # Terms of use
 
-Draft of 22 December 2026.
+26 December 2026.
 
 These terms cover the AniBench website. The code and the data have their own open licences, listed under [licences](ABOUT.md#licences). If a licence and these terms disagree about code or data, the licence decides.
 
@@ -14,9 +14,9 @@ AniBench is a research tool. It estimates how much a study design could teach ab
 
 It gives no medical advice, and it is not a medical device. A score says nothing about whether a treatment is safe or works, or whether a study is ethical or well run. Do not start, stop or change a treatment because of a score. A score does not replace an ethics committee, a statistician, a clinician or a regulator.
 
-## Scores can be wrong
+## Sources and corrections
 
-The method is an alpha version and has not been peer reviewed. Study cards are our reading of public sources and, where a card says so, of information from study teams or our own estimates. If you find an error, please [tell us](ABOUT.md#corrections). Check the original source before you rely on a number.
+Study cards cite public sources and identify information from study teams and estimates by the authors. If you find an error, please [tell us](ABOUT.md#corrections). Check the original source before you rely on a number.
 
 ## Your designs
 

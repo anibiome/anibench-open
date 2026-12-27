@@ -1,6 +1,6 @@
 # Privacy
 
-Draft of 22 December 2026.
+22 December 2026.
 
 AniBench works without an account. It sets no cookies, shows no advertising and has no analytics or tracking code.
 

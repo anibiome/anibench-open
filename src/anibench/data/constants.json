@@ -1,60 +1,60 @@
 {
- "schema": "anibench.constants.v4",
+ "schema": "anibench.constants.v3",
  "seed": 20261221,
- "rule": "The tau values are root mean squares over measured layers. Intervals resample those layers.",
+ "rule": "Each value is the root mean square over the measured layers. Intervals resample those layers.",
  "tau_within": {
-  "value": 0.3543,
+  "value": 0.3801,
   "measured": {
-   "clinical": 0.1731,
-   "cytokines": 0.4075,
-   "gut": 0.2281,
-   "metabolites": 0.1924,
-   "proteins": 0.2059,
-   "rna": 0.6525
+   "clinical": 0.172,
+   "cytokines": 0.4051,
+   "gut": 0.2267,
+   "metabolites": 0.1666,
+   "proteins": 0.2032,
+   "rna": 0.7434
   },
   "source": "iPOP seasonal release (Sailani 2020)",
   "meaning": "typical true correlation between two features of one body system, across people"
  },
  "tau_between": {
-  "value": 0.0764,
+  "value": 0.0827,
   "measured": {
-   "clinical~cytokines": 0.0731,
-   "clinical~gut": 0.0,
-   "clinical~metabolites": 0.1223,
-   "clinical~proteins": 0.1088,
-   "clinical~rna": 0.0719,
-   "cytokines~gut": 0.0577,
-   "cytokines~metabolites": 0.0552,
-   "cytokines~proteins": 0.0834,
-   "cytokines~rna": 0.0787,
-   "gut~metabolites": 0.075,
-   "gut~proteins": 0.0378,
-   "gut~rna": 0.0903,
-   "metabolites~proteins": 0.0861,
-   "metabolites~rna": 0.0753,
-   "proteins~rna": 0.05
+   "clinical~cytokines": 0.078,
+   "clinical~gut": 0.0244,
+   "clinical~metabolites": 0.128,
+   "clinical~proteins": 0.1104,
+   "clinical~rna": 0.0885,
+   "cytokines~gut": 0.0665,
+   "cytokines~metabolites": 0.0476,
+   "cytokines~proteins": 0.0872,
+   "cytokines~rna": 0.1201,
+   "gut~metabolites": 0.0925,
+   "gut~proteins": 0.0569,
+   "gut~rna": 0.0638,
+   "metabolites~proteins": 0.0911,
+   "metabolites~rna": 0.0764,
+   "proteins~rna": 0.0286
   },
   "source": "iPOP seasonal release (Sailani 2020)",
   "meaning": "typical true correlation between features of two body systems, across people"
  },
  "tau_change": {
-  "value": 0.0287,
+  "value": 0.0296,
   "measured": {
-   "clinical~cytokines": 0.0604,
-   "clinical~gut": 0.029,
-   "clinical~metabolites": 0.0599,
-   "clinical~proteins": 0.0342,
-   "clinical~rna": 0.0154,
-   "cytokines~gut": 0.0208,
-   "cytokines~metabolites": 0.0231,
-   "cytokines~proteins": 0.0171,
-   "cytokines~rna": 0.0,
-   "gut~metabolites": 0.0174,
-   "gut~proteins": 0.018,
-   "gut~rna": 0.0189,
-   "metabolites~proteins": 0.0166,
-   "metabolites~rna": 0.0167,
-   "proteins~rna": 0.0073
+   "clinical~cytokines": 0.062,
+   "clinical~gut": 0.0286,
+   "clinical~metabolites": 0.0573,
+   "clinical~proteins": 0.0295,
+   "clinical~rna": 0.0197,
+   "cytokines~gut": 0.0234,
+   "cytokines~metabolites": 0.0316,
+   "cytokines~proteins": 0.024,
+   "cytokines~rna": 0.0148,
+   "gut~metabolites": 0.0161,
+   "gut~proteins": 0.0179,
+   "gut~rna": 0.0174,
+   "metabolites~proteins": 0.0165,
+   "metabolites~rna": 0.0209,
+   "proteins~rna": 0.0051
   },
   "source": "iPOP seasonal release (Sailani 2020)",
   "meaning": "typical true correlation of two systems moving together inside one person"
@@ -72,18 +72,18 @@
   "meaning": "typical true per-arm treatment effect versus sham, in baseline SD"
  },
  "tau_together": {
-  "value": 0.0804,
+  "value": 0.0767,
   "measured": {
-   "proteomics~metabolomics": 0.0724,
-   "proteomics~lipidomics": 0.0826,
-   "proteomics~glycomics": 0.0803,
-   "proteomics~cytomics": 0.0477,
-   "metabolomics~lipidomics": 0.1122,
+   "proteomics~metabolomics": 0.0901,
+   "proteomics~lipidomics": 0.0743,
+   "proteomics~glycomics": 0.0697,
+   "proteomics~cytomics": 0.0,
+   "metabolomics~lipidomics": 0.088,
    "metabolomics~glycomics": 0.0,
-   "metabolomics~cytomics": 0.0464,
+   "metabolomics~cytomics": 0.0453,
    "lipidomics~glycomics": 0.0,
-   "lipidomics~cytomics": 0.1274,
-   "glycomics~cytomics": 0.1135
+   "lipidomics~cytomics": 0.1295,
+   "glycomics~cytomics": 0.1173
   },
   "source": "plasma-exchange trial release (Fuentealba 2025)",
   "meaning": "typical true correlation between two systems' responses to treatment"
@@ -123,173 +123,106 @@
  },
  "panel": {
   "clinical": {
-   "ceiling": 0.993,
+   "ceiling": 1.0,
    "half": 55.0,
-   "fit_rmse": 0.02
+   "fit_rmse": 0.015
   },
   "immune": {
-   "ceiling": 0.589,
-   "half": 5.0,
-   "fit_rmse": 0.041
+   "ceiling": 0.554,
+   "half": 3.0,
+   "fit_rmse": 0.024
   },
   "microbiome": {
-   "ceiling": 0.538,
-   "half": 29.0,
-   "fit_rmse": 0.008
+   "ceiling": 0.303,
+   "half": 15.0,
+   "fit_rmse": 0.006
   },
   "metabolome": {
-   "ceiling": 0.707,
-   "half": 47.0,
-   "fit_rmse": 0.014
-  },
-  "proteome": {
-   "ceiling": 0.428,
-   "half": 34.0,
+   "ceiling": 0.687,
+   "half": 44.0,
    "fit_rmse": 0.011
   },
+  "proteome": {
+   "ceiling": 0.438,
+   "half": 37.0,
+   "fit_rmse": 0.003
+  },
   "transcriptome": {
-   "ceiling": 0.428,
-   "half": 7.0,
-   "fit_rmse": 0.013
+   "ceiling": 0.433,
+   "half": 6.0,
+   "fit_rmse": 0.012
   },
   "default": {
-   "ceiling": 0.564,
-   "half": 31.5
+   "ceiling": 0.496,
+   "half": 26.0
   },
   "genome": {
    "ceiling": 0.0,
    "half": 1.0
   },
   "epigenome": {
-   "ceiling": 0.428,
-   "half": 7.0
+   "ceiling": 0.433,
+   "half": 6.0
   }
  },
  "panel_curves": {
   "clinical": {
-   "1": 0.0,
-   "2": 0.033,
-   "4": 0.036,
+   "1": 0.013,
+   "2": 0.025,
+   "4": 0.054,
    "8": 0.112,
-   "16": 0.243
+   "16": 0.249
   },
   "immune": {
-   "1": 0.066,
-   "2": 0.228,
-   "4": 0.28,
-   "8": 0.317,
-   "16": 0.411,
-   "32": 0.552
+   "1": 0.163,
+   "2": 0.226,
+   "4": 0.294,
+   "8": 0.379,
+   "16": 0.451,
+   "32": 0.544
   },
   "microbiome": {
-   "1": 0.0,
-   "2": 0.034,
-   "4": 0.069,
-   "8": 0.115,
+   "1": 0.022,
+   "2": 0.047,
+   "4": 0.067,
+   "8": 0.101,
+   "16": 0.152,
+   "32": 0.21
+  },
+  "metabolome": {
+   "1": 0.02,
+   "2": 0.03,
+   "4": 0.053,
+   "8": 0.113,
    "16": 0.195,
-   "32": 0.281
-  },
-  "metabolome": {
-   "1": 0.0,
-   "2": 0.035,
-   "4": 0.07,
-   "8": 0.124,
-   "16": 0.199,
-   "32": 0.281,
-   "64": 0.399,
-   "128": 0.501,
-   "256": 0.589,
-   "512": 0.664
+   "32": 0.294,
+   "64": 0.401,
+   "128": 0.492,
+   "256": 0.576,
+   "512": 0.654
   },
   "proteome": {
-   "1": 0.0,
-   "2": 0.017,
-   "4": 0.026,
-   "8": 0.071,
-   "16": 0.154,
-   "32": 0.212,
-   "64": 0.279,
-   "128": 0.335
+   "1": 0.012,
+   "2": 0.022,
+   "4": 0.044,
+   "8": 0.084,
+   "16": 0.132,
+   "32": 0.204,
+   "64": 0.272,
+   "128": 0.343
   },
   "transcriptome": {
-   "1": 0.062,
-   "2": 0.101,
-   "4": 0.173,
-   "8": 0.237,
-   "16": 0.273,
-   "32": 0.344,
-   "64": 0.376,
-   "128": 0.395,
-   "256": 0.418,
-   "512": 0.437,
-   "1024": 0.44
-  }
- },
- "assay_units_note": "Illustrative planning assumptions per participant per assay day, in USD and active participant minutes. Replace with local costs and times. Excludes treatment, recruitment, setup and travel. Shared procedures are not bundled.",
- "assay_units": {
-  "genome": {
-   "usd": 600,
-   "minutes": 12
-  },
-  "epigenome": {
-   "usd": 265,
-   "minutes": 12
-  },
-  "transcriptome": {
-   "usd": 235,
-   "minutes": 12
-  },
-  "proteome": {
-   "usd": 420,
-   "minutes": 12
-  },
-  "metabolome": {
-   "usd": 85,
-   "minutes": 10
-  },
-  "glycome": {
-   "usd": 105,
-   "minutes": 10
-  },
-  "microbiome": {
-   "usd": 150,
-   "minutes": 15
-  },
-  "immune": {
-   "usd": 135,
-   "minutes": 12
-  },
-  "clinical": {
-   "usd": 32,
-   "minutes": 8
-  },
-  "body": {
-   "usd": 45,
-   "minutes": 20
-  },
-  "brain": {
-   "usd": 550,
-   "minutes": 60
-  },
-  "cognition": {
-   "usd": 12,
-   "minutes": 20
-  },
-  "mood": {
-   "usd": 4,
-   "minutes": 6
-  },
-  "appearance": {
-   "usd": 3,
-   "minutes": 4
-  },
-  "daily": {
-   "usd": 2,
-   "minutes": 2
-  },
-  "exposure": {
-   "usd": 3,
-   "minutes": 5
+   "1": 0.069,
+   "2": 0.107,
+   "4": 0.178,
+   "8": 0.247,
+   "16": 0.306,
+   "32": 0.347,
+   "64": 0.381,
+   "128": 0.404,
+   "256": 0.426,
+   "512": 0.445,
+   "1024": 0.454
   }
  }
 }

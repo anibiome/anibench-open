@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AniBench 4.0 · Study explorer and calculator</title>
+<title>AniBench 4.1.0 · Study explorer and calculator</title>
 <meta name="description" content="An open benchmark for human studies. Separate scores for what a study can observe and what it can estimate through intervention.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://clinicaltrials.gov; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -14,9 +14,9 @@
 <header class="bar"><a class="mark" href="./" aria-label="AniBench home"><svg viewBox="0 -12 4648 703" aria-hidden="true"><path d="M464 517H195L140 679H-5L252 0H412L662 679H517ZM428 407 331 112 232 407ZM1343 0V679H1212L867 202V679H736V0H867L1212 476V0ZM1622 679H1485V0H1622ZM2328 483Q2328 571 2267 625Q2206 679 2087 679H1765V0H2068Q2183 0 2240.5 48Q2298 96 2298 180Q2298 231 2270.5 268.5Q2243 306 2189 322Q2262 339 2295 379Q2328 419 2328 483ZM1902 106V280H2056Q2106 280 2133.5 256Q2161 232 2161 192Q2161 150 2132 128Q2103 106 2050 106ZM2190 477Q2190 385 2070 385H1902V573H2069Q2190 573 2190 477ZM2901 420 2900 458H2526Q2533 526 2566.5 558.5Q2600 591 2655 591Q2734 591 2759 528H2890Q2872 600 2810.5 645.5Q2749 691 2654 691Q2573 691 2514.5 657.5Q2456 624 2425 563.5Q2394 503 2394 424Q2394 343 2426.5 281Q2459 219 2517 184.5Q2575 150 2650 150Q2728 150 2784.5 183.5Q2841 217 2871 278Q2901 339 2901 420ZM2767 372Q2762 314 2731.5 282Q2701 250 2651 250Q2602 250 2570 281Q2538 312 2528 372ZM3460 353V679H3328V383Q3328 321 3301 290.5Q3274 260 3227 260Q3179 260 3149.5 292Q3120 324 3120 383V679H2988V162H3107V235Q3158 150 3270 150Q3355 150 3407.5 201.5Q3460 253 3460 353ZM3541 420Q3541 338 3574 276.5Q3607 215 3665.5 182.5Q3724 150 3799 150Q3905 150 3966.5 202.5Q4028 255 4041 344H3907Q3889 257 3798 257Q3741 257 3708 300Q3675 343 3675 419Q3675 496 3708 540Q3741 584 3799 584Q3845 584 3871 562.5Q3897 541 3907 497H4040Q4027 586 3964.5 638.5Q3902 691 3799 691Q3724 691 3665.5 658Q3607 625 3574 564Q3541 503 3541 420ZM4602 354V679H4470V380Q4470 322 4441.5 291.5Q4413 261 4368 261Q4321 261 4291.5 293Q4262 325 4262 382V679H4130V-41H4262V231Q4285 192 4322 171Q4359 150 4409 150Q4495 150 4548.5 203.5Q4602 257 4602 354Z"/></svg></a><nav aria-label="Pages"><a href="why.html">Overview</a><a href="method.html">Method</a><a href="explore.html">Studies</a><a href="explore.html#plan">Calculator</a><a href="paper.html">Paper</a><a href="https://github.com/anibiome/anibench-open">GitHub</a></nav></header>
 <main id="main">
   <section class="hero" id="top">
-    <p class="edition">AniBench 4.0 / Study explorer</p><h1>Compare studies and design a trial</h1>
+    <p class="edition">AniBench 4.1.0 / Study explorer</p><h1>Compare studies and design a trial</h1>
     <p class="lead">Compare any two studies, filter the rankings, score your own trial and see what one change would add.</p>
-    <nav class="tabs" aria-label="On this page"><a href="#board">Rankings</a><a href="#compare">Compare two</a><a href="#plan">Your trial</a><a href="#whatif">More people</a><a href="#models">Earlier model tasks</a><a href="#stress">Try to break it</a><a href="#method">The formula</a></nav>
+    <nav class="tabs" aria-label="On this page"><a href="#board">Rankings</a><a href="#compare">Compare two</a><a href="#plan">Your trial</a><a href="#whatif">More people</a><a href="#intelligence">Intelligence Bench</a><a href="#models">iPOP results</a><a href="#stress">Try to break it</a><a href="#method">The formula</a></nav>
   </section>
 <section id="board">
     <div class="head"><h2>Rankings</h2><p>These are examples, not a list of every trial. If a study reports an assay, it counts. Open a study to see everything it measured, in how many people, and where we read it.</p></div>
@@ -57,6 +57,13 @@
       <div><p><b>Only have a paper?</b><span>Copy our instructions, give them to an AI assistant with the paper, then upload the card it writes</span></p><button type="button" id="ask">Copy instructions</button></div>
       <div><p><b>Start fresh</b><span>Fill in the form yourself</span></p><button type="button" id="blank">Start a blank study</button></div>
     </div>
+    <form id="caps" class="pair">
+      <label>Additional USD<input type="number" name="budget" min="0" step="any" required value="10000"></label>
+      <label>Active hours<input type="number" name="hours" min="0" step="any" required value="200"></label>
+      <label>Changes<select name="steps"><option>1</option><option>2</option></select></label>
+      <button>Find feasible plans</button>
+    </form>
+    <div id="feasible" aria-live="polite"></div>
     <div id="found" aria-live="polite"></div>
     <div class="lab">
       <div><form id="form"></form><details id="units"></details></div>
@@ -82,8 +89,23 @@
     </div>
   </section>
 
+  <section id="intelligence">
+    <div class="head"><h2>Intelligence Bench</h2><p>Can a forecast beat personal history and strong alternatives on people held out of training? A high study score alone cannot answer that question.</p></div>
+    <div class="tasks">
+      <div><h3>Recovery and its cost</h3><p>Follow a departure above or below a personal band. Two visits back inside confirm a return. Score function and effort separately.</p>
+      <h3>Coupled changes</h3><p>Predict a later reversal and the chance of two events together. Break person links or time order to test the gain.</p></div>
+      <div><h3>Sparse measurements</h3><p>Reorder or copy columns, then try a different panel at the same price.</p>
+      <h3>Intervention arms</h3><p>Freeze both forecasts before allocation. Compare observed groups with uncertainty.</p>
+      <h3>Integrity</h3><p>Change units or wording. Equivalent evidence must yield the same answer.</p></div>
+    </div>
+    <p><strong>Independent blind entry is open.</strong> Tests verify the protocol contracts, task and answer schemas, forecast freeze and grading arithmetic. No external entrant has submitted a pre-committed forecast against a sealed key of unseen longitudinal human outcomes.</p>
+    <p class="note">The lower 95% bound on error reduction must exceed zero against every required comparator. Missing support stays visible.</p>
+    <a href="method.html#intelligence-bench">Read the scoring rules and file formats</a>
+  </section>
+
   <section id="models">
-    <div class="head"><h2>Earlier model tasks</h2><p>Two tasks on public data from about 100 people in the iPOP cohort. Every tested person is one the model has never seen.</p></div>
+    <div class="head"><h2>iPOP results</h2><p>Version 4.1.0 publishes the <a href="method.html#prediction-and-calibration">rerun calibration</a> from iPOP and the plasma-exchange trial. The iPOP models used five outer and three inner person-disjoint folds. Training data alone determined feature filters, ranks and penalties. Only observed targets counted.</p></div>
+    <p>Hidden clinical gain was <strong>+19.7% [+16.9, +22.0]</strong> against the training mean (90% interval). <strong>Personal history won at the next visit in every layer.</strong> Whole-layer ridge gains were clinical −11.0%, immune −26.4%, microbiome −16.3%, metabolome −22.4%, proteome −8.5% and transcriptome −1.0%.</p>
     <div class="tasks" id="tasks"></div>
   </section>
 
@@ -115,7 +137,7 @@
     </ul>
   </section>
 </main>
-<footer><nav aria-label="About this website"><a href="about.html">About</a><a href="method.html">Method</a><a href="search.html">Missing a study?</a><a href="contribute.html">Contribute</a><a href="about.html#how-to-cite">Cite</a><a href="about.html#licences">Licences</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:info@ani.ai">Contact</a></nav><p>AniBench 4.0, © 2026 ANI BIOME PBC and contributors. Code Apache-2.0, data CC BY 4.0. ANI runs some of the studies on this page. They follow the same rules. For research, not medical advice.</p></footer>
+<footer><nav aria-label="About this website"><a href="about.html">About</a><a href="method.html">Method</a><a href="search.html">Missing a study?</a><a href="contribute.html">Contribute</a><a href="about.html#how-to-cite">Cite</a><a href="about.html#licences">Licences</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:info@ani.ai">Contact</a></nav><p>AniBench 4.1, © 2026 ANI BIOME PBC and contributors. Code Apache-2.0, data CC BY 4.0. ANI runs some of the studies on this page. They follow the same rules. For research, not medical advice.</p></footer>
 <div id="tip" role="tooltip" hidden></div>
 <script type="module" src="app.mjs"></script>
 </body>

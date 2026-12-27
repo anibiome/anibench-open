@@ -1,21 +1,29 @@
-# AniBench 4.0 in two minutes
+# AniBench 4.1.0 in two minutes
 
-A trial measures immune markers at enrollment and physical function six months later. Can those data show whether the two changed together? That requires both measurements in the same participants at both time points. AniBench asks whether a study captures a whole person as a coupled, changing system. It makes gaps like this visible before the protocol is fixed.
+A trial measures immune markers at enrollment and physical function six months later. Did they change together? To find out, measure both in the same people at both visits. AniBench shows where a study misses connections like this while there is still time to change the design.
 
 ## What a participant contributes
 
-**Width** estimates non-redundant dimensions per person. Ten copies of a signal still carry one dimension. For a measured spectrum the participation ratio is d<sub>eff</sub> = (Σλ)² / Σλ². Where only a study description exists, the calculator uses a reference ceiling based on typical squared correlations. Count distinct analytes after merging replicates and each questionnaire composite once.
+**Width** counts distinct signals per person. Ten copies of one signal still count once. The calculator estimates redundancy from a panel’s measured correlations or a reference panel. A questionnaire composite counts once.
 
-**Depth** counts repeat observations across elapsed study days. W × D credits a daily sensor for its own repetitions. A baseline-only assay contributes once. Each backward step in the submitted calendar increases the repeat discount. Unlinked visits add no depth.
+**Depth** counts linked observations over time. In width × depth, a daily sensor earns credit for its own repetitions. A blood test taken only at enrollment counts once.
 
-**Coordination** asks whether the measurements connect the systems. The Fiedler eigenvalue λ₂ measures connectivity of the normalized sampling graph. The coordinated index multiplies W × D by normalized connectivity and the weakest longitudinal bridge. The weakest longitudinal bridge falls to zero if any changing system is isolated. Pairing muscle function and metabolic assays on the same days can reveal dynamics that separate schedules miss.
+**Coordination** asks whether the sampling schedule connects the systems. Measuring muscle function and metabolism together on repeated visits lets researchers track how both change. If one changing system has no such link, the coordinated score falls to zero.
 
 ## Design a trial
 
 Enter participants, assays and visits in the [calculator](../site/explore.html#plan). Observe estimates the information about states and changes. Intervene adds treatment contrasts. Among {{studies}} ranked examples, {{leader.observe.1}} led Observe and {{leader.intervene.1}} led Intervene.
 
-The planner reports the change in Whole Human, the average of both scores, in percentage points per $1,000 and per participant-hour. Observational designs contribute zero on the intervention side. Adjust the unit prices and active minutes for your site. A missing cost denominator leaves efficiency unpriced. Study scores describe what the design permits, independent of whether an intervention worked.
+The planner estimates how much each change adds to Whole Human, the average of the two scores, per $1,000 and per participant-hour. Adjust prices and times for your site. A study can score highly even if its intervention has no effect.
 
-## What has been tested
+## What the rerun found
 
-ANI funds the benchmark and runs some studies in the catalogue. The same scoring rules cover all sponsors. In earlier prediction tests the whole-layer model lost to a participant’s own feature history on all six next-visit tasks. The [paper](../paper/paper.md) reports the comparisons and intervals. The [method](METHOD.md) describes the assumptions and the [disclosure](ABOUT.md) lists the interests involved.
+Version 4.1.0 publishes fresh [calibration estimates](METHOD.md#prediction-and-calibration) from iPOP and a plasma-exchange trial. The iPOP models used five outer and three inner folds, keeping each person’s visits together. Only training data determined feature selection, ranks and tuning. Only measured targets counted.
+
+At the same visit, five layers helped predict hidden clinical tests. The gain over the training mean was **+19.7% [+16.9, +22.0]** (90% interval). At the next visit, **each marker’s own history beat the whole-layer model**. Whole-layer gains were clinical −11.0%, immune −26.4%, microbiome −16.3%, metabolome −22.4%, proteome −8.5% and transcriptome −1.0%. Negative gains mean more error.
+
+## Intelligence Bench
+
+Can a model predict recovery and the effort it takes? Tests verify the [protocol](../site/explore.html#intelligence), task and answer schemas, forecast lock and grading arithmetic. **Independent entry is open.** No external team has locked in a forecast against a sealed key of unseen human outcomes tracked over time.
+
+ANI funds the benchmark and runs some listed studies. The [paper](../paper/paper.md) gives the full results and the [disclosure](ABOUT.md) lists the interests involved.

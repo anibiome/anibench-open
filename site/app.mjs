@@ -1,5 +1,5 @@
 import { questions, score, visitDays, OBSERVE, INTERVENE } from "./engine.mjs";
-import { improve, draft, mainSchedule, resize, road } from "./plan.mjs";
+import { plan, improve, draft, mainSchedule, resize, road } from "./plan.mjs";
 import { ADDS, add } from "./story.mjs";
 import { ahead, begun, check, fromCsv, standard, MIN_PEOPLE } from "./studies.mjs";
 
@@ -378,7 +378,17 @@ async function readFile(file) {
     start({ ...s, id: "my-study", short: s.name.slice(0,40), status: "draft", group: "draft", url: "" }, `Loaded ${esc(file.name)}: ${s.layers.length} ${s.layers.length === 1 ? "assay" : "assays"}.${s.design ? "" : " It names no treatment groups. Choose them under Groups if this is a trial."}`); opened();
   } catch (x) { say(`<p class="err">${esc(x instanceof SyntaxError ? `${file.name} is not a readable JSON file.` : x.message)}</p>`); }
 }
+$("#caps").addEventListener("submit", e => {
+  e.preventDefault();
+  const f=e.currentTarget.elements, el=$("#feasible");
+  if(!own.n) { el.textContent="Enter the number of people first."; return; }
+  const result=plan(own,ref,con,{budget_usd:+f.budget.value,max_hours:+f.hours.value,steps:+f.steps.value});
+  el.innerHTML=result.reason ? esc(result.reason) : result.plans.map(r=>
+    `<p><b>${esc(r.actions.join(" → "))}</b> · +${pc(r.gain,4)} points · $${num(r.cost_usd)} · ${r.participant_hours.toFixed(2)} h</p>`).join("");
+  if(result.unpriced.length) el.innerHTML+=`<p class="note">Unpriced changes excluded · ${esc(result.unpriced.join(", "))}</p>`;
+});
 function redraw() {
+  $("#feasible").textContent="";
   const arms = own.design?.arms ?? [];
   const clinic = mainSchedule(own);
   $("#protocol").textContent = (arms.length ? (own.design.randomised ? "Randomised" : "Nonrandomised") + " · " + arms.map(a => (a.n ?? "?") + " " + (a.gives.join(" + ") || "control")).join(" / ") : "Observational") +
@@ -456,4 +466,4 @@ if (selected) {
   start(selected, esc(selected.name) + (selected.status === "hypothetical" ? " · Hypothetical" : ""));
   $("#plan").scrollIntoView();
 } else if (openDesign()) $("#plan").scrollIntoView(); else if (linked) $("#whatif").scrollIntoView();
-else if (["#plan","#whatif","#compare","#board","#stress","#models","#method"].includes(location.hash)) $(location.hash).scrollIntoView();
+else if (["#intelligence","#plan","#whatif","#compare","#board","#stress","#models","#method"].includes(location.hash)) $(location.hash).scrollIntoView();

@@ -124,6 +124,8 @@
   {
    "system": "clinical",
    "assay": "Frailty index from yearly questionnaires",
+   "assay_id": "FI-36",
+   "kind": "questionnaire",
    "features": 1,
    "n": 25057,
    "days": [

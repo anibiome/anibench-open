@@ -158,7 +158,7 @@ def test_cross_language_geometry_and_overlap():
 
 
 def test_v4_schema_and_version():
-    assert __version__ == "4.0.0" and DATA["schema"] == "anibench.site.v4"
+    assert __version__ == "4.1.0" and DATA["schema"] == "anibench.site.v4"
     assert "empirical_v4" not in DATA["validation"]
 
 
@@ -176,3 +176,30 @@ def test_release_vocabulary():
         words = re.findall("[a-z]+", text.lower())
         phrases = set(words) | {a + " " + b for a, b in zip(words, words[1:])}
         assert not any(hashlib.sha256(w.encode()).hexdigest()[:20] in blocked for w in phrases), file
+
+
+def test_components_explain_zero():
+    s=load("ch-linked")
+    s["layers"][0]["linked"]=False
+    x=score(s)
+    assert x["bridge"]==0 and x["supported_pairs"]==1 and x["bridge_reason"]
+    assert sorted(map(len,x["components"]))==[1,2]
+    assert len(x["pair_support"])==3
+
+
+def test_constrained_path_and_alignment():
+    from anibench.plan import plan
+    s=load("ch-linked")
+    assert plan(s,budget_usd=0,max_hours=0,steps=2)["reason"]
+    s["layers"][0]["days"]=[2,92]
+    best=plan(s,budget_usd=0,max_hours=0)["plans"]
+    assert best and best[0]["actions"]==["Synchronize existing panels"]
+    assert best[0]["cost_usd"]==best[0]["participant_hours"]==0
+    result=plan(s,budget_usd=10000,max_hours=200,steps=2)
+    assert result["unpriced"] and any(len(r["actions"])==2 for r in result["plans"])
+    for r in result["plans"]:
+        assert 0<=r["cost_usd"]<=10000 and 0<=r["participant_hours"]<=200
+        assert all(t==r or t["gain"]<r["gain"] or t["cost_usd"]>r["cost_usd"] or t["participant_hours"]>r["participant_hours"] for t in result["plans"])
+    for bad in (dict(steps=3),dict(max_hours=-1),dict(budget_usd=float("nan"))):
+        with pytest.raises(ValueError):
+            plan(s,**bad)

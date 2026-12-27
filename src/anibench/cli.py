@@ -10,8 +10,10 @@ from pathlib import Path
 
 from . import __version__
 from .engine import INTERVENE, OBSERVE, questions, score
-from .plan import draft, improve, resize
+from .plan import draft, improve, plan, resize
+from .reasoning import freeze, grade, protocol
 from .studies import MIN_PEOPLE, PUBLICATION, begun, check, load, standard, studies
+from .tasks import loads
 
 NAMES = {"within": "Within systems", "between": "Between systems", "change": "Change over time",
          "response": "Average response", "together": "Response together", "personal": "Who responds"}
@@ -38,11 +40,36 @@ def main(argv: list[str] | None = None) -> int:
             s.add_argument("--json", action="store_true")
             s.add_argument("--people", type=int, help="what if this many people were studied the same way?")
             s.add_argument("--compare", choices=["half", "switch"], help="half carry on as before, or everyone does it with and without")
+    planner = sub.choices["improve"]
+    planner.add_argument("--budget-usd", type=float)
+    planner.add_argument("--max-hours", type=float)
+    planner.add_argument("--steps", type=int, choices=(1,2))
     d = sub.add_parser("draft", help="draft a card from ClinicalTrials.gov")
     d.add_argument("nct")
     for s in sub.choices.values():
         s.add_argument("--level", type=int, choices=[1, 2, 3, 4], help="one effect size only (default: the average over all four)")
+    lock = sub.add_parser("freeze", help="commit to blind predictions before reveal")
+    for option in ("--tasks","--answers","--out"):
+        lock.add_argument(option,type=Path,required=True)
+    g = sub.add_parser("grade", help="compare a commitment with a held-out key")
+    for option in ("--lock","--key"):
+        g.add_argument(option,type=Path,required=True)
+    g.add_argument("--json", action="store_true")
+    sub.add_parser("bench-protocol").add_argument("--json",action="store_true")
     a = ap.parse_args(argv)
+    if a.do in ("freeze","grade","bench-protocol"):
+        try:
+            if a.do=="freeze":
+                result = freeze(loads(a.tasks.read_text()),[loads(line) for line in a.answers.read_text().splitlines() if line.strip()])
+                with a.out.open("x") as file:
+                    json.dump(result,file,sort_keys=True,allow_nan=False)
+                print(result["sha256"])
+            else:
+                result = protocol() if a.do=="bench-protocol" else grade(loads(a.lock.read_text()),loads(a.key.read_text()))
+                print(json.dumps(result,indent=2,allow_nan=False))
+        except (ValueError,TypeError,KeyError,OSError) as exc:
+            ap.error(str(exc))
+        return 0
 
     if a.do == "rank":
         rows = [(score(s, a.level), s) for s in studies() if (a.all or standard(s) or a.biohacking and begun(s))
@@ -85,6 +112,19 @@ def main(argv: list[str] | None = None) -> int:
         if problems:
             ap.error(problems[0])
     if a.do == "improve":
+        if any(x is not None for x in (a.budget_usd, a.max_hours, a.steps)):
+            try:
+                result = plan(study, budget_usd=a.budget_usd,max_hours=a.max_hours,steps=a.steps or 1,level=a.level)
+            except ValueError as exc:
+                ap.error(str(exc))
+            if a.json:
+                print(json.dumps(result,indent=2))
+            elif result["reason"]:
+                print(result["reason"])
+            else:
+                for r in result["plans"]:
+                    print(f"{100*r['gain']:+.5g} points   ${r['cost_usd']:,.2f}   {r['participant_hours']:.2f} h   {' → '.join(r['actions'])}")
+            return 0
         rows = improve(study, a.level)
         if a.json:
             print(json.dumps(rows, indent=1))
@@ -102,6 +142,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{study['name']}\nWhole Human {pct(x['whole'])}   Observe {pct(x['observe'])}   Intervene {pct(x['intervene'])}")
     print(f"W {x['width']:.2f}   D {x['depth']:.2f}   W × D {x['wxd']:.2f}   λ₂ {x['lambda2']:.4f}   "
           f"Bridge {x['bridge']:.4f}   Coordination {x['coherence']:.4f}   Coordinated W × D {x['coordinated_wxd']:.2f}")
+    print(f"Repeat support {x['supported_pairs']}/{len(x['pair_support'])} pairs   Components {x['components']}   {x['bridge_reason'] or ''}")
     count = questions()
     for bench in (OBSERVE, INTERVENE) if x["intervene"] is not None else (OBSERVE,):      # the points each family adds; they sum to the bench score
         for f in bench:

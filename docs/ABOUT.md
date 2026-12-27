@@ -1,4 +1,4 @@
-# About AniBench 4.0
+# About AniBench 4.1
 
 AniBench is an open benchmark for human trials. It asks how much of human biology a study can teach us, so that teams can learn from past trials and design better ones.
 
@@ -14,7 +14,7 @@ ANI has a financial and scientific interest in the evaluation.
 - ANI makes AgeBiotics, which were given in both of those trials.
 - ANI makes a phone scan of face, eye, tongue and voice. "Face, voice and appearance" is one of the 16 body systems. The planning assumptions for this system are editable alongside the other assay costs.
 - Bruno Balen and Nika Pintar are named inventors on patent applications for multispectral measurement, the trial platform and AgeBiotics.
-- Some co-authors of ELITE and scientific advisers to ANI also lead external cohorts represented in the catalogue (including iPOP and hPOP). The observational calibration uses iPOP. No external advisers have reviewed or approved this draft.
+- Some co-authors of ELITE and scientific advisers to ANI also lead external cohorts represented in the catalogue (including iPOP and hPOP). The observational calibration uses iPOP. The author takes responsibility for this analysis. External advisers did not review or approve it.
 
 The following safeguards apply.
 
@@ -34,7 +34,7 @@ Is a number wrong, or is an assay missing? Send the study, what the card should 
 
 ## How to cite
 
-> Balen B. AniBench 4.0. Measuring coverage and coordination in human studies. Draft, version 4.0.0, December 2026.
+> Balen B. AniBench 4.1. Measuring coverage and coordination in human studies. Version 4.1.0, December 2026.
 
 Please cite the original study too when you quote its score, and give the version, because scores change when the method does.
 

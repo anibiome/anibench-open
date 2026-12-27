@@ -1,9 +1,8 @@
-"""Design geometry for AniBench 4.0. No observations are imputed by the graph."""
+"""Design geometry for AniBench 4.1. No observations are imputed by the graph."""
 import math
-import re
 from functools import lru_cache
 
-INSTRUMENT = re.compile(r"\b(questionnaires?|survey|frailty index|composite score|phq[- ]?\d+|[a-z]+ scale)\b", re.I)
+from .canonical import canonical_name
 
 
 def _total(values):
@@ -37,9 +36,9 @@ def dimensions(system, layer, panel, known_share):
     cap = capacity(system)
     if "eigenvalues" in layer and not any(layer["eigenvalues"]):
         return 0.0
-    if layer.get("kind") == "questionnaire" or system["id"] == "mood" or INSTRUMENT.search(str(layer.get("assay", ""))):
+    if layer.get("kind") == "questionnaire" or system["id"] == "mood":
         return 1.0
-    f = len({v.strip().lower() for v in layer["analytes"]}) if "analytes" in layer else layer["features"]
+    f = len({canonical_name(v) for v in layer["analytes"]}) if "analytes" in layer else layer["features"]
     if "eigenvalues" in layer:
         return min(cap, f, effective_dimension(layer["eigenvalues"]))
     return min(capacity(system, f), cap * known_share(f, system["reference_features"], panel))
@@ -134,6 +133,17 @@ def geometry(rows, links, people):
     depth = 1 + repeats / width if width else 0.0
     connectivity, bridge = fiedler(graph), weakest_bridge(longitudinal, moving)
     coherence = bridge * min(1.0, connectivity * (n - 1) / n) if n else 0.0
-    return {"width": width, "depth": depth, "wxd": width * depth, "effective_dimensions": dims, "edges": observed,
+    remaining, components = set(moving), []
+    while remaining:
+        group = {min(remaining)}
+        remaining -= group
+        while new := {j for i in group for j in remaining if longitudinal[i][j] > 0}:
+            group.update(new)
+            remaining -= new
+        components.append([names[i] for i in sorted(group)])
+    support = {names[i]+"~"+names[j]: longitudinal[i][j] for i in moving for j in moving if i < j}
+    reason = "fewer than two changing systems" if len(moving) < 2 else "disconnected repeat sampling" if not bridge else None
+    return {"components": components, "pair_support": support, "bridge_reason": reason,
+            "supported_pairs": sum(v > 0 for v in support.values()), "width": width, "depth": depth, "wxd": width * depth, "effective_dimensions": dims, "edges": observed,
             "lambda2": connectivity, "bridge": bridge, "coherence": coherence, "coordinated_wxd": width * depth * coherence,
             "calendar_reversals": _total(r for _, _, r in reversals)}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AniBench 4.0 · Research paper</title>
+<title>AniBench 4.1 · Research paper</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,25 +11,25 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><a class="mark" href="./" aria-label="AniBench home"><svg viewBox="0 -12 4648 703" aria-hidden="true"><path d="M464 517H195L140 679H-5L252 0H412L662 679H517ZM428 407 331 112 232 407ZM1343 0V679H1212L867 202V679H736V0H867L1212 476V0ZM1622 679H1485V0H1622ZM2328 483Q2328 571 2267 625Q2206 679 2087 679H1765V0H2068Q2183 0 2240.5 48Q2298 96 2298 180Q2298 231 2270.5 268.5Q2243 306 2189 322Q2262 339 2295 379Q2328 419 2328 483ZM1902 106V280H2056Q2106 280 2133.5 256Q2161 232 2161 192Q2161 150 2132 128Q2103 106 2050 106ZM2190 477Q2190 385 2070 385H1902V573H2069Q2190 573 2190 477ZM2901 420 2900 458H2526Q2533 526 2566.5 558.5Q2600 591 2655 591Q2734 591 2759 528H2890Q2872 600 2810.5 645.5Q2749 691 2654 691Q2573 691 2514.5 657.5Q2456 624 2425 563.5Q2394 503 2394 424Q2394 343 2426.5 281Q2459 219 2517 184.5Q2575 150 2650 150Q2728 150 2784.5 183.5Q2841 217 2871 278Q2901 339 2901 420ZM2767 372Q2762 314 2731.5 282Q2701 250 2651 250Q2602 250 2570 281Q2538 312 2528 372ZM3460 353V679H3328V383Q3328 321 3301 290.5Q3274 260 3227 260Q3179 260 3149.5 292Q3120 324 3120 383V679H2988V162H3107V235Q3158 150 3270 150Q3355 150 3407.5 201.5Q3460 253 3460 353ZM3541 420Q3541 338 3574 276.5Q3607 215 3665.5 182.5Q3724 150 3799 150Q3905 150 3966.5 202.5Q4028 255 4041 344H3907Q3889 257 3798 257Q3741 257 3708 300Q3675 343 3675 419Q3675 496 3708 540Q3741 584 3799 584Q3845 584 3871 562.5Q3897 541 3907 497H4040Q4027 586 3964.5 638.5Q3902 691 3799 691Q3724 691 3665.5 658Q3607 625 3574 564Q3541 503 3541 420ZM4602 354V679H4470V380Q4470 322 4441.5 291.5Q4413 261 4368 261Q4321 261 4291.5 293Q4262 325 4262 382V679H4130V-41H4262V231Q4285 192 4322 171Q4359 150 4409 150Q4495 150 4548.5 203.5Q4602 257 4602 354Z"/></svg></a><nav aria-label="Pages"><a href="why.html">Overview</a><a href="method.html">Method</a><a href="explore.html">Studies</a><a href="explore.html#plan">Calculator</a><a href="paper.html">Paper</a><a href="https://github.com/anibiome/anibench-open">GitHub</a></nav></header>
 <main id="main" class="article">
-<h1 id="anibench-40-measuring-coverage-and-coordination-in-human-studies">AniBench 4.0. Measuring coverage and coordination in human studies</h1>
+<h1 id="anibench-410--measuring-coverage-and-coordination-in-human-studies">AniBench 4.1.0 · Measuring coverage and coordination in human studies</h1>
 <p class="get"><a href="anibench.pdf">Download as PDF</a></p>
-<p>Bruno Balen · ANI Biome · 26 December 2026 · Research draft, version 4.0.0 · Awaiting peer review</p>
+<p>Bruno Balen · ANI Biome · 26 December 2026 · Version 4.1.0</p>
 <h2 id="abstract">Abstract</h2>
 <p>A trial can sample thousands of correlated molecular features and still miss the temporal relationship between metabolism and physical function. AniBench quantifies this distinction with three complementary measurements. Effective width estimates non-redundant dimensions observed per participant. Depth measures repeat observations linked in elapsed time. A graph measures how well the sampling design connects the systems.</p>
-<p>Across 73 eligible catalogue studies, UK Biobank (9.5%) led the observational benchmark and DIRECT-PLUS (1.29%) led the intervention benchmark. The planner estimates marginal information per $1,000 and per participant-hour.</p>
+<p>Across 73 eligible catalogue studies, UK Biobank (10.1%) led the observational benchmark and DIRECT-PLUS (1.24%) led the intervention benchmark. The planner estimates marginal information per $1,000 and per participant-hour. In held-out iPOP participants, ridge regression reduced error for hidden clinical measurements by 19.7%. At the next visit, each marker’s own history beat whole-layer ridge in all six layers.</p>
 <h2 id="study-design-and-the-human-body-world-model">Study design and the human-body world model</h2>
 <p>Changes in energy supply, immune signalling and physical activity evolve on different time scales. To test a coupled dynamical model, an investigator needs to know whether two states were observable in the same person, which measurements preceded a perturbation, and what was available at prediction time. Two panels acquired in different participants supply marginal distributions. They cannot identify within-person co-movement.</p>
 <p>AniBench asks how well a design captures a whole person as a coupled, changing system. Its coordinated index combines non-redundant breadth, longitudinal depth and cross-system co-sampling. Separate scores estimate what can be learned across participants and interventions. An investigator can audit an existing study or plan a new one before committing budget and participant burden.</p>
 <h3 id="effective-dimensionality-and-the-per-person-index">Effective dimensionality and the per-person index</h3>
 <p>For a standardized assay correlation matrix with nonnegative eigenvalues and positive trace, let pᵢ = λᵢ / Σλ. The participation ratio <strong>d<sub>eff</sub> = (Σλ)² / Σλ² = 1 / Σpᵢ²</strong> is bounded by spectral effective rank <strong>exp(−Σpᵢ ln pᵢ)</strong>. A rank-one assay has one effective dimension regardless of probe count. Our reference ceiling for a system with F variables and root-mean-square off-diagonal correlation ρ is <strong>C = F / [1 + (F − 1)ρ²]</strong>, since the trace is F and the squared Frobenius norm is F + F(F − 1)ρ². We use six layer-specific correlation estimates and a pooled estimate elsewhere.</p>
-<p>After merging replicates, count distinct analyte identifiers when available. Cap spectral dimensions at this count and C. A zero spectrum gives zero. Without a spectrum, take the smaller of the panel ratio under the assumed ρ and C times estimated coverage. The <a href="method.html">method</a> specifies the curves. Each reported questionnaire composite counts once. Expanding the VITAL frailty index to 36 items leaves its Intervene score at 0.99%, equal to the original 0.99%.</p>
+<p>After merging replicates, count distinct analyte identifiers when available. Cap spectral dimensions at this count and C. A zero spectrum gives zero. Without a spectrum, take the smaller of the panel ratio under the assumed ρ and C times estimated coverage. The <a href="method.html">method</a> specifies the curves. Each reported questionnaire composite counts once. Expanding the VITAL frailty index to 36 items leaves its Intervene score at 1.1%, equal to the original 1.1%.</p>
 <p>For each system take the maximum effective dimension across its assays after weighting by participant coverage. Their sum gives <strong>W</strong>. Sort and deduplicate timestamps after counting adjacent backward steps in input order. For each positive gap g in days use min(1, g, 365/g) transition equivalents. Multiply the sum by 1/(1 + reversals) for an ordered input schedule and zero it for unlinked visits. Let R sum the best coverage-weighted dimension times those transitions in each changing system. Then <strong>D = 1 + R/W</strong> and the <strong>Width × Depth Per-Person Index = W × D</strong>. An empty design scores zero. This dimension-weighted depth prevents a daily sensor from turning a one-time molecular panel into daily molecular observations.</p>
 <h3 id="coordination-geometry">Coordination geometry</h3>
 <p>An edge requires matching cohorts, participant linkage and estimated overlap o as a fraction of enrollment, limited by shared arms. For minimum separation δ in days, K = exp(−δ/90) through 365 days and zero beyond. Match visits one to one within half a day. T counts transition equivalents between matched midpoints, discounted by the smaller calendar factor. A fixed trait gives K = 1 and T = 0. Across eligible assay pairs we take the strongest edge <strong>Aᵢⱼ = max oK(1 + T)/(2 + T)</strong>. The second-smallest eigenvalue <strong>λ₂</strong> of the normalized Laplacian <strong>I − G⁻¹ᐟ² A G⁻¹ᐟ²</strong> measures connectivity, where G is the degree matrix. Disconnected graphs and singleton designs have zero connectivity.</p>
 <p>Normalized connectivity alone is insensitive to uniform thinning. We therefore compute a second graph with edge strength <strong>max oT/(1 + T)</strong>. Its maximum spanning tree over changing systems has weakest link B. B is zero without a spanning tree or two changing systems. For m observed systems we report <strong>coherence = B × min(1, λ₂(m − 1)/m)</strong> and <strong>coordinated W × D = coherence × W × D</strong>. A broad snapshot retains width and receives zero coordinated longitudinal credit. Sampling connectivity describes the ability to observe coordination. Evidence of physiological coupling still requires measured joint dynamics.</p>
 <h3 id="information-and-interventions">Information and interventions</h3>
 <p>For a normal prior of scale τ and normal noise of precision M, expected fractional variance reduction is <strong>Mτ²/(1 + Mτ²)</strong>. We approximate M from the design. Observe covers 241 questions about within-system organization, between-system associations and changes on six time scales. Intervene covers 119 questions about average response, joint response and individual response. Each system carries its reference capacity and each pair carries the product. Observed shares scale the credit. Families enter in proportion to their question counts.</p>
-<p>The intervention model distinguishes estimable treatment contrasts from shared background drift. It evaluates responses at or beyond 1, 28, 180 and 365 elapsed days. The typical within-system correlation is 0.3543, the between-system correlation 0.0764 and the correlation of changes 0.0287. We average four effect scales from the empirical scale through one eighth of it. Whole Human averages Observe and Intervene, using zero intervention contribution for observational designs. These quantities describe design potential. Treatment outcome never enters the calculation.</p>
+<p>The intervention model distinguishes estimable treatment contrasts from shared background drift. It evaluates responses at or beyond 1, 28, 180 and 365 elapsed days. The typical within-system correlation is 0.3801, the between-system correlation 0.0827 and the correlation of changes 0.0296. We average four effect scales from the empirical scale through one eighth of it. Whole Human averages Observe and Intervene, using zero intervention contribution for observational designs. These quantities describe design potential. Treatment outcome never enters the calculation.</p>
 <h3 id="resource-allocation">Resource allocation</h3>
 <p>For each proposed change we rescore the entire design. Let ΔS be the change in Whole Human on a 0–1 scale. Tables multiply gains and rates by 100 for percentage points. <strong>VOI per $1,000 = 1,000 ΔS / ΔUSD</strong> and <strong>VOI per participant-hour = ΔS / Δhours</strong>. We rank positive priced gains by the geometric mean of these rates. Unit prices and active minutes are editable planning assumptions. Treatment changes without an assay increment have no efficiency estimate. The ranking is a local design comparison and excludes fixed costs, travel, intervention costs and shared collection savings.</p>
 <h2 id="catalogue-results">Catalogue results</h2>
@@ -51,41 +51,41 @@
 <td>1</td>
 <td>UK Biobank</td>
 <td style="text-align: right;">502,655</td>
-<td style="text-align: right;"><strong>9.5</strong></td>
-<td style="text-align: right;">9.1 to 10.7</td>
+<td style="text-align: right;"><strong>10.1</strong></td>
+<td style="text-align: right;">9.8 to 11.3</td>
 <td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>2</td>
 <td>HPP</td>
 <td style="text-align: right;">13,000</td>
-<td style="text-align: right;"><strong>6.6</strong></td>
-<td style="text-align: right;">5.9 to 7.2</td>
+<td style="text-align: right;"><strong>6.5</strong></td>
+<td style="text-align: right;">5.7 to 6.9</td>
 <td style="text-align: right;">2</td>
 </tr>
 <tr>
 <td>3</td>
 <td>Rotterdam Study</td>
 <td style="text-align: right;">17,931</td>
-<td style="text-align: right;"><strong>4.7</strong></td>
-<td style="text-align: right;">3.9 to 5.5</td>
-<td style="text-align: right;">3 to 7</td>
+<td style="text-align: right;"><strong>5.2</strong></td>
+<td style="text-align: right;">4.2 to 6.0</td>
+<td style="text-align: right;">3 to 5</td>
 </tr>
 <tr>
 <td>4</td>
 <td>MESA</td>
 <td style="text-align: right;">6,814</td>
-<td style="text-align: right;"><strong>4.6</strong></td>
-<td style="text-align: right;">4.2 to 5.0</td>
-<td style="text-align: right;">3 to 5</td>
+<td style="text-align: right;"><strong>5.2</strong></td>
+<td style="text-align: right;">4.6 to 5.6</td>
+<td style="text-align: right;">3 to 4</td>
 </tr>
 <tr>
 <td>5</td>
 <td>Arivale</td>
 <td style="text-align: right;">6,223</td>
-<td style="text-align: right;"><strong>4.5</strong></td>
-<td style="text-align: right;">3.8 to 4.7</td>
-<td style="text-align: right;">4 to 8</td>
+<td style="text-align: right;"><strong>4.7</strong></td>
+<td style="text-align: right;">3.8 to 4.9</td>
+<td style="text-align: right;">4 to 9</td>
 </tr>
 </tbody>
 </table></div>
@@ -106,41 +106,41 @@
 <td>1</td>
 <td>DIRECT-PLUS</td>
 <td style="text-align: right;">294</td>
-<td style="text-align: right;"><strong>1.29</strong></td>
-<td style="text-align: right;">0.88 to 1.51</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;"><strong>1.24</strong></td>
+<td style="text-align: right;">0.84 to 1.45</td>
+<td style="text-align: right;">1 to 2</td>
 </tr>
 <tr>
 <td>2</td>
 <td>VITAL</td>
 <td style="text-align: right;">25,871</td>
-<td style="text-align: right;"><strong>0.99</strong></td>
-<td style="text-align: right;">0.69 to 1.24</td>
-<td style="text-align: right;">2 to 3</td>
+<td style="text-align: right;"><strong>1.14</strong></td>
+<td style="text-align: right;">0.77 to 1.44</td>
+<td style="text-align: right;">1 to 3</td>
 </tr>
 <tr>
 <td>3</td>
 <td>COSMOS</td>
 <td style="text-align: right;">21,442</td>
-<td style="text-align: right;"><strong>0.89</strong></td>
-<td style="text-align: right;">0.65 to 1.06</td>
+<td style="text-align: right;"><strong>0.99</strong></td>
+<td style="text-align: right;">0.73 to 1.18</td>
 <td style="text-align: right;">2 to 3</td>
 </tr>
 <tr>
 <td>4</td>
-<td>DPP / DPPOS</td>
-<td style="text-align: right;">3,234</td>
-<td style="text-align: right;"><strong>0.75</strong></td>
-<td style="text-align: right;">0.62 to 0.88</td>
-<td style="text-align: right;">4</td>
+<td>PREDIMED</td>
+<td style="text-align: right;">7,447</td>
+<td style="text-align: right;"><strong>0.84</strong></td>
+<td style="text-align: right;">0.67 to 0.96</td>
+<td style="text-align: right;">4 to 5</td>
 </tr>
 <tr>
 <td>5</td>
-<td>PREDIMED</td>
-<td style="text-align: right;">7,447</td>
-<td style="text-align: right;"><strong>0.69</strong></td>
-<td style="text-align: right;">0.55 to 0.79</td>
-<td style="text-align: right;">5 to 6</td>
+<td>DPP / DPPOS</td>
+<td style="text-align: right;">3,234</td>
+<td style="text-align: right;"><strong>0.84</strong></td>
+<td style="text-align: right;">0.69 to 0.99</td>
+<td style="text-align: right;">4 to 5</td>
 </tr>
 </tbody>
 </table></div>
@@ -164,16 +164,16 @@
 <td>1</td>
 <td>ELITE</td>
 <td style="text-align: right;">31</td>
-<td style="text-align: right;"><strong>50.5</strong></td>
+<td style="text-align: right;"><strong>49.2</strong></td>
 <td style="text-align: right;">27</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
 </tr>
 <tr>
 <td>2</td>
 <td>hPOP</td>
 <td style="text-align: right;">322</td>
-<td style="text-align: right;"><strong>45.2</strong></td>
+<td style="text-align: right;"><strong>46.1</strong></td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
@@ -182,8 +182,8 @@
 <td>3</td>
 <td>Pioneer 100</td>
 <td style="text-align: right;">108</td>
-<td style="text-align: right;"><strong>41.1</strong></td>
-<td style="text-align: right;">36</td>
+<td style="text-align: right;"><strong>41.9</strong></td>
+<td style="text-align: right;">37</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
@@ -191,23 +191,23 @@
 <td>4</td>
 <td>S3WP</td>
 <td style="text-align: right;">101</td>
-<td style="text-align: right;"><strong>39.6</strong></td>
-<td style="text-align: right;">35</td>
-<td style="text-align: right;">20</td>
+<td style="text-align: right;"><strong>40.2</strong></td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">19</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr>
 <td>5</td>
 <td>iPOP</td>
 <td style="text-align: right;">112</td>
-<td style="text-align: right;"><strong>37.2</strong></td>
-<td style="text-align: right;">37</td>
-<td style="text-align: right;">37</td>
-<td style="text-align: right;">28</td>
+<td style="text-align: right;"><strong>38.6</strong></td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">29</td>
 </tr>
 </tbody>
 </table></div>
-<p>Each column estimates repeat coverage from the kth highest daily coverage per system. It cannot verify individual retention. ELITE (50.5%) leads one-day coverage. iPOP (36.7%) leads at three days and iPOP (27.8%) at ten. More participants can improve population precision while leaving individual width unchanged.</p>
+<p>Each column estimates repeat coverage from the kth highest daily coverage per system. It cannot verify individual retention. ELITE (49.2%) leads one-day coverage. iPOP (38.1%) leads at three days and iPOP (29.4%) at ten. More participants can improve population precision while leaving individual width unchanged.</p>
 <h3 id="sampling-geometry">Sampling geometry</h3>
 <p>These study cards lead on Observe, Intervene, one-day coverage or design W × D. A zero bridge means that paired repeat visits cannot connect all changing systems. Individual pairs may still support forecasting.</p>
 <div class="scroll"><table>
@@ -225,36 +225,36 @@
 <tbody>
 <tr>
 <td>UK Biobank</td>
-<td style="text-align: right;">52.41</td>
-<td style="text-align: right;">1.08</td>
-<td style="text-align: right;">56.44</td>
+<td style="text-align: right;">55.85</td>
+<td style="text-align: right;">1.06</td>
+<td style="text-align: right;">59.36</td>
 <td style="text-align: right;">0.861</td>
 <td style="text-align: right;">0.000</td>
 <td style="text-align: right;">0.00</td>
 </tr>
 <tr>
 <td>DIRECT-PLUS</td>
-<td style="text-align: right;">44.15</td>
-<td style="text-align: right;">2.75</td>
-<td style="text-align: right;">121.31</td>
+<td style="text-align: right;">44.25</td>
+<td style="text-align: right;">2.78</td>
+<td style="text-align: right;">123.04</td>
 <td style="text-align: right;">1.033</td>
 <td style="text-align: right;">0.163</td>
-<td style="text-align: right;">18.74</td>
+<td style="text-align: right;">19.01</td>
 </tr>
 <tr>
 <td>ELITE</td>
-<td style="text-align: right;">89.01</td>
-<td style="text-align: right;">7.78</td>
-<td style="text-align: right;">692.11</td>
+<td style="text-align: right;">86.99</td>
+<td style="text-align: right;">7.23</td>
+<td style="text-align: right;">629.10</td>
 <td style="text-align: right;">1.040</td>
 <td style="text-align: right;">0.484</td>
-<td style="text-align: right;">323.46</td>
+<td style="text-align: right;">294.02</td>
 </tr>
 <tr>
 <td>iPOP</td>
-<td style="text-align: right;">65.46</td>
-<td style="text-align: right;">27.49</td>
-<td style="text-align: right;">1799.55</td>
+<td style="text-align: right;">68.19</td>
+<td style="text-align: right;">24.65</td>
+<td style="text-align: right;">1681.18</td>
 <td style="text-align: right;">0.959</td>
 <td style="text-align: right;">0.000</td>
 <td style="text-align: right;">0.00</td>
@@ -263,7 +263,7 @@
 </table></div>
 <figure><img src="figures/map.svg" alt="Question coverage in the two leading studies. The diagonal shows individual systems. Lower and upper triangles show between-person links and within-person changes on separate scales."><figcaption>Question coverage in the two leading studies. The diagonal shows individual systems. Lower and upper triangles show between-person links and within-person changes on separate scales.</figcaption></figure>
 <h3 id="a-trial-design-comparison">A trial-design comparison</h3>
-<p>For each ranked trial we evaluated candidate changes under the stated cost and time assumptions. Adding a system ranked first in 47 of 47 designs. These rankings can change with local prices or collection times. For the Intervene leader the 5 sequential changes together added 1.6 percentage points, compared with 1.2 points summed in isolation.</p>
+<p>For each ranked trial we evaluated candidate changes under the stated cost and time assumptions. Adding a system ranked first in 47 of 47 designs. These rankings can change with local prices or collection times. For the Intervene leader the 5 sequential changes together added 1.4 percentage points, compared with 1.2 points summed in isolation.</p>
 <p>Leading intervention study · DIRECT-PLUS · marginal USD, participant-hours and gains in percentage points</p>
 <div class="scroll"><table>
 <thead>
@@ -281,41 +281,42 @@
 <td>Add validated mood scales</td>
 <td style="text-align: right;">3,528</td>
 <td style="text-align: right;">88.2</td>
-<td style="text-align: right;">0.0474</td>
-<td style="text-align: right;">0.0134</td>
-<td style="text-align: right;">0.000538</td>
+<td style="text-align: right;">0.0488</td>
+<td style="text-align: right;">0.0138</td>
+<td style="text-align: right;">0.000553</td>
 </tr>
 <tr>
 <td>Add glycan panel</td>
 <td style="text-align: right;">92,610</td>
 <td style="text-align: right;">147.0</td>
-<td style="text-align: right;">0.1222</td>
-<td style="text-align: right;">0.00132</td>
-<td style="text-align: right;">0.000831</td>
+<td style="text-align: right;">0.1081</td>
+<td style="text-align: right;">0.00117</td>
+<td style="text-align: right;">0.000735</td>
 </tr>
 <tr>
 <td>Double the number of people</td>
 <td style="text-align: right;">1,662,679</td>
 <td style="text-align: right;">2860.5</td>
-<td style="text-align: right;">0.5405</td>
-<td style="text-align: right;">0.000325</td>
-<td style="text-align: right;">0.000189</td>
+<td style="text-align: right;">0.5307</td>
+<td style="text-align: right;">0.000319</td>
+<td style="text-align: right;">0.000186</td>
 </tr>
 <tr>
 <td>Add phone scan of face, eye, tongue and voice</td>
 <td style="text-align: right;">484,218</td>
 <td style="text-align: right;">10760.4</td>
-<td style="text-align: right;">0.3715</td>
-<td style="text-align: right;">0.000767</td>
-<td style="text-align: right;">0.0000345</td>
+<td style="text-align: right;">0.3223</td>
+<td style="text-align: right;">0.000666</td>
+<td style="text-align: right;">0.0000300</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="what-participant-data-show">What participant data show</h2>
 <p>The earlier <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/validation.json">split-half analysis</a> compared design scores with pattern recovery on separate participants in the calibration datasets. Across 30 iPOP designs, Spearman ρ was 0.96 (90% design bootstrap range 0.89 to 0.99) versus 0.95 for a baseline using system count, enrollment and panel share. Across 19 plasma-exchange designs the score trailed that baseline, 0.77 (0.50 to 0.92) versus 0.80. These comparisons predate the new geometry.</p>
 <p>5 iPOP designs held sample size, system count and panel size fixed while varying visits and linkage. Between-system recovery tracked the earlier between-system score (ρ = 1.00). The baseline was constant, so its rank correlation is undefined. The best linked design recovered 5.2 times the unlinked design’s between-system pattern. Both designs used seven visits. This is a within-dataset comparison.</p>
-<h3 id="prediction-in-held-out-people">Prediction in held-out people</h3>
-<p>The <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/models.json">recorded iPOP tasks</a> used five folds with whole participants held out. Hidden-layer ridge regression used the other five layers and compared against the training mean. Next-visit ridge regression used the whole layer’s latest values and running means. Its comparator used only the target feature’s own history. Gain is 100 × (1 − model squared error / baseline squared error), summed over observations before taking the ratio. Intervals resample people. Negative gain means higher error.</p>
+<h3 id="prediction-in-ipop">Prediction in iPOP</h3>
+<p>For version 4.1.0 we recalculated the <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/constants.json">calibration constants</a> from the pinned iPOP (Sailani 2020) and plasma-exchange (Fuentealba 2025) releases. The <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/models.json">iPOP models</a> and panel curves used five outer and three inner person-disjoint folds. In each split we fitted feature filters and rank transforms on training participants alone. Inner folds selected ridge penalties within each outer training set. Only observed targets contributed to fitting, tuning, scoring and resampling.</p>
+<p>Hidden-layer ridge used the other five layers at the same visit and competed against the training mean. Next-visit ridge used the whole layer’s latest values and running means. Its comparator used only the target marker’s latest value and running mean. Gain equals 100 × (1 − summed model squared error / summed baseline squared error). Negative gains mean higher error. We resampled people 1,000 times for the 90% intervals.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -330,53 +331,59 @@
 <tr>
 <td>Clinical physiology</td>
 <td style="text-align: right;">86</td>
-<td style="text-align: right;">15.4 [13.0, 17.6]</td>
+<td style="text-align: right;">19.7 [16.9, 22.0]</td>
 <td style="text-align: right;">94</td>
-<td style="text-align: right;">-11.2 [-13.7, -8.6]</td>
+<td style="text-align: right;">-11.0 [-13.8, -8.2]</td>
 </tr>
 <tr>
 <td>Immune system</td>
 <td style="text-align: right;">86</td>
-<td style="text-align: right;">4.2 [2.5, 6.0]</td>
+<td style="text-align: right;">4.6 [2.1, 6.9]</td>
 <td style="text-align: right;">90</td>
-<td style="text-align: right;">-27.2 [-34.4, -20.8]</td>
+<td style="text-align: right;">-26.4 [-33.2, -19.6]</td>
 </tr>
 <tr>
 <td>Microbiome</td>
 <td style="text-align: right;">86</td>
-<td style="text-align: right;">-0.6 [-1.6, 0.5]</td>
+<td style="text-align: right;">0.2 [-0.4, 0.9]</td>
 <td style="text-align: right;">84</td>
-<td style="text-align: right;">-14.4 [-17.0, -12.0]</td>
+<td style="text-align: right;">-16.3 [-19.4, -13.5]</td>
 </tr>
 <tr>
 <td>Metabolites and lipids</td>
 <td style="text-align: right;">86</td>
-<td style="text-align: right;">4.6 [3.5, 5.5]</td>
+<td style="text-align: right;">4.2 [2.6, 5.7]</td>
 <td style="text-align: right;">92</td>
-<td style="text-align: right;">-21.1 [-23.8, -17.8]</td>
+<td style="text-align: right;">-22.4 [-25.5, -18.3]</td>
 </tr>
 <tr>
 <td>Proteins</td>
 <td style="text-align: right;">86</td>
-<td style="text-align: right;">2.0 [1.5, 2.5]</td>
+<td style="text-align: right;">2.2 [1.6, 2.8]</td>
 <td style="text-align: right;">91</td>
-<td style="text-align: right;">-8.5 [-9.6, -7.3]</td>
+<td style="text-align: right;">-8.5 [-9.7, -7.3]</td>
 </tr>
 <tr>
 <td>Gene expression</td>
 <td style="text-align: right;">86</td>
-<td style="text-align: right;">-1.9 [-2.4, -1.4]</td>
+<td style="text-align: right;">-0.4 [-0.6, -0.2]</td>
 <td style="text-align: right;">91</td>
-<td style="text-align: right;">-0.7 [-1.2, -0.3]</td>
+<td style="text-align: right;">-1.0 [-1.5, -0.6]</td>
 </tr>
 </tbody>
 </table></div>
-<p>Four hidden layers had intervals above zero. The whole-layer model lost to the personal-history baseline on all six next-visit tasks. Sampling many systems together creates an opportunity to test a dynamical model. Predictive improvement remains an empirical question.</p>
+<p>Four hidden layers had intervals above zero. <strong>Clinical gain was +19.7% [+16.9, +22.0]</strong> across 18,018 measured targets from 569 visits. Assigning predictions to the wrong person gave −16.5% and permuting targets gave −0.2%. The microbiome interval included zero. For gene expression, the training mean won.</p>
+<p><strong>Personal history beat whole-layer ridge on all six next-visit tasks.</strong> Every interval lay below zero. A marker’s running mean tracks the person’s usual level. Its latest value captures the current departure. With few independent trajectories, extra coefficients can add noise while a common penalty shrinks the marker’s own signal.</p>
+<p>A fixed linear sum within one layer cannot represent a response that reverses with the state of another system. Testing nonlinear cross-system coupling requires dated inputs, lagged interactions and controls that break person links or temporal order. Independent entrants must seal forecasts on the same people, evidence and budget before anyone reveals the outcomes. The gain over personal history is the test.</p>
+<h2 id="intelligence-bench">Intelligence Bench</h2>
+<p>The design score and the accuracy of a biological answer address different questions. The second bench freezes forecasts before outcomes become available. Its five challenges cover return to a personal range with function and resource use assessed separately, lagged joint events and reversals, sparse observations at matched cost, randomized arm contrasts and consistency under equivalent questions. Only assigned outcomes are observed for individual participants.</p>
+<p>Each person has equal weight in squared error or Brier loss. We report interval score, coverage and selective risk. A pass requires a strictly positive lower 95% bound for loss reduction against every required comparator in 2,000 paired person resamples. Missing measurements leave a challenge unsupported.</p>
+<p><strong>Independent blind entry is open.</strong> Tests verify the protocol contracts, task and answer schemas, forecast freeze and grading arithmetic. The iPOP results come from cross-validation on public data. No external entrant has submitted a pre-committed forecast against a sealed key of unseen longitudinal human outcomes.</p>
 <h2 id="interpretation-and-limitations">Interpretation and limitations</h2>
 <p>The reference correlations are borrowed where spectra are absent. Panels from different tissues may have different redundancy. Assumed nested overlap is optimistic. Neither co-sampling nor a favorable design score establishes a causal interaction. Attrition, cluster allocation, carry-over and selective reporting can reduce actual information. Calibration includes iPOP and a plasma-exchange trial. A prospective comparison of design scores with independent replication yield remains outstanding.</p>
 <h2 id="interests-and-governance">Interests and governance</h2>
-<p>ANI BIOME PBC funds this work, runs ELITE and GEEF, produces AgeBiotics and a phone scan, and is an XPRIZE Healthspan finalist. Bruno Balen and Nika Pintar are named inventors on patent applications for multispectral measurement, the trial platform and AgeBiotics. Some ELITE coauthors and scientific advisers to ANI lead cohorts in the catalogue. No external endorsement is implied.</p>
-<p>Removing the phone scan changes ELITE one-day coverage from 50.5% to 46.2%. Capping each layer at 20 participants gives 33.7%. Study identity and sponsorship carry no score weight.</p>
+<p>ANI BIOME PBC funds this work, runs ELITE and GEEF, produces AgeBiotics and a phone scan, and is an XPRIZE Healthspan finalist. Bruno Balen and Nika Pintar are named inventors on patent applications for multispectral measurement, the trial platform and AgeBiotics. Some ELITE coauthors and scientific advisers to ANI lead cohorts in the catalogue. The author is responsible for the analysis.</p>
+<p>Removing the phone scan changes ELITE one-day coverage from 49.2% to 45.4%. Capping each layer at 20 participants gives 32.8%. Study identity and sponsorship carry no score weight.</p>
 <h2 id="reproducibility">Reproducibility</h2>
 <p>The <a href="method.html">method</a>, <a href="https://github.com/anibiome/anibench-open">source</a>, <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/validation.json">public validation record</a> and <a href="cards.html">study cards</a> specify the calculations. The build recomputes design scores and renders the recorded aggregate results. Repeating the participant-level experiments requires the <a href="https://github.com/anibiome/anibench-open/blob/main/calibration/README.md">calibration inputs</a>.</p>
 <h2 id="references">References</h2>
@@ -391,6 +398,6 @@
 <li>Kitano H. Systems biology: a brief overview. <em>Science</em>, 2002. <a href="https://doi.org/10.1126/science.1069492">doi:10.1126/science.1069492</a></li>
 </ol>
 </main>
-<footer><nav aria-label="About this website"><a href="about.html">About</a><a href="method.html">Method</a><a href="search.html">Missing a study?</a><a href="contribute.html">Contribute</a><a href="about.html#how-to-cite">Cite</a><a href="about.html#licences">Licences</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:info@ani.ai">Contact</a></nav><p>AniBench 4.0, © 2026 ANI BIOME PBC and contributors. Code Apache-2.0, data CC BY 4.0. The studies are examples and our reading of public sources. For research, not medical advice.</p></footer>
+<footer><nav aria-label="About this website"><a href="about.html">About</a><a href="method.html">Method</a><a href="search.html">Missing a study?</a><a href="contribute.html">Contribute</a><a href="about.html#how-to-cite">Cite</a><a href="about.html#licences">Licences</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:info@ani.ai">Contact</a></nav><p>AniBench 4.1, © 2026 ANI BIOME PBC and contributors. Code Apache-2.0, data CC BY 4.0. The studies are examples and our reading of public sources. For research, not medical advice.</p></footer>
 </body>
 </html>

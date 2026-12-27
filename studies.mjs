@@ -4,6 +4,7 @@ export const PUBLICATION = ["peer-reviewed", "preprint", "none"], MIN_PEOPLE = 1
 const STATUS = ["completed", "ongoing", "planned", "hypothetical", "draft"], EVIDENCE = ["paper", "abstract", "web", "team", "estimate"], N_SOURCE = ["team", "estimate"];
 
 export const ahead = s => s.status === "planned" || s.group === "example";     // nothing measured: a plan, or a made-up trial to try things on
+import { canonicalize } from "./canonical.mjs";
 export const INERT = /\b(placebos?|sham|(usual|standard|routine) care|no (treatment|intervention)|untreated|wait(ing)?[- ]?list|controls?( (group|arm))?$)\b|^controls?\b/i;
 export const begun = s => s.status === "completed" || s.status === "ongoing";
 export const standard = s => begun(s) && s.oversight === "approved" && ["peer-reviewed", "preprint"].includes(s.publication) && s.n >= MIN_PEOPLE;
@@ -65,6 +66,7 @@ export function check(s, ref) {
   if (!arms.every(a => count(a.n) && a.n <= s.n)) out.push("every arm needs a number of people");
   else if (arms.length && !arms.some(a => a.n)) out.push("at least one arm needs participants");
   else if (arms.length && !s.design.crossover && arms.reduce((t, a) => t + a.n, 0) > s.n) out.push("the arms add up to more people than the study");
+  if (!out.length) try { canonicalize(s); } catch (err) { out.push(err.message); }
   return out;
 }
 

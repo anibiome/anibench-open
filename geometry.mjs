@@ -1,5 +1,5 @@
 // Numerical counterparts of src/anibench/geometry.py, including the Jacobi stopping rule.
-const instrument = /\b(questionnaires?|survey|frailty index|composite score|phq[- ]?\d+|[a-z]+ scale)\b/i;
+import { canonicalName } from "./canonical.mjs";
 const sum = xs => xs.reduce((a, b) => a + b, 0);
 export function effectiveDimension(spectrum) {
   if (!spectrum.length || spectrum.some(v => !Number.isFinite(v) || v < 0)) throw new RangeError("Expected non-negative finite eigenvalues");
@@ -13,8 +13,8 @@ export const capacity = (system, f = system.reference_features) => f / (1 + (f -
 export function dimensions(system, layer, panel, knownShare) {
   const cap = capacity(system);
   if (layer.eigenvalues?.every(v => v === 0)) return 0;
-  if (layer.kind === "questionnaire" || system.id === "mood" || instrument.test(layer.assay ?? "")) return 1;
-  const f = layer.analytes ? new Set(layer.analytes.map(v => v.trim().toLowerCase())).size : layer.features;
+  if (layer.kind === "questionnaire" || system.id === "mood") return 1;
+  const f = layer.analytes ? new Set(layer.analytes.map(canonicalName)).size : layer.features;
   if (layer.eigenvalues) return Math.min(cap, f, effectiveDimension(layer.eigenvalues));
   return Math.min(capacity(system, f), cap * knownShare(f, system.reference_features, panel));
 }
@@ -97,6 +97,17 @@ export function geometry(have, links, people) {
   const width = sum(Object.values(dims)), depth = width ? 1 + repeats / width : 0;
   const lambda2 = fiedler(graph), bridge = weakestBridge(longitudinal, moving);
   const coherence = n ? bridge * Math.min(1, lambda2 * (n - 1) / n) : 0;
-  return { width, depth, wxd: width * depth, effective_dimensions: dims, edges, lambda2, bridge, coherence,
+  const remaining = new Set(moving), components = [], pair_support = {};
+  while (remaining.size) {
+    const group = new Set([Math.min(...remaining)]);
+    for (const i of group) {
+      remaining.delete(i);
+      for (const j of remaining) if (longitudinal[i][j] > 0) group.add(j);
+    }
+    components.push([...group].sort((a,b)=>a-b).map(i=>have[i].id));
+  }
+  for (const i of moving) for (const j of moving) if (i < j) pair_support[have[i].id+"~"+have[j].id] = longitudinal[i][j];
+  const bridge_reason = moving.length < 2 ? "fewer than two changing systems" : !bridge ? "disconnected repeat sampling" : null;
+  return { components, pair_support, bridge_reason, supported_pairs:Object.values(pair_support).filter(x=>x>0).length, width, depth, wxd: width * depth, effective_dimensions: dims, edges, lambda2, bridge, coherence,
     coordinated_wxd: width * depth * coherence, calendar_reversals: sum([...reversals.values()]) };
 }

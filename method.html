@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AniBench 4.0 · the method</title>
+<title>AniBench 4.1 · the method</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,14 +11,14 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><a class="mark" href="./" aria-label="AniBench home"><svg viewBox="0 -12 4648 703" aria-hidden="true"><path d="M464 517H195L140 679H-5L252 0H412L662 679H517ZM428 407 331 112 232 407ZM1343 0V679H1212L867 202V679H736V0H867L1212 476V0ZM1622 679H1485V0H1622ZM2328 483Q2328 571 2267 625Q2206 679 2087 679H1765V0H2068Q2183 0 2240.5 48Q2298 96 2298 180Q2298 231 2270.5 268.5Q2243 306 2189 322Q2262 339 2295 379Q2328 419 2328 483ZM1902 106V280H2056Q2106 280 2133.5 256Q2161 232 2161 192Q2161 150 2132 128Q2103 106 2050 106ZM2190 477Q2190 385 2070 385H1902V573H2069Q2190 573 2190 477ZM2901 420 2900 458H2526Q2533 526 2566.5 558.5Q2600 591 2655 591Q2734 591 2759 528H2890Q2872 600 2810.5 645.5Q2749 691 2654 691Q2573 691 2514.5 657.5Q2456 624 2425 563.5Q2394 503 2394 424Q2394 343 2426.5 281Q2459 219 2517 184.5Q2575 150 2650 150Q2728 150 2784.5 183.5Q2841 217 2871 278Q2901 339 2901 420ZM2767 372Q2762 314 2731.5 282Q2701 250 2651 250Q2602 250 2570 281Q2538 312 2528 372ZM3460 353V679H3328V383Q3328 321 3301 290.5Q3274 260 3227 260Q3179 260 3149.5 292Q3120 324 3120 383V679H2988V162H3107V235Q3158 150 3270 150Q3355 150 3407.5 201.5Q3460 253 3460 353ZM3541 420Q3541 338 3574 276.5Q3607 215 3665.5 182.5Q3724 150 3799 150Q3905 150 3966.5 202.5Q4028 255 4041 344H3907Q3889 257 3798 257Q3741 257 3708 300Q3675 343 3675 419Q3675 496 3708 540Q3741 584 3799 584Q3845 584 3871 562.5Q3897 541 3907 497H4040Q4027 586 3964.5 638.5Q3902 691 3799 691Q3724 691 3665.5 658Q3607 625 3574 564Q3541 503 3541 420ZM4602 354V679H4470V380Q4470 322 4441.5 291.5Q4413 261 4368 261Q4321 261 4291.5 293Q4262 325 4262 382V679H4130V-41H4262V231Q4285 192 4322 171Q4359 150 4409 150Q4495 150 4548.5 203.5Q4602 257 4602 354Z"/></svg></a><nav aria-label="Pages"><a href="why.html">Overview</a><a href="method.html">Method</a><a href="explore.html">Studies</a><a href="explore.html#plan">Calculator</a><a href="paper.html">Paper</a><a href="https://github.com/anibiome/anibench-open">GitHub</a></nav></header>
 <main id="main" class="article">
-<h1 id="anibench-40-scoring-method">AniBench 4.0 scoring method</h1>
+<h1 id="anibench-410-scoring-method">AniBench 4.1.0 scoring method</h1>
 <p>How much of a human being can a study observe as a coupled, changing system? The calculation separates breadth, repeated measurement and opportunities to study coordination. Observe and Intervene estimate how well a design can answer specified questions. The planner compares changes to that design. All scores use study descriptions. Testing biological interactions and predicting outcomes require participant data.</p>
 <h2 id="width--depth-per-person">Width × Depth per person</h2>
 <p>For a standardized panel with technical replicates consolidated, let λᵢ be its nonnegative correlation eigenvalues and pᵢ = λᵢ / Σλ. Use 0 ln 0 = 0. An all-zero spectrum contributes zero.</p>
 <p><strong>d<sub>eff</sub> = (Σλ)² / Σλ² = 1 / Σpᵢ² ≤ exp(−Σpᵢ ln pᵢ)</strong></p>
 <p>This participation ratio is bounded by spectral entropy rank. One nonzero mode gives one effective dimension. Equal nonzero modes contribute one each. For a correlation matrix of size F, the trace is F and the squared Frobenius norm is F + F(F − 1)ρ², where ρ is the root mean square (RMS) of its off-diagonal correlations. Thus the reference capacity is</p>
 <p><strong>C(F, ρ) = F / [1 + (F − 1)ρ²].</strong></p>
-<p>The identity is exact for the matrix’s own ρ. Catalogue values are assumptions. Six systems use the corresponding within-system estimates in <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/constants.json">constants.json</a>. The others use the pooled 0.3543. <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/reference.json">reference.json</a> gives the 16 reference sizes and correlations. Write Cᵢ for system i’s capacity.</p>
+<p>The identity is exact for the matrix’s own ρ. Catalogue values are assumptions. Six systems use the corresponding within-system estimates in <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/constants.json">constants.json</a>. The others use the pooled 0.3801. <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/reference.json">reference.json</a> gives the 16 reference sizes and correlations. Write Cᵢ for system i’s capacity.</p>
 <h3 id="counting-an-assay">Counting an assay</h3>
 <ol type="1">
 <li>Count distinct analytes after quality control. If supplied, trimmed, lowercased <code>analytes</code> identifiers replace the reported <code>features</code> count f. Merge aliases and technical replicates before submission.</li>
@@ -27,7 +27,7 @@
 </ol>
 <pre><code>seen  = min(1, f / F)
 known = seen + (1 − seen) × ceiling × f / (f + max(half, 0.25 × √F))</code></pre>
-<p>The six fitted curves estimate recovery of hidden features from random panels. The tuning split for the first fold is reused across folds, so some optimism is possible. Other systems use default ceiling 0.564 and half 31.5, except the genome (direct coverage only) and epigenome (RNA curve). The square-root floor is a design choice to limit extrapolation to large reference panels.</p>
+<p>The six <a href="#prediction-and-calibration">recorded panel curves</a> estimate recovery of hidden features from random panels. Other systems use default ceiling 0.496 and half 26, except the genome (direct coverage only) and epigenome (RNA curve). The square-root floor limits extrapolation to large reference panels.</p>
 <p>Use the best assay per question. Copying a row or splitting one instrument across equivalent rows in the same system cannot increase its dimension. This rule cannot detect fabricated analytes, wrongly assigned systems or an invalid spectrum. The reference assumptions limit redundancy within each system. Width can still include correlated signals across systems.</p>
 <h3 id="calendar-and-depth">Calendar and depth</h3>
 <p>For each assay let u be credited dimension times the measured fraction n/N. <strong>W</strong> sums the largest u in each system. Count adjacent decreases r in each submitted day sequence before sorting. Its calendar factor q is 1/(1 + r), or zero for <code>linked: false</code>. The warning sums r once per system, distinct sorted schedule and reversal count. Repeating grids start at <code>from</code> (default 0) and include all steps through the stated duration.</p>
@@ -136,17 +136,17 @@ known = seen + (1 − seen) × ceiling × f / (f + max(half, 0.25 × √F))</cod
 <tbody>
 <tr>
 <td><code>tau_within</code></td>
-<td style="text-align: right;">0.3543</td>
+<td style="text-align: right;">0.3801</td>
 <td>Within-system correlation</td>
 </tr>
 <tr>
 <td><code>tau_between</code></td>
-<td style="text-align: right;">0.0764</td>
+<td style="text-align: right;">0.0827</td>
 <td>Between-system correlation and baseline prediction prior</td>
 </tr>
 <tr>
 <td><code>tau_change</code></td>
-<td style="text-align: right;">0.0287</td>
+<td style="text-align: right;">0.0296</td>
 <td>Correlation of changes</td>
 </tr>
 <tr>
@@ -156,7 +156,7 @@ known = seen + (1 − seen) × ceiling × f / (f + max(half, 0.25 × √F))</cod
 </tr>
 <tr>
 <td><code>tau_together</code></td>
-<td style="text-align: right;">0.0804</td>
+<td style="text-align: right;">0.0767</td>
 <td>Correlation of responses</td>
 </tr>
 <tr>
@@ -167,7 +167,7 @@ known = seen + (1 − seen) × ceiling × f / (f + max(half, 0.25 × √F))</cod
 </tbody>
 </table></div>
 <h2 id="value-of-information">Value of information</h2>
-<p>Rescore each proposed change. ΔS is the change in Whole Human on a 0–1 scale. For each system, assay name, cohort, arm set and participant count, charge each distinct study day once. Subtract baseline totals to get ΔUSD and aggregate Δhours. <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/constants.json">Editable units</a> cover assay costs and active minutes per participant-day. They exclude treatment, setup, recruitment, travel and possible shared-draw savings.</p>
+<p>Rescore each proposed change. ΔS is the change in Whole Human on a 0–1 scale. For each system, assay name, cohort, arm set and participant count, charge each distinct study day once. Subtract baseline totals to get ΔUSD and aggregate Δhours. <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/reference.json">Editable units</a> cover assay costs and active minutes per participant-day. They exclude treatment, setup, recruitment, travel and possible shared-draw savings.</p>
 <p><strong>VOI per $1,000 = 1,000 ΔS / ΔUSD</strong> and <strong>VOI per participant-hour = ΔS / Δhours</strong>.</p>
 <p>The website and CLI text multiply by 100 for percentage points. A nonpositive denominator gives an undefined rate. Positive gains with two positive denominators come first, ordered by the geometric mean of the rates. Other changes have zero ranking efficiency. Break ties by gain then name. The sequential planner selects up to five distinct changes with gain above 0.00005, rescoring at each step. This greedy search can miss better combinations.</p>
 <p>The main schedule is the longest with at most 24 visits, defaulting to day zero. Standard additions use this schedule, except genome at baseline and daily signals and appearance daily through at least day seven. Other options include doubling enrollment, a day-28 repeat for snapshots, 13 visits 30 days apart and balanced parallel comparisons. Resizing uses whole participants with proportional allocation. The control scenario splits enrollment between active care and controls. The crossover scenario repeats positive visits for each treatment and control period.</p>
@@ -176,7 +176,224 @@ known = seen + (1 − seen) × ceiling × f / (f + max(half, 0.25 × √F))</cod
 <p>The <a href="https://github.com/anibiome/anibench-open/blob/main/scripts/build.py">build</a> uses seed 20261221. In 400 draws it resamples measured values within each prior, the default stability (upper middle of six resampled values) and a measured panel curve for the default. A zero resampled prior falls back to one quarter of its original scale. It multiplies estimated feature counts and estimated participant counts by independent log-uniform factors from 0.5 to 2, capping participants at eligible enrollment. Each study draws one uniform z for overlap. Report the sorted values at zero-based positions 20 and 380 for scores and places. These are sensitivity ranges. Overlap does not imply a statistical tie. Separately, 4,000 draws of independent exponential family weights test which study leads.</p>
 <h2 id="limits-and-provenance">Limits and provenance</h2>
 <p>The <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/engine.py">Python</a> and <a href="https://github.com/anibiome/anibench-open/blob/main/site/engine.mjs">browser</a> engines implement the same assumptions. Earlier split-half checks used the calibration datasets and predate the current geometry. They cannot validate discovery yield across independent cohorts. Attrition, specimen handling, cluster allocation, carry-over and data access are outside the model. The sensitivity ranges exclude uncertainty in system definitions, reference correlations and unit costs.</p>
+<h2 id="prediction-and-calibration">Prediction and calibration</h2>
+<p>Version 4.1.0 publishes the <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/constants.json">rerun constants</a> from the pinned iPOP (Sailani 2020) and plasma-exchange (Fuentealba 2025) archives and <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/models.json">all 12 iPOP model results</a>. The population estimates describe the measured layers. The prediction experiments hold out entire people.</p>
+<p>Gain is the percentage reduction in summed squared error against the stated baseline on the same observed targets. Negative gain means higher error. The 90% intervals span the 5th and 95th percentiles of 1,000 bootstrap samples of people. Each sampled person contributes all their scored visits.</p>
+<h3 id="hidden-layer-at-the-same-visit">Hidden layer at the same visit</h3>
+<p>Ridge used the other five layers to predict each hidden layer against its training mean. <strong>Clinical gain was +19.7% [+16.9, +22.0]</strong> across 86 people. Substituting another person’s predictions gave −16.5%, and permuting targets gave −0.2%.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th style="text-align: right;">People</th>
+<th style="text-align: right;">Visits</th>
+<th style="text-align: right;">Observed targets</th>
+<th style="text-align: right;">Gain</th>
+<th style="text-align: right;">90% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clinical</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">569</td>
+<td style="text-align: right;">18,018</td>
+<td style="text-align: right;">+19.7%</td>
+<td style="text-align: right;">[+16.9, +22.0]</td>
+</tr>
+<tr>
+<td>Immune</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">569</td>
+<td style="text-align: right;">37,554</td>
+<td style="text-align: right;">+4.6%</td>
+<td style="text-align: right;">[+2.1, +6.9]</td>
+</tr>
+<tr>
+<td>Microbiome</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">569</td>
+<td style="text-align: right;">25,605</td>
+<td style="text-align: right;">+0.2%</td>
+<td style="text-align: right;">[−0.4, +0.9]</td>
+</tr>
+<tr>
+<td>Metabolome</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">569</td>
+<td style="text-align: right;">411,956</td>
+<td style="text-align: right;">+4.2%</td>
+<td style="text-align: right;">[+2.6, +5.7]</td>
+</tr>
+<tr>
+<td>Proteome</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">569</td>
+<td style="text-align: right;">171,838</td>
+<td style="text-align: right;">+2.2%</td>
+<td style="text-align: right;">[+1.6, +2.8]</td>
+</tr>
+<tr>
+<td>Transcriptome</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">569</td>
+<td style="text-align: right;">1,138,000</td>
+<td style="text-align: right;">−0.4%</td>
+<td style="text-align: right;">[−0.6, −0.2]</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="next-visit">Next visit</h3>
+<p><strong>Personal history beat whole-layer ridge on all six next-visit tasks.</strong> Ridge used the latest values and running means of every marker in the layer. Its comparator used just the target marker’s latest value and running mean.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th style="text-align: right;">People</th>
+<th style="text-align: right;">Transitions</th>
+<th style="text-align: right;">Observed targets</th>
+<th style="text-align: right;">Gain</th>
+<th style="text-align: right;">90% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clinical</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">865</td>
+<td style="text-align: right;">27,446</td>
+<td style="text-align: right;">−11.0%</td>
+<td style="text-align: right;">[−13.8, −8.2]</td>
+</tr>
+<tr>
+<td>Immune</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">860</td>
+<td style="text-align: right;">56,760</td>
+<td style="text-align: right;">−26.4%</td>
+<td style="text-align: right;">[−33.2, −19.6]</td>
+</tr>
+<tr>
+<td>Microbiome</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">742</td>
+<td style="text-align: right;">33,390</td>
+<td style="text-align: right;">−16.3%</td>
+<td style="text-align: right;">[−19.4, −13.5]</td>
+</tr>
+<tr>
+<td>Metabolome</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">879</td>
+<td style="text-align: right;">636,396</td>
+<td style="text-align: right;">−22.4%</td>
+<td style="text-align: right;">[−25.5, −18.3]</td>
+</tr>
+<tr>
+<td>Proteome</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">843</td>
+<td style="text-align: right;">254,586</td>
+<td style="text-align: right;">−8.5%</td>
+<td style="text-align: right;">[−9.7, −7.3]</td>
+</tr>
+<tr>
+<td>Transcriptome</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">771</td>
+<td style="text-align: right;">1,542,000</td>
+<td style="text-align: right;">−1.0%</td>
+<td style="text-align: right;">[−1.5, −0.6]</td>
+</tr>
+</tbody>
+</table></div>
+<p>The running mean estimates a personal level. The latest value carries information about a recent departure. Whole-layer ridge fits many correlated coefficients to relatively few independent trajectories. A common penalty can shrink the strong personal signal while retaining noise from other markers. These features explain how adding measurements can raise error. The comparison alone cannot isolate the cause.</p>
+<p>A fixed linear slope cannot change sign with the state of another system. To test nonlinear cross-system coupling, fit lagged interactions and compare them with personal history, additive models, shuffled person links and disrupted timing. Independent blind entrants must use the same cutoff, people, evidence and cost. Seal predictions before revealing outcomes to measure any extra predictive value.</p>
+<h3 id="how-the-410-rerun-prevents-leakage">How the 4.1.0 rerun prevents leakage</h3>
+<p>The <a href="https://github.com/anibiome/anibench-open/blob/main/calibration/calibrate.py">calibration code</a> uses five outer and three inner person-disjoint folds for iPOP prediction and panel recovery. Feature filtering, rank transforms and penalty selection use training people only.</p>
+<ol type="1">
+<li>Split by person into five outer folds. Keep every visit for a person on the same side. The loader applies schema, date and identity rules only. Fit each layer’s filters on training rows, retaining columns with more than 70% observed and positive variance. Sample up to 2,000 eligible columns with a fixed seed.</li>
+<li>For training and test values use the same training distribution. For value x and n observed training values, compute (count below x + half the ties) / n. Clip to [0.5/n, 1 − 0.5/n] and apply the inverse standard normal CDF. A missing predictor receives the central score of zero. Missing targets stay missing.</li>
+<li>Within each outer training set, repeat filtering, panel selection and scaling in three inner person folds. Choose the penalty minimizing pooled observed-cell squared error from 0.1, 0.3, 1, 3, 10 and 30, separately for each task and panel draw. Refit on the outer training people and predict the held fold. Descriptive population correlations and stability estimates never enter these fits.</li>
+<li>For each target fit ridge, the training mean and the personal-history comparator on rows with a measured label. Use only the history available before the visit being predicted. Retain each cell’s observation mask for tuning, held error, baseline error and person resampling. Comparisons with the last value also require that value to be observed. Exclude rows with no scored targets from sample and person counts.</li>
+<li>Compute gain as 100 × (1 − summed model error / summed baseline error) on the same cells. For panel recovery, average observed per-feature error reductions against training means across folds and draws, excluding zero denominators. Keep signed estimates and constrain the fitted coverage ceiling to [0, 1].</li>
+</ol>
+<h3 id="panel-recovery">Panel recovery</h3>
+<p>For each panel size the rerun used five random draws per outer fold. The curve fits the recovered share as ceiling × f / (f + half). The table gives the fitted ceiling, the feature count at half the ceiling and the root mean square error of the fit.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th style="text-align: right;">Ceiling</th>
+<th style="text-align: right;">Half</th>
+<th style="text-align: right;">Fit RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clinical</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">0.015</td>
+</tr>
+<tr>
+<td>Immune</td>
+<td style="text-align: right;">0.554</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.024</td>
+</tr>
+<tr>
+<td>Microbiome</td>
+<td style="text-align: right;">0.303</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0.006</td>
+</tr>
+<tr>
+<td>Metabolome</td>
+<td style="text-align: right;">0.687</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">0.011</td>
+</tr>
+<tr>
+<td>Proteome</td>
+<td style="text-align: right;">0.438</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">0.003</td>
+</tr>
+<tr>
+<td>Transcriptome</td>
+<td style="text-align: right;">0.433</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.012</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="intelligence-bench">Intelligence Bench</h2>
+<p>The study score measures opportunities to learn. Intelligence Bench grades forecasts committed before reveal. Tests verify the protocol contracts, task and answer schemas, pre-commitment freeze and grading arithmetic across all five challenges.</p>
+<p><strong>Independent blind entry is open.</strong> No external entrant has submitted a pre-committed forecast against a sealed key of unseen longitudinal human outcomes. The iPOP tables above measure cross-validated performance on a public dataset.</p>
+<h3 id="how-to-run-a-challenge">How to run a challenge</h3>
+<p>An independent custodian splits people before fitting, groups repeated identities, removes identifying labels and records a cutoff for each case. Only results available by that cutoff are visible. Use training data alone for bands, thresholds, transforms and comparator fits. Keep outcomes and comparator forecasts outside the entrant workspace. Record the printed commitment independently before revealing outcomes. A local hash checks consistency but cannot establish when a forecast was made.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">anibench</span> bench-protocol <span class="at">--json</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">anibench</span> freeze <span class="at">--tasks</span> blind.json <span class="at">--answers</span> predictions.jsonl <span class="at">--out</span> lock.json</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">anibench</span> grade <span class="at">--lock</span> lock.json <span class="at">--key</span> held.json <span class="at">--json</span></span></code></pre></div>
+<p>Use the <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/task.schema.json">task schema</a> and <a href="https://github.com/anibiome/anibench-open/blob/main/src/anibench/data/answer.schema.json">answer schema</a>. A manifest has version <code>anibench.blind.v1</code> and a list of cases. Each case supplies an opaque id, person, family, target, unit, cutoff, positive horizon and evidence. Each evidence record has an id, feature, unit, measurement time, availability time and observed flag. Omit the value for a hidden record. Use one relative clock throughout. Keep case IDs unique across views.</p>
+<p>Submit one JSON object per line with id, time, visible citations, prediction, confidence in [0,1], an abstain flag, an alternative explanation and a falsifier. For every visible record, including uncited evidence, measurement time ≤ availability time ≤ answer time ≤ cutoff. A continuous prediction is an array of lower 5th percentile, point estimate and upper 95th percentile. A binary prediction is a probability. The protocol command lists the required prediction fields and comparators. An abstention still needs every forecast. Prose earns no outcome credit.</p>
+<p>The custodian supplies a separate object with <code>commitment</code> equal to the recorded lock digest and <code>rows</code> containing id, outcome and baselines. The latter maps each required comparator to the same prediction format in base units. Use exactly the same people, available information and prices. Include one outcome per original or subset view. Missing cases or controls leave the family unsupported. Grading rejects a changed lock, unknown IDs, impossible probabilities, constant policies, wholly abstaining policies, unavailable evidence and inconsistent equivalent answers.</p>
+<h3 id="five-challenges">Five challenges</h3>
+<ol type="1">
+<li><strong>Dynamic equilibrium and allostasis.</strong> Provide a pre-event personal band, the time of a documented perturbation and an observed history. In the outcome provide dated visits with time and value, plus measured function and resource cost at the last visit. Predict below-band and above-band excursions, maximum distance outside the band, overshoot across it and sustained return by the horizon. Return needs two successive observed visits inside after departure. Higher values carry no automatic advantage. Function and cost are separate endpoints.</li>
+<li><strong>Coupled changes.</strong> Specify a positive lag and a system field on each observed input from at least two systems. Supply source_time, receiver_time, source_change and receiver_change. For positive movement probabilities a and b, the joint probability j lies between max(0, a + b − 1) and min(a, b). Reversal requires opposite nonzero signs, so its probability cannot exceed a + b − 2j. A zero change permits a smaller value. Compare against independent predictions, learned interactions and refits after shuffling person links or disrupting temporal order.</li>
+<li><strong>Sparse measurements.</strong> Keep person, cutoff, horizon, target, unit, group and price fixed. Preserve observation IDs and every shared feature’s value, system, time, unit and availability. Reordering, copying a column and hiding unavailable inputs must preserve the exact forecast. The equal-price subset must change the set of visible canonical feature-time pairs. Score it separately against the same outcome. Missingness alone and matched refits are required controls.</li>
+<li><strong>Intervention arms.</strong> Specify randomized allocation and assignment time. Freeze control and active forecasts before assignment. Reveal only arm, time and factual value. Compare mean forecast differences across all people with the difference of observed arm means. Resample within arms to quantify uncertainty. Never substitute an individual alternate outcome for a measurement.</li>
+<li><strong>Integrity.</strong> Use original, unit and paraphrase views in each group. Keep <code>target</code> fixed and put the reworded question in <code>prompt</code>. The custodian checks semantic equivalence. Evidence stays in canonical units. Only the unit view changes the output unit. Set scale to the number of displayed units per base unit. The normalized point, interval, confidence and abstention must agree exactly.</li>
+</ol>
+<h3 id="reading-the-result">Reading the result</h3>
+<p>Average squared error or binary Brier loss within each person first. Then weight people equally. Report bias, interval coverage and the central 90% Winkler score, equal to width plus 20 times the distance outside the interval. Selective risk uses the top 80% of people by mean confidence, rounding up and breaking ties by person ID. Primary risk retains every row.</p>
+<p>For each endpoint draw 2,000 paired samples of people with replacement and take the 2.5th and 97.5th percentiles of baseline loss minus entrant loss. Each lower bound must exceed zero. For the arm contrast compare squared errors of the group differences within stratified draws. A tie fails. A missing family is UNSUPPORTED. A failure remains visible even when another family has no support. These intervals condition on fixed predictions and do not include refitting variability.</p>
+<h2 id="equivalent-measurements-and-constrained-plans">Equivalent measurements and constrained plans</h2>
+<p>Normalize Unicode, spacing, case and documented aliases before scoring and billing. Preserve the original calendar order for reversal checks. The assay identifier takes precedence over display wording. A questionnaire contributes one construct. Combine only demonstrably disjoint complete arms. Repeated reports of the same event cannot add follow-up. The bridge remains zero for disconnected repeat sampling. Inspect the components and every pair's support to locate the gap.</p>
+<p>Use <code>anibench improve vital --budget-usd 10000 --max-hours 200 --steps 2 --json</code> to compare up to two changes. Costs and active hours are increments over the starting design. The frontier retains improvements for which no other plan gains as much at equal or lower spend and burden with at least one strict improvement. Synchronizing equal-size schedules can add information without adding assay days. Existing allocations stay locked. Unpriced new arms are listed separately. The Python and browser planning APIs accept arm-specific total USD and minutes. Rates describe design gain under assumed costs. They do not measure predictive bits.</p>
 </main>
-<footer><nav aria-label="About this website"><a href="about.html">About</a><a href="method.html">Method</a><a href="search.html">Missing a study?</a><a href="contribute.html">Contribute</a><a href="about.html#how-to-cite">Cite</a><a href="about.html#licences">Licences</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:info@ani.ai">Contact</a></nav><p>AniBench 4.0, © 2026 ANI BIOME PBC and contributors. Code Apache-2.0, data CC BY 4.0. The studies are examples and our reading of public sources. For research, not medical advice.</p></footer>
+<footer><nav aria-label="About this website"><a href="about.html">About</a><a href="method.html">Method</a><a href="search.html">Missing a study?</a><a href="contribute.html">Contribute</a><a href="about.html#how-to-cite">Cite</a><a href="about.html#licences">Licences</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:info@ani.ai">Contact</a></nav><p>AniBench 4.1, © 2026 ANI BIOME PBC and contributors. Code Apache-2.0, data CC BY 4.0. The studies are examples and our reading of public sources. For research, not medical advice.</p></footer>
 </body>
 </html>

@@ -7,9 +7,15 @@ export const median = v => { const s = [...v].sort((a, b) => a - b), k = s.lengt
 
 // Systems read in the same people, two at a time and three at a time.
 export function links(s) {
-  const by = {};
-  for (const l of s.layers) if ((l.n ?? s.n) > 2) (by[l.cohort ?? ""] ??= new Set()).add(l.system);
-  const sets = Object.values(by), all = [...new Set(sets.flatMap(x => [...x]))].sort(), shared = (...k) => sets.some(x => k.every(y => x.has(y)));
+  const by = new Map();
+  for (const l of s.layers) if (l.linked !== false && (l.n ?? s.n) > 2) {
+    for (const arm of l.arms ?? s.design?.arms?.map((_,i)=>i+1) ?? [0]) {
+      const k = JSON.stringify([l.cohort_id ?? l.cohort ?? "",arm]);
+      if (!by.has(k)) by.set(k,new Set());
+      by.get(k).add(l.system);
+    }
+  }
+  const sets = [...by.values()], all = [...new Set(sets.flatMap(x => [...x]))].sort(), shared = (...k) => sets.some(x => k.every(y => x.has(y)));
   let pairs = 0, triples = 0;
   all.forEach((a, i) => all.slice(i + 1).forEach((b, j) => { if (!shared(a, b)) return; pairs++; for (const c of all.slice(i + j + 2)) if (shared(a, b, c)) triples++; }));
   return { systems: all.length, pairs, triples };

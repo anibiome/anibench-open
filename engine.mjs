@@ -1,4 +1,4 @@
-// The AniBench study engine in JavaScript (v4.0). Same formulas as src/anibench/engine.py;
+// The AniBench study engine in JavaScript (v4.1). Same formulas as src/anibench/engine.py;
 // tests/test_parity.py checks that both give the same numbers.
 import { calendar, capacity, dimensions, elapsed, geometry } from "./geometry.mjs";
 export { effectiveDimension, fiedler, weakestBridge } from "./geometry.mjs";
@@ -15,15 +15,8 @@ export function knownShare(features, full, panel) {
   return seen + (1 - seen) * panel.ceiling * features / (features + halfEff);
 }
 export const reliability = (icc, visits) => visits ? visits * icc / (1 + (visits - 1) * icc) : 0;
-export function visitDays(layer) {
-  const d = layer.days ?? [0];
-  if (!Array.isArray(d)) {
-    const ratio = d.for / d.every, n = Math.trunc(ratio + 2 ** (Math.floor(Math.log2(ratio)) - 52));
-    if (n > 100000) throw new RangeError("Schedule exceeds 100,001 visits");
-    return [...new Set(Array.from({ length: n + 1 }, (_, i) => (d.from ?? 0) + i * d.every))];
-  }
-  return [...new Set(d)].sort((a, b) => a - b);
-}
+import { canonicalize, visitDays } from "./canonical.mjs";
+export { visitDays };
 // Samples taken on one day are one visit.
 export const wholeDays = days => [...new Set(days.map(d => (d > 0 ? Math.ceil(d) : Math.floor(d)) + 0))].sort((a, b) => a - b);
 function minGap(a, b) {
@@ -196,6 +189,7 @@ const perQuestion = (families, bench, ref) => { const count = questions(ref); re
 // level null: the average over all four effect sizes. Levels 1 to 4: one size.
 export function score(study, ref, constants, level = null) {
   if ((study.organism ?? "human") !== "human") study = { n: 0, layers: [] };
+  study = canonicalize(study);
   const { systems } = ref;
   const people = study.n, rows = {}, pick = (t, id) => t[id] ?? t.default;
   const nested = constants.overlap ?? 1, group = study.design;
